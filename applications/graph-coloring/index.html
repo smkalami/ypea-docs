@@ -2746,6 +2746,345 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference (MATLAB)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference (MATLAB)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems, results and runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/indicators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/neighborhoods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neighborhoods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../comparison/" class="md-nav__link">
         
@@ -2974,6 +3313,9 @@
 <h2 id="the-model">The model<a class="headerlink" href="#the-model" title="Permanent link">&para;</a></h2>
 <p>The number of colors k is fixed, and the variable is the color of each vertex: one <code>Integer</code> vector with a value from 0 to k - 1 per vertex. The objective is the number of <em>conflicts</em>, the edges whose two ends have the same color. A coloring with 0 conflicts is a valid coloring with k colors, so the target is 0 and the run stops when it gets there. To find the fewest colors, start with the k of a quick greedy coloring and lower it while the search still reaches 0 conflicts.</p>
 <p>This is the model of the classic <a href="../../algorithms/tabu-search/">tabu search</a> for coloring, TabuCol (Hertz and de Werra, 1987). A move gives one vertex another color (the <code>reset</code> move of integers, see <a href="../../api/neighborhoods/">neighborhoods</a>), and the tabu list keeps the vertex from going straight back to its old color. A <code>Partition</code> into k groups describes the same colorings, but its solutions decode to lists of groups, so the objective could not count the conflicts of a whole batch at once. The objective here is vectorized: it counts the conflicts of all candidate colorings in one NumPy call.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -3026,9 +3368,68 @@
  [4 3 5 6 7 1]
  [1 6 7 4 5 2]]
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: MATLAB draws its own random numbers, so the results differ from Python's. Colors run from 1 to 7, and moves is a struct keyed by the variable name.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">n</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span><span class="w">  </span><span class="c">% queen6_6: a 6 by 6 board, 36 squares</span>
+<span class="n">k</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w">  </span><span class="c">% the number of colors</span>
+
+<span class="c">% two squares are neighbors when a queen on one attacks the other</span>
+<span class="nb">edges</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span>
+<span class="w">        </span><span class="n">row_a</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">floor</span><span class="p">((</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="n">col_a</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="n">row_b</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">floor</span><span class="p">((</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="n">col_b</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">row_a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">row_b</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">col_a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">col_b</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">row_a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">row_b</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">col_a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">col_b</span><span class="p">)</span>
+<span class="w">            </span><span class="nb">edges</span><span class="p">(</span><span class="k">end</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p">:)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">];</span>
+<span class="w">        </span><span class="k">end</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="k">end</span>
+
+<span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Integer</span><span class="p">(</span><span class="s">"color"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">=</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">=</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">=</span><span class="n">k</span><span class="p">),</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">objective</span><span class="p">=@(</span><span class="n">sol</span><span class="p">)</span><span class="w"> </span><span class="n">conflicts</span><span class="p">(</span><span class="n">sol</span><span class="p">,</span><span class="w"> </span><span class="nb">edges</span><span class="p">),</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">vectorized</span><span class="p">=</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">name</span><span class="p">=</span><span class="s">"queen6_6, 7 colors"</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">optimum</span><span class="p">=</span><span class="mi">0</span><span class="p">);</span>
+<span class="n">alg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">TabuSearch</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">moves</span><span class="p">=</span><span class="nb">struct</span><span class="p">(</span><span class="s">"color"</span><span class="p">,</span><span class="w"> </span><span class="s">"reset"</span><span class="p">),</span><span class="w"> </span><span class="k">...</span><span class="c">  % a move gives one square another color</span>
+<span class="w">    </span><span class="n">tenure</span><span class="p">=[</span><span class="mi">2</span><span class="w"> </span><span class="mi">10</span><span class="p">],</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">200000</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">target</span><span class="p">=</span><span class="mi">0</span><span class="p">);</span><span class="w">  </span><span class="c">% stop at the first coloring without conflicts</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">alg</span><span class="p">.</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="nb">disp</span><span class="p">(</span><span class="nb">reshape</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">best</span><span class="p">.</span><span class="n">solution</span><span class="p">.</span><span class="n">color</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="o">'</span><span class="p">)</span><span class="w">  </span><span class="c">% squares are numbered row by row</span>
+
+<span class="k">function</span><span class="w"> </span>count<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">conflicts</span><span class="p">(</span>sol, edges<span class="p">)</span>
+<span class="n">color</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">sol</span><span class="p">.</span><span class="n">color</span><span class="p">;</span><span class="w">  </span><span class="c">% (batch, 36): the color of each square in a batch of colorings</span>
+<span class="n">same</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">color</span><span class="p">(:,</span><span class="w"> </span><span class="nb">edges</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">color</span><span class="p">(:,</span><span class="w"> </span><span class="nb">edges</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">));</span>
+<span class="nb">count</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">same</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>TS on queen6_6, 7 colors
+  best objective value: 0
+  error: 0
+  feasible: true (violation 0)
+  evaluations: 36289, iterations: 168, time: 0.923 s, stopped by: target
+     2     1     7     4     5     6
+     3     5     6     1     7     2
+     6     7     3     2     4     1
+     1     2     4     7     3     5
+     4     3     1     5     6     7
+     5     6     2     3     1     4
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>Tabu search colors queen6_6 with 7 colors, the chromatic number, in under a second. The tabu tenure of 2 to 10 iterations is shorter than the default of 7 to 20. On queen8_8 it finds valid colorings much more often (see the results). The full script, <code>examples/applications/graph_coloring.py</code>, also colors queen8_8 and lowers k step by step from the greedy coloring.</p>
 <h2 id="why-not-a-classical-method">Why not a classical method<a class="headerlink" href="#why-not-a-classical-method" title="Permanent link">&para;</a></h2>
 <p>The classic quick method is DSATUR (Brélaz, 1979), a greedy rule: color next the vertex whose neighbors already use the most distinct colors, with the lowest color that fits. It is fast and often good, but not on queen graphs:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">n</span> <span class="o">=</span> <span class="mi">6</span>
 <span class="n">n_vertices</span> <span class="o">=</span> <span class="n">n</span> <span class="o">*</span> <span class="n">n</span>
 <span class="n">neighbors</span> <span class="o">=</span> <span class="p">[]</span>
@@ -3070,6 +3471,61 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>DSATUR uses 9 colors
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: Squares and colors are numbered from 1.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">n</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="n">n_vertices</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="nb">neighbors</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cell</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_vertices</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n_vertices</span>
+<span class="w">    </span><span class="nb">neighbors</span><span class="p">{</span><span class="n">a</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n_vertices</span>
+<span class="w">        </span><span class="n">row_a</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">floor</span><span class="p">((</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="n">col_a</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="n">row_b</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">floor</span><span class="p">((</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="n">col_b</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="n">attack</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">row_a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">row_b</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">col_a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">col_b</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">row_a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">row_b</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">col_a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">col_b</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">attack</span>
+<span class="w">            </span><span class="nb">neighbors</span><span class="p">{</span><span class="n">a</span><span class="p">}(</span><span class="k">end</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="k">end</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="k">end</span>
+
+<span class="c">% DSATUR: color next the square whose neighbors use the most distinct colors</span>
+<span class="n">color</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_vertices</span><span class="p">);</span><span class="w">  </span><span class="c">% 0: not colored yet</span>
+<span class="k">for</span><span class="w"> </span><span class="nb">step</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n_vertices</span>
+<span class="w">    </span><span class="n">best</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">best_key</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="p">];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n_vertices</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">color</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="n">key</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="nb">numel</span><span class="p">(</span><span class="n">neighbor_colors</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="p">,</span><span class="w"> </span><span class="nb">neighbors</span><span class="p">)),</span><span class="w"> </span><span class="nb">numel</span><span class="p">(</span><span class="nb">neighbors</span><span class="p">{</span><span class="n">v</span><span class="p">})];</span><span class="w">  </span><span class="c">% ties: more neighbors first</span>
+<span class="w">            </span><span class="n">larger</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">key</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">best_key</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">best_key</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">best_key</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">best</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">larger</span>
+<span class="w">                </span><span class="n">best</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="w">                </span><span class="n">best_key</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">key</span><span class="p">;</span>
+<span class="w">            </span><span class="k">end</span>
+<span class="w">        </span><span class="k">end</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="w">    </span><span class="n">used</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">neighbor_colors</span><span class="p">(</span><span class="n">best</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="p">,</span><span class="w"> </span><span class="nb">neighbors</span><span class="p">);</span>
+<span class="w">    </span><span class="n">c</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="nb">ismember</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">used</span><span class="p">)</span><span class="w">  </span><span class="c">% the lowest color no neighbor has</span>
+<span class="w">        </span><span class="n">c</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="w">    </span><span class="n">color</span><span class="p">(</span><span class="n">best</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="k">end</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"DSATUR uses %d colors\n"</span><span class="p">,</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">color</span><span class="p">))</span>
+
+<span class="k">function</span><span class="w"> </span>used<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">neighbor_colors</span><span class="p">(</span>v, color, neighbors<span class="p">)</span>
+<span class="c">% The colors already given to the neighbors of v.</span>
+<span class="n">used</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">unique</span><span class="p">(</span><span class="n">color</span><span class="p">(</span><span class="nb">neighbors</span><span class="p">{</span><span class="n">v</span><span class="p">}));</span>
+<span class="n">used</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">used</span><span class="p">(</span><span class="n">used</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>DSATUR uses 9 colors
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>DSATUR uses 9 colors on queen6_6 and 12 on queen8_8, against 7 and 9. Exact methods prove the chromatic number, but their effort grows very fast with the size of the graph. A simple exact search (DSATUR with backtracking) finds and proves 7 colors for queen6_6 in a fraction of a second, so for a graph this small it is the better tool. On queen8_8 the same search was still at 10 colors after 10 minutes. An integer programming model (one binary variable per vertex and color, solved with HiGHS) had 10 colors after 2 minutes and 9 after 5 minutes, still without a proof that 9 is optimal. Tabu search finds a coloring with 9 colors in 7 of 10 runs, and a run that fails takes about 20 seconds.</p>
 <h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
 <p>Five algorithms, each with 10 seeded runs with the chromatic number of colors: 200 000 evaluations on queen6_6 and 1 000 000 on queen8_8. Each run stops at its first valid coloring. Tabu search, ILS and VNS use the recolor move (<code>moves={"color": ["reset"]}</code>). SA and GA use the native integer operators (<code>space="native"</code>), and SA a low temperature (<code>initial_temp=2</code>, <code>final_temp=0.05</code>, <code>mutation_rate=0.01</code>), because the number of conflicts changes by small whole numbers.</p>
@@ -3188,6 +3644,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -3206,7 +3664,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright 2026 Mostapha Kalami Heris, MIT license
+      Copyright 2026 Mostapha Kalami Heris, MIT license. MATLAB is a registered trademark of The MathWorks, Inc.
     </div>
   
   
@@ -3230,7 +3688,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

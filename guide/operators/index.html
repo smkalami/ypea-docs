@@ -2757,6 +2757,345 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference (MATLAB)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference (MATLAB)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems, results and runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/indicators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/neighborhoods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neighborhoods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../comparison/" class="md-nav__link">
         
@@ -2963,6 +3302,9 @@
 <h1 id="native-operators">Native operators<a class="headerlink" href="#native-operators" title="Permanent link">&para;</a></h1>
 <p>By default every algorithm searches the <em>codes</em> of the variables: each variable is stored as numbers in [0, 1], and <code>decode</code> turns them into a tour, a mask, integers and so on (see <a href="../problems/#how-variables-work">How variables work</a>). That works for every type, but some types do better with <em>native operators</em>, which change the decoded values directly and follow the rules of the type. A crossover of two tours, for example, should give a tour that keeps parts of both parents.</p>
 <p>GA, SA, NSGA-II, NSGA-III, SPEA2 and MOEA/D take <code>space="native"</code>. They then decode each variable, apply its native operators, and encode the children back. This example solves a random 40 city traveling salesman problem (TSP) with GA in both spaces and prints the length of the best tour (shorter is better):</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
 <span class="n">problem</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">problems</span><span class="o">.</span><span class="n">random_tsp</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
@@ -2975,8 +3317,29 @@
 <div class="highlight"><pre><span></span><code>encoded  1069.89
 native   545.90
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: MATLAB draws its own cities for seed=3, so the tour lengths differ from Python's.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">problems</span><span class="p">.</span><span class="n">random_tsp</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">3</span><span class="p">);</span>
+
+<span class="n">spaces</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s">"encoded"</span><span class="p">,</span><span class="w"> </span><span class="s">"native"</span><span class="p">];</span>
+<span class="k">for</span><span class="w"> </span><span class="n">space</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">spaces</span>
+<span class="w">    </span><span class="n">ga</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">GA</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">20000</span><span class="p">,</span><span class="w"> </span><span class="n">mutation_prob</span><span class="p">=</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="n">space</span><span class="p">=</span><span class="n">space</span><span class="p">);</span>
+<span class="w">    </span><span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ga</span><span class="p">.</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">"%-8s %.2f\n"</span><span class="p">,</span><span class="w"> </span><span class="n">space</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">best</span><span class="p">.</span><span class="n">obj_value</span><span class="p">);</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>encoded  1013.09
+native   527.85
+</code></pre></div>
+</div>
+</div>
+</div>
 <h2 id="several-objectives">Several objectives<a class="headerlink" href="#several-objectives" title="Permanent link">&para;</a></h2>
 <p>NSGA-II, NSGA-III, SPEA2 and MOEA/D use the same native operators for every type except <code>Real</code>, which keeps simulated binary crossover and polynomial mutation on its codes. So a problem with only real variables runs exactly as with <code>space="encoded"</code>, while tours, selections and integers get operators made for them. On a TSP with two distance matrices, the native space finds shorter tours with a long enough budget:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -3013,6 +3376,49 @@ native   545.90
 <div class="highlight"><pre><span></span><code>encoded  shortest tours [716.5 745. ]
 native   shortest tours [569.8 624.2]
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: MATLAB draws its own maps, so the lengths differ from Python's; outputs=1 says the one-line objective returns only f.</em></p>
+<div class="highlight"><pre><span></span><code><span class="nb">rng</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Rng</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+<span class="nb">distances</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cell</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">  </span><span class="c">% two maps of 30 cities each</span>
+<span class="k">for</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span>
+<span class="w">    </span><span class="n">cities</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">rng</span><span class="p">.</span><span class="n">random</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">    </span><span class="n">gaps_x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">cities</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cities</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">'</span><span class="p">;</span>
+<span class="w">    </span><span class="n">gaps_y</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">cities</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cities</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">'</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">distances</span><span class="p">{</span><span class="n">k</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">gaps_x</span><span class="o">.^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">gaps_y</span><span class="o">.^</span><span class="mi">2</span><span class="p">);</span>
+<span class="k">end</span>
+
+<span class="n">tours</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Permutation</span><span class="p">(</span><span class="s">"tour"</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">objective</span><span class="p">=@(</span><span class="n">sol</span><span class="p">)</span><span class="w"> </span><span class="n">lengths</span><span class="p">(</span><span class="n">sol</span><span class="p">,</span><span class="w"> </span><span class="nb">distances</span><span class="p">),</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">vectorized</span><span class="p">=</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">n_obj</span><span class="p">=</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">outputs</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="n">spaces</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s">"encoded"</span><span class="p">,</span><span class="w"> </span><span class="s">"native"</span><span class="p">];</span>
+<span class="k">for</span><span class="w"> </span><span class="n">space</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">spaces</span>
+<span class="w">    </span><span class="n">nsga</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">NSGAII</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">40000</span><span class="p">,</span><span class="w"> </span><span class="n">space</span><span class="p">=</span><span class="n">space</span><span class="p">);</span>
+<span class="w">    </span><span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">nsga</span><span class="p">.</span><span class="n">solve</span><span class="p">(</span><span class="n">tours</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">shortest</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">front</span><span class="p">.</span><span class="n">obj_values</span><span class="p">,</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">"%-8s shortest tours %s\n"</span><span class="p">,</span><span class="w"> </span><span class="n">space</span><span class="p">,</span><span class="w"> </span><span class="nb">mat2str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">shortest</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)));</span>
+<span class="k">end</span>
+
+<span class="k">function</span><span class="w"> </span>f<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">lengths</span><span class="p">(</span>sol, distances<span class="p">)</span>
+<span class="n">tour</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">sol</span><span class="p">.</span><span class="n">tour</span><span class="p">;</span><span class="w">  </span><span class="c">% one tour per row</span>
+<span class="n">next_city</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">circshift</span><span class="p">(</span><span class="n">tour</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="n">n</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">size</span><span class="p">(</span><span class="nb">distances</span><span class="p">{</span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="n">steps</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">tour</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">next_city</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">  </span><span class="c">% linear indices of the legs</span>
+<span class="n">length_1</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="nb">distances</span><span class="p">{</span><span class="mi">1</span><span class="p">}(</span><span class="n">steps</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="n">length_2</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="nb">distances</span><span class="p">{</span><span class="mi">2</span><span class="p">}(</span><span class="n">steps</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="n">f</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">length_1</span><span class="p">,</span><span class="w"> </span><span class="n">length_2</span><span class="p">];</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>encoded  shortest tours [690.7 907.5]
+native   shortest tours [633.9 654.4]
+</code></pre></div>
+</div>
+</div>
+</div>
 <h2 id="default-operators">Default operators<a class="headerlink" href="#default-operators" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3102,6 +3508,9 @@ native   shortest tours [569.8 624.2]
 </tbody>
 </table>
 <p>This example runs GA on the 10 dimensional sphere function with simulated binary crossover (SBX) and polynomial mutation instead of its defaults, and prints the best value (the optimum is 0):</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Python</label><label for="__tabbed_3_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ypea.operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">SBX</span><span class="p">,</span> <span class="n">PolynomialMutation</span>
 
@@ -3115,12 +3524,31 @@ native   shortest tours [569.8 624.2]
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>0.0606
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: MATLAB draws its own random numbers, so the value differs from Python's.</em></p>
+<div class="highlight"><pre><span></span><code><span class="nb">sphere</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">benchmarks</span><span class="p">.</span><span class="n">problem</span><span class="p">(</span><span class="s">"sphere"</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+<span class="n">crossover</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">operators</span><span class="p">.</span><span class="n">SBX</span><span class="p">(</span><span class="n">eta</span><span class="p">=</span><span class="mi">15</span><span class="p">);</span>
+<span class="n">mutation</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">operators</span><span class="p">.</span><span class="n">PolynomialMutation</span><span class="p">(</span><span class="n">eta</span><span class="p">=</span><span class="mi">20</span><span class="p">);</span>
+
+<span class="n">ga</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">GA</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">20000</span><span class="p">,</span><span class="w"> </span><span class="n">crossover</span><span class="p">=</span><span class="n">crossover</span><span class="p">,</span><span class="w"> </span><span class="n">mutation</span><span class="p">=</span><span class="n">mutation</span><span class="p">);</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ga</span><span class="p">.</span><span class="n">solve</span><span class="p">(</span><span class="nb">sphere</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"%.3g\n"</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">best</span><span class="p">.</span><span class="n">obj_value</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>0.0179
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>A code operator needs <code>space="encoded"</code> (the default). A native operator needs <code>space="native"</code> and changes only the variables of the types it lists. An <code>operators</code> entry for a variable overrides it. The run raises a clear error before it starts if they do not fit, for example <code>SBX</code> with <code>space="native"</code>.</p>
 <p><code>eta</code> is the distribution index: larger values keep children and mutants closer to their parents. The defaults are the NSGA-II settings of Deb et al. (2002).</p>
 <p>To write your own code operator, subclass <code>ypea.operators.Crossover</code> or <code>Mutation</code> and implement <code>__call__(x1, x2, rng)</code> or <code>__call__(x, rng)</code> on code batches of shape (n, d).</p>
 <h2 id="your-own-operators">Your own operators<a class="headerlink" href="#your-own-operators" title="Permanent link">&para;</a></h2>
 <p><code>operators</code> maps a variable name to an object with <code>crossover(x1, x2, rng)</code> and <code>mutate(x, rng)</code> methods, or to a tuple <code>(crossover, mutate)</code>. Both get decoded batches of shape (n, *shape). A crossover returns two child batches and a mutation one batch. A missing method or a None entry keeps the default.</p>
 <p>The operator classes take lists of operators, so a subset is one line. Here GA solves the 40 city TSP from the first example with order crossover and inversion only:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ypea.operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">PermutationOperators</span><span class="p">,</span> <span class="n">inversion</span><span class="p">,</span> <span class="n">order_crossover</span>
 
@@ -3139,8 +3567,33 @@ native   shortest tours [569.8 624.2]
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>531.09
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: MATLAB draws its own cities for seed=3, so the tour length differs from Python's.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">problems</span><span class="p">.</span><span class="n">random_tsp</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">3</span><span class="p">);</span>
+<span class="n">tour</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">problem</span><span class="p">.</span><span class="n">vars</span><span class="p">{</span><span class="mi">1</span><span class="p">};</span>
+<span class="n">ops</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">operators</span><span class="p">.</span><span class="n">PermutationOperators</span><span class="p">(</span><span class="n">tour</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">crossovers</span><span class="p">={@</span><span class="n">ypea</span><span class="p">.</span><span class="n">operators</span><span class="p">.</span><span class="n">order_crossover</span><span class="p">},</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">mutations</span><span class="p">={@</span><span class="n">ypea</span><span class="p">.</span><span class="n">operators</span><span class="p">.</span><span class="n">inversion</span><span class="p">});</span>
+
+<span class="n">ga</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">GA</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">20000</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">mutation_prob</span><span class="p">=</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">space</span><span class="p">=</span><span class="s">"native"</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">operators</span><span class="p">=</span><span class="nb">struct</span><span class="p">(</span><span class="s">"tour"</span><span class="p">,</span><span class="w"> </span><span class="n">ops</span><span class="p">));</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ga</span><span class="p">.</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"%.2f\n"</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">best</span><span class="p">.</span><span class="n">obj_value</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>538.76
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>The best tour is a little shorter than the 545.90 of GA with all the default operators.</p>
 <p>A mutation written from scratch, for SA on the same TSP. The tuple is (crossover, mutation). SA does not use a crossover, so the first item is None:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Python</label><label for="__tabbed_5_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -3168,6 +3621,37 @@ native   shortest tours [569.8 624.2]
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>535.73
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: a cell {crossover, mutation} with [] keeps the default crossover; MATLAB draws its own cities for seed=3.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">problems</span><span class="p">.</span><span class="n">random_tsp</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">3</span><span class="p">);</span>
+
+<span class="n">sa</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">SA</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">20000</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">initial_temp</span><span class="p">=</span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">final_temp</span><span class="p">=</span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">space</span><span class="p">=</span><span class="s">"native"</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">operators</span><span class="p">=</span><span class="nb">struct</span><span class="p">(</span><span class="s">"tour"</span><span class="p">,</span><span class="w"> </span><span class="p">{{[],</span><span class="w"> </span><span class="p">@</span><span class="n">reverse_segment</span><span class="p">}}));</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">sa</span><span class="p">.</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"%.2f\n"</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">best</span><span class="p">.</span><span class="n">obj_value</span><span class="p">);</span>
+
+<span class="k">function</span><span class="w"> </span>y<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">reverse_segment</span><span class="p">(</span>x, rng<span class="p">)</span>
+<span class="c">% Reverse a random segment of each tour in the batch x (one tour per row).</span>
+<span class="n">y</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="n">n</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">size</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="nb">size</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ends</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">sort</span><span class="p">(</span><span class="nb">rng</span><span class="p">.</span><span class="n">index</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">));</span>
+<span class="w">    </span><span class="nb">i</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ends</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">j</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ends</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="n">y</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="nb">i</span><span class="p">:</span><span class="nb">j</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="nb">j</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="nb">i</span><span class="p">);</span>
+<span class="k">end</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>528.64
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>The output is the length of the best tour.</p>
 <p>Draw random numbers only from <code>rng</code>, so runs stay reproducible. To stay compatible with <code>ypea.StudioRng</code>, use only its methods: <code>random</code>, <code>uniform</code>, <code>integers</code>, <code>standard_normal</code>, <code>standard_cauchy</code>, <code>geometric</code>, <code>choice</code> and <code>permutation</code>.</p>
 <h2 id="operator-functions">Operator functions<a class="headerlink" href="#operator-functions" title="Permanent link">&para;</a></h2>
@@ -3195,6 +3679,8 @@ native   shortest tours [569.8 624.2]
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -3213,7 +3699,7 @@ native   shortest tours [569.8 624.2]
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright 2026 Mostapha Kalami Heris, MIT license
+      Copyright 2026 Mostapha Kalami Heris, MIT license. MATLAB is a registered trademark of The MathWorks, Inc.
     </div>
   
   
@@ -3237,7 +3723,7 @@ native   shortest tours [569.8 624.2]
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

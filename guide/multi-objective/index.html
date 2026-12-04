@@ -2757,6 +2757,345 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference (MATLAB)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference (MATLAB)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems, results and runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/indicators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/neighborhoods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neighborhoods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../comparison/" class="md-nav__link">
         
@@ -2965,6 +3304,9 @@
 <h2 id="defining-the-problem">Defining the problem<a class="headerlink" href="#defining-the-problem" title="Permanent link">&para;</a></h2>
 <p>Give the number of objectives with <code>n_obj</code>, or one sense per objective with <code>sense=["min", "max"]</code> (<code>n_obj</code> then follows from the list). With <code>n_obj=m</code> and a single <code>sense</code>, that sense applies to all objectives.</p>
 <p>The objective returns a list or array with one value per objective. Do not return a tuple, because a tuple means <code>(f, g)</code> or <code>(f, g, h)</code> with constraints. The example below minimizes two objectives of five real variables in [0, 1] and uses Random Search as a quick baseline:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -2989,11 +3331,39 @@
   objective ranges: [1.13392e-05, 0.910699], [0.428198, 6.46732]
   evaluations: 5000, iterations: 49, time: 0.0389 s, stopped by: max_nfe
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: MATLAB draws its own random numbers, so the front differs from Python's.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Real</span><span class="p">(</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">objective</span><span class="p">=@</span><span class="n">zdt1_like</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">n_obj</span><span class="p">=</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">name</span><span class="p">=</span><span class="s">"zdt1_like"</span><span class="p">);</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">RandomSearch</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">5000</span><span class="p">).</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">summary</span><span class="p">())</span>
+
+<span class="k">function</span><span class="w"> </span>f<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">zdt1_like</span><span class="p">(</span>sol<span class="p">)</span>
+<span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">sol</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+<span class="n">g</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">mean</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="k">end</span><span class="p">));</span>
+<span class="n">f</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">g</span><span class="p">))];</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>RS on zdt1_like
+  front: 22 solutions, 22 feasible
+  objective ranges: [4.71292e-05, 0.840833], [0.592926, 5.06194]
+  evaluations: 5000, iterations: 49, time: 0.325 s, stopped by: max_nfe
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>The summary shows the size of the front and the range of each objective over it. An evaluation is one call of the objective function, and <code>max_nfe</code> is the budget of evaluations.</p>
 <p>Constraints work as with one objective: return <code>(f, g)</code> or <code>(f, g, h)</code>, where <code>f</code> is the list of objective values (see <a href="../objectives/">Objectives and constraints</a>). A vectorized objective returns <code>f</code> with shape (n, m).</p>
 <h2 id="algorithms">Algorithms<a class="headerlink" href="#algorithms" title="Permanent link">&para;</a></h2>
 <p><code>NSGAII</code>, <code>NSGAIII</code>, <code>MOEAD</code>, <code>MOPSO</code> and <code>SPEA2</code> solve only problems with several objectives. <code>RandomSearch</code> solves both kinds, which makes it a baseline. The other algorithms raise an error on a problem with several objectives.</p>
 <p>To use a single-objective algorithm anyway, turn the problem into one objective with <code>ypea.scalarize</code>. The weighted sum minimizes <code>sum(w_i * f_i)</code> and reaches only the convex parts of a front. Tchebycheff minimizes <code>max(w_i * |f_i - z_i|)</code>, where <code>z</code> is an ideal point at least as good as the best value of each objective, and it can reach every point. Each weight vector gives one point of the front:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -3015,9 +3385,37 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>[0.382 0.    0.    0.    0.   ] [0.382 0.382]
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Real</span><span class="p">(</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">objective</span><span class="p">=@</span><span class="n">zdt1_like</span><span class="p">,</span><span class="w"> </span><span class="n">n_obj</span><span class="p">=</span><span class="mi">2</span><span class="p">);</span>
+<span class="nb">single</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">scalarize</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">0.5</span><span class="w"> </span><span class="mf">0.5</span><span class="p">]);</span><span class="w">                           </span><span class="c">% weighted sum</span>
+<span class="n">tcheb</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">scalarize</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">0.5</span><span class="w"> </span><span class="mf">0.5</span><span class="p">],</span><span class="w"> </span><span class="s">"tchebycheff"</span><span class="p">,</span><span class="w"> </span><span class="n">ideal</span><span class="p">=[</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="p">]);</span><span class="w">  </span><span class="c">% Tchebycheff</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">LSHADE</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">5000</span><span class="p">).</span><span class="n">solve</span><span class="p">(</span><span class="n">tcheb</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="n">best</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">best</span><span class="p">.</span><span class="n">solution</span><span class="p">;</span>
+<span class="nb">values</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">zdt1_like</span><span class="p">(</span><span class="n">best</span><span class="p">);</span><span class="w">  </span><span class="c">% both objectives of the best solution</span>
+<span class="nb">disp</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">best</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">disp</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">values</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span>
+
+<span class="k">function</span><span class="w"> </span>f<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">zdt1_like</span><span class="p">(</span>sol<span class="p">)</span>
+<span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">sol</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+<span class="n">g</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">mean</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="k">end</span><span class="p">));</span>
+<span class="n">f</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">g</span><span class="p">))];</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>    0.3820         0         0         0         0
+
+    0.3820    0.3820
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>With equal weights and the ideal point (0, 0), Tchebycheff finds the point of the front where both objectives are equal.</p>
 <h2 id="the-front">The front<a class="headerlink" href="#the-front" title="Permanent link">&para;</a></h2>
 <p>The run keeps every non-dominated solution it finds, updated after every evaluation. <code>result.front</code> holds them, sorted by the first objective. This example prints the size of the front and the objective values of its first three members, then the first member itself:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Python</label><label for="__tabbed_3_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -3039,6 +3437,40 @@
  [0.    5.603]]
 [0.    0.697 0.19  0.804 0.742] [0.    6.467] True
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: front.at(i) gives one solution, where Python indexes front[i]; MATLAB draws its own random numbers.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Real</span><span class="p">(</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">objective</span><span class="p">=@</span><span class="n">zdt1_like</span><span class="p">,</span><span class="w"> </span><span class="n">n_obj</span><span class="p">=</span><span class="mi">2</span><span class="p">);</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">RandomSearch</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">5000</span><span class="p">).</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="n">front</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">front</span><span class="p">;</span>
+<span class="nb">disp</span><span class="p">(</span><span class="nb">length</span><span class="p">(</span><span class="n">front</span><span class="p">))</span>
+<span class="nb">disp</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">front</span><span class="p">.</span><span class="n">obj_values</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="p">:),</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span>
+<span class="n">first</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">front</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="nb">disp</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">first</span><span class="p">.</span><span class="n">solution</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">disp</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">first</span><span class="p">.</span><span class="n">obj_value</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">first</span><span class="p">.</span><span class="n">feasible</span><span class="p">)</span>
+
+<span class="k">function</span><span class="w"> </span>f<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">zdt1_like</span><span class="p">(</span>sol<span class="p">)</span>
+<span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">sol</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+<span class="n">g</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">mean</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="k">end</span><span class="p">));</span>
+<span class="n">f</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">g</span><span class="p">))];</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>    22
+
+         0    5.0620
+         0    4.4700
+    0.0010    3.3660
+
+         0    0.3340    0.4160    0.9980    0.0630
+
+         0    5.0620
+
+   1
+</code></pre></div>
+</div>
+</div>
+</div>
 <table>
 <thead>
 <tr>
@@ -3086,6 +3518,9 @@
 <h2 id="history-and-trace">History and trace<a class="headerlink" href="#history-and-trace" title="Permanent link">&para;</a></h2>
 <p><code>result.history</code> has one entry per iteration with <code>archive_size</code> (the size of the front) and <code>best_violation</code> (the smallest violation in it). <code>best_obj_value</code> is NaN.</p>
 <p>The trace has one entry per solution that entered the front: <code>trace_nfe</code> (the evaluation that found it), <code>trace_obj_value</code> (shape (entries, m)), <code>trace_violation</code>, and <code>trace_removed_nfe</code> (the evaluation that pushed it out, or -1 if it is still in). <code>history.front_at(nfe)</code> returns the objective values of the front after <code>nfe</code> evaluations, so you can rebuild the front at any budget, for example to compute an indicator over the run. <code>history.front_mask(nfe)</code> gives the matching trace entries as a boolean mask, for example for <code>trace_violation</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -3106,6 +3541,30 @@
 1000 8 [0.    0.727]
 5000 19 [0.    0.428]
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: MATLAB draws its own random numbers, so the fronts differ from Python's.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Real</span><span class="p">(</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">objective</span><span class="p">=@</span><span class="n">zdt1_like</span><span class="p">,</span><span class="w"> </span><span class="n">n_obj</span><span class="p">=</span><span class="mi">2</span><span class="p">);</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">RandomSearch</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">5000</span><span class="p">).</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="n">checkpoints</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">];</span>
+<span class="k">for</span><span class="w"> </span><span class="n">nfe</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">checkpoints</span>
+<span class="w">    </span><span class="n">front</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">history</span><span class="p">.</span><span class="n">front_at</span><span class="p">(</span><span class="n">nfe</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">fprintf</span><span class="p">(</span><span class="s">"%d %d %s\n"</span><span class="p">,</span><span class="w"> </span><span class="n">nfe</span><span class="p">,</span><span class="w"> </span><span class="nb">size</span><span class="p">(</span><span class="n">front</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="nb">mat2str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">front</span><span class="p">,</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">)));</span>
+<span class="k">end</span>
+
+<span class="k">function</span><span class="w"> </span>f<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">zdt1_like</span><span class="p">(</span>sol<span class="p">)</span>
+<span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">sol</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+<span class="n">g</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">mean</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="k">end</span><span class="p">));</span>
+<span class="n">f</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">g</span><span class="p">))];</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>100 6 [0 1.149]
+1000 16 [0 0.69]
+5000 22 [0 0.593]
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>Each line shows the budget, the size of the front at that point, and the best value of each objective in it.</p>
 <p><a href="../ask-tell/">Ask and tell</a> and <a href="../experiments/#several-objectives">experiments</a> work with several objectives too: <code>tell</code> takes one list or array of objective values per solution, and experiments report IGD and hypervolume with the same statistical tests. The ZDT, DTLZ and WFG test problems, their true fronts, quality indicators and front plots are on <a href="../multi-objective-problems/">Multi-objective benchmarks</a>.</p>
 <h2 id="operators-for-multi-objective-algorithms">Operators for multi-objective algorithms<a class="headerlink" href="#operators-for-multi-objective-algorithms" title="Permanent link">&para;</a></h2>
@@ -3132,6 +3591,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -3150,7 +3611,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright 2026 Mostapha Kalami Heris, MIT license
+      Copyright 2026 Mostapha Kalami Heris, MIT license. MATLAB is a registered trademark of The MathWorks, Inc.
     </div>
   
   
@@ -3174,7 +3635,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

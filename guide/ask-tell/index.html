@@ -2746,6 +2746,345 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference (MATLAB)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference (MATLAB)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems, results and runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/indicators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/neighborhoods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neighborhoods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../comparison/" class="md-nav__link">
         
@@ -2941,6 +3280,9 @@
 <h1 id="ask-and-tell">Ask and tell<a class="headerlink" href="#ask-and-tell" title="Permanent link">&para;</a></h1>
 <p>Normally <code>solve</code> calls your objective function itself. Ask and tell turns this around: the algorithm <em>asks</em> you for the values of a batch of solutions, you compute them any way you like, and you <em>tell</em> it the results. Use it when <code>solve</code> cannot call the objective: a lab experiment, a cluster job, or a simulator that runs on its own.</p>
 <p>The example below minimizes the sum of squares of 5 real variables with PSO. The problem has <code>objective=None</code>, and the loop evaluates each batch itself until the budget of 500 evaluations (<code>max_nfe</code>, the number of objective function evaluations) is used.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -2963,6 +3305,31 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>500 max_nfe
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: a problem with no objective omits objective=.</em></p>
+<div class="highlight"><pre><span></span><code><span class="c">% no objective: the solutions are evaluated outside the toolbox</span>
+<span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Real</span><span class="p">(</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">=</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">=</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">name</span><span class="p">=</span><span class="s">"outside"</span><span class="p">);</span>
+
+<span class="nb">run</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">PSO</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">500</span><span class="p">).</span><span class="n">ask_tell</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">0</span><span class="p">);</span>
+<span class="k">while</span><span class="w"> </span><span class="o">~</span><span class="nb">run</span><span class="p">.</span><span class="n">done</span>
+<span class="w">    </span><span class="n">solutions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">run</span><span class="p">.</span><span class="n">ask</span><span class="p">();</span><span class="w">  </span><span class="c">% decoded solutions, as the objective would get them</span>
+<span class="w">    </span><span class="nb">values</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">zeros</span><span class="p">(</span><span class="nb">numel</span><span class="p">(</span><span class="n">solutions</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="nb">i</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="nb">numel</span><span class="p">(</span><span class="n">solutions</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">values</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">solutions</span><span class="p">(</span><span class="nb">i</span><span class="p">).</span><span class="n">x</span><span class="o">.^</span><span class="mi">2</span><span class="p">);</span><span class="w">  </span><span class="c">% evaluate them anywhere</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="w">    </span><span class="nb">run</span><span class="p">.</span><span class="n">tell</span><span class="p">(</span><span class="nb">values</span><span class="p">);</span><span class="w">  </span><span class="c">% one value per solution, in the same order</span>
+<span class="k">end</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">run</span><span class="p">.</span><span class="n">result</span><span class="p">();</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"%d %s\n"</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">nfe</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">stop_reason</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>500 max_nfe
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>The output shows the number of evaluations used and why the run stopped.</p>
 <p>Told the true values, a run gives exactly the <code>Result</code> of <code>solve</code> with the same seed, for every algorithm and also with <code>ypea.StudioRng</code>.</p>
 <pre class="mermaid"><code>sequenceDiagram
@@ -2983,6 +3350,9 @@
 <p><code>ask()</code> returns the batch as the objective would get it: a list of <code>Solution</code> objects, or for a vectorized problem one <code>Solution</code> with a leading batch axis. <code>run.codes</code> holds the codes, shape (n, code_size).</p>
 <p><code>tell(values)</code> takes what the objective would return, in the same order: <code>f</code>, <code>(f, g)</code> or <code>(f, g, h)</code> per solution (see <a href="../objectives/">Objectives and constraints</a>), or the arrays of the whole batch for a vectorized problem. With several objectives, <code>f</code> is a list or array (shape (n, m) when vectorized).</p>
 <p>This example has a constraint and a vectorized objective, so each <code>ask()</code> gives one <code>Solution</code> whose <code>x</code> holds the whole batch, and <code>tell</code> takes the arrays of objective values and constraint values. The best solution lies on the line x + y = 2, with the value 0.5.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
 
@@ -3006,10 +3376,41 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>0.5
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: tell takes the outputs as separate arguments, run.tell(f, g).</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Real</span><span class="p">(</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">=</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">=</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">=</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">vectorized</span><span class="p">=</span><span class="nb">true</span><span class="p">);</span>
+<span class="nb">run</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">DE</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="n">pop_size</span><span class="p">=</span><span class="mi">20</span><span class="p">).</span><span class="n">ask_tell</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="k">while</span><span class="w"> </span><span class="o">~</span><span class="nb">run</span><span class="p">.</span><span class="n">done</span>
+<span class="w">    </span><span class="n">batch</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">run</span><span class="p">.</span><span class="n">ask</span><span class="p">();</span>
+<span class="w">    </span><span class="p">[</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">design</span><span class="p">(</span><span class="n">batch</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">run</span><span class="p">.</span><span class="n">tell</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">);</span><span class="w">  </span><span class="c">% arrays for the whole batch</span>
+<span class="k">end</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">run</span><span class="p">.</span><span class="n">result</span><span class="p">();</span>
+<span class="nb">disp</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">best</span><span class="p">.</span><span class="n">obj_value</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span>
+
+<span class="k">function</span><span class="w"> </span><span class="p">[</span>f, g<span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">design</span><span class="p">(</span>sol<span class="p">)</span>
+<span class="c">% minimize (x - 2)^2 + (y - 1)^2 subject to x + y &lt;= 2</span>
+<span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">sol</span><span class="p">.</span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="n">y</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">sol</span><span class="p">.</span><span class="n">x</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="n">f</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span><span class="p">;</span>
+<span class="n">g</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>    0.5000
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>The batch size varies. Population methods usually ask for a whole population, and Nelder-Mead asks for one solution at a time after its first simplex. The last batch may be smaller so the run stays within <code>max_nfe</code>. On a constrained problem whose first batch has fewer than 20 solutions, the next batch holds random solutions used to <a href="../objectives/#comparing-solutions-with-constraints">scale the constraints</a>.</p>
 <p><code>ask_tell(problem, seed=..., keep_evaluations=True)</code> keeps every told value in <code>result().evaluations</code>. A problem may still have an objective, so you can evaluate some solutions with it and others elsewhere. With <code>objective=None</code>, <code>solve</code> raises an error.</p>
 <h2 id="stopping-early">Stopping early<a class="headerlink" href="#stopping-early" title="Permanent link">&para;</a></h2>
 <p><code>run.stop()</code> ends the run and returns its result, with the stop reason <code>"stopped"</code> or the one you give. Here GA is stopped after 5 batches, for example because the lab time ran out:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Python</label><label for="__tabbed_3_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -3026,6 +3427,26 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>60 out of lab time
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Real</span><span class="p">(</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">=</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">=</span><span class="mi">10</span><span class="p">));</span>
+<span class="nb">run</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">GA</span><span class="p">(</span><span class="n">max_iter</span><span class="p">=</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">pop_size</span><span class="p">=</span><span class="mi">20</span><span class="p">).</span><span class="n">ask_tell</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">0</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="nb">step</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">5</span>
+<span class="w">    </span><span class="n">solutions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">run</span><span class="p">.</span><span class="n">ask</span><span class="p">();</span>
+<span class="w">    </span><span class="nb">values</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">zeros</span><span class="p">(</span><span class="nb">numel</span><span class="p">(</span><span class="n">solutions</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="nb">i</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="nb">numel</span><span class="p">(</span><span class="n">solutions</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">values</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">solutions</span><span class="p">(</span><span class="nb">i</span><span class="p">).</span><span class="n">x</span><span class="o">.^</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="k">end</span>
+<span class="w">    </span><span class="nb">run</span><span class="p">.</span><span class="n">tell</span><span class="p">(</span><span class="nb">values</span><span class="p">);</span>
+<span class="k">end</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">run</span><span class="p">.</span><span class="n">stop</span><span class="p">(</span><span class="s">"out of lab time"</span><span class="p">);</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"%d %s\n"</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">nfe</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">stop_reason</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>60 out of lab time
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>A batch asked for but not told is not counted. Before the first <code>tell</code>, there is no result and <code>stop()</code> raises an error. The usual stopping rules, callbacks and <code>request_stop</code> also apply, and <code>max_time</code> includes the time you spend evaluating.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3052,6 +3473,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -3070,7 +3493,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright 2026 Mostapha Kalami Heris, MIT license
+      Copyright 2026 Mostapha Kalami Heris, MIT license. MATLAB is a registered trademark of The MathWorks, Inc.
     </div>
   
   
@@ -3094,7 +3517,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

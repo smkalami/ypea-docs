@@ -2763,6 +2763,345 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference (MATLAB)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference (MATLAB)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems, results and runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/indicators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/neighborhoods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neighborhoods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../comparison/" class="md-nav__link">
         
@@ -2975,6 +3314,9 @@
 <h1 id="multi-objective-benchmarks">Multi-objective benchmarks<a class="headerlink" href="#multi-objective-benchmarks" title="Permanent link">&para;</a></h1>
 <p>Test problems with a known Pareto front let you measure how well a multi-objective algorithm works (see <a href="../multi-objective/">Multiple objectives</a> for the terms). <code>ypea.benchmarks</code> has the ZDT, DTLZ and WFG test suites with samples of their true fronts. <code>ypea.indicators</code> measures how close a set of objective vectors is to a front, and <code>ypea.plot.front</code> draws fronts. All objectives are minimized.</p>
 <p>Each test function takes one point of shape (d,) or a batch of shape (..., d), where d is the number of variables, and returns objective values of shape (..., m), where m is the number of objectives. Here DTLZ2 with three objectives is evaluated at the center of its 12 variables:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -2982,6 +3324,15 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>[0.5        0.5        0.70710678]
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">disp</span><span class="p">(</span><span class="n">ypea</span><span class="p">.</span><span class="n">benchmarks</span><span class="p">.</span><span class="n">dtlz2</span><span class="p">(</span><span class="mf">0.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">),</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>    0.5000    0.5000    0.7071
+</code></pre></div>
+</div>
+</div>
+</div>
 <h2 id="problems">Problems<a class="headerlink" href="#problems" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3081,6 +3432,9 @@
 </tbody>
 </table>
 <p>DTLZ and WFG take the number of objectives <code>m</code> (default 3). WFG also takes the number of position parameters <code>k</code> (default 2 (m - 1), a multiple of m - 1). The other variables are distance parameters, 20 by default, and WFG2 and WFG3 need an even number of them. ZDT5 takes bits: 30 for the first variable and 5 for each of the others. <code>ypea.benchmarks.multi.REGISTRY</code> holds the metadata of each problem. This example asks WFG4 for its default number of variables with three objectives, its bounds with four variables, and the shape of its front:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
 <span class="n">b</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">multi</span><span class="o">.</span><span class="n">REGISTRY</span><span class="p">[</span><span class="s2">"wfg4"</span><span class="p">]</span>
@@ -3088,9 +3442,34 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>24 (array([0., 0., 0., 0.]), array([2., 4., 6., 8.])) concave
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: multi_registry() returns a row of MultiBenchmark objects, where Python has a dict.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">registry</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">benchmarks</span><span class="p">.</span><span class="n">multi_registry</span><span class="p">();</span>
+<span class="n">b</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">registry</span><span class="p">([</span><span class="n">registry</span><span class="p">.</span><span class="n">name</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"wfg4"</span><span class="p">);</span>
+<span class="p">[</span><span class="n">lb</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">bounds</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">default_dim</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">lb</span><span class="p">)</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">ub</span><span class="p">)</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">front</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>    24
+
+     0     0     0     0
+
+     2     4     6     8
+
+concave
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>The definitions follow Zitzler, Deb and Thiele (2000) for ZDT, Deb, Thiele, Laumanns and Zitzler (2001, ETH TIK report 112) for DTLZ, and Huband, Hingston, Barone and While (2006) for WFG.</p>
 <h3 id="as-problems">As problems<a class="headerlink" href="#as-problems" title="Permanent link">&para;</a></h3>
 <p><code>multi_problem(name, m=None, dim=None, front_points=1000)</code> gives a ready <code>Problem</code> with the usual bounds and size, and its sampled true front in <code>info["pareto_front"]</code>. The problem is vectorized: it evaluates a whole batch of solutions in one call. Its name holds the number of objectives and variables:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Python</label><label for="__tabbed_3_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ypea.benchmarks</span><span class="w"> </span><span class="kn">import</span> <span class="n">multi_problem</span>
 
 <span class="n">problem</span> <span class="o">=</span> <span class="n">multi_problem</span><span class="p">(</span><span class="s2">"dtlz2"</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
@@ -3098,9 +3477,22 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>dtlz2_m3_d12 3 (990, 3)
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">benchmarks</span><span class="p">.</span><span class="n">multi_problem</span><span class="p">(</span><span class="s">"dtlz2"</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">=</span><span class="mi">3</span><span class="p">);</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"%s %d %s\n"</span><span class="p">,</span><span class="w"> </span><span class="n">problem</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">problem</span><span class="p">.</span><span class="n">n_obj</span><span class="p">,</span><span class="w"> </span><span class="nb">mat2str</span><span class="p">(</span><span class="nb">size</span><span class="p">(</span><span class="n">problem</span><span class="p">.</span><span class="n">info</span><span class="p">.</span><span class="n">pareto_front</span><span class="p">)));</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>dtlz2_m3_d12 3 [990 3]
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>ZDT5 has one <code>Binary</code> variable, and the others one <code>Real</code> variable <code>x</code>. The <a href="../experiments/#several-objectives">experiment runner</a> uses the true front for IGD and hypervolume.</p>
 <h2 id="true-pareto-fronts">True Pareto fronts<a class="headerlink" href="#true-pareto-fronts" title="Permanent link">&para;</a></h2>
 <p><code>pareto_front(name, n_points, m)</code> samples the true front. It returns an array with one row per point and one column per objective:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ypea.benchmarks</span><span class="w"> </span><span class="kn">import</span> <span class="n">pareto_front</span>
 
 <span class="n">front</span> <span class="o">=</span> <span class="n">pareto_front</span><span class="p">(</span><span class="s2">"dtlz2"</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
@@ -3108,6 +3500,16 @@
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>(990, 3)
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">front</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">benchmarks</span><span class="p">.</span><span class="n">pareto_front</span><span class="p">(</span><span class="s">"dtlz2"</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<span class="nb">disp</span><span class="p">(</span><span class="nb">size</span><span class="p">(</span><span class="n">front</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>   990     3
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>DTLZ1 to DTLZ4 and WFG4 to WFG9 use the largest Das and Dennis lattice (<code>ypea.benchmarks.das_dennis</code>) with at most <code>n_points</code> points, so for three objectives you get 91, 990 or 5050. Most other fronts have exactly or at most <code>n_points</code> points, and ZDT5 always has its 31.</p>
 <div class="admonition note">
 <p class="admonition-title">Degenerate fronts</p>
@@ -3157,6 +3559,9 @@
 </tbody>
 </table>
 <p>The example scales a sample of 28 points of the DTLZ2 front by 1.05, so the points lie a little behind the front:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Python</label><label for="__tabbed_5_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ypea</span><span class="w"> </span><span class="kn">import</span> <span class="n">indicators</span> <span class="k">as</span> <span class="n">ind</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ypea.benchmarks</span><span class="w"> </span><span class="kn">import</span> <span class="n">pareto_front</span>
 
@@ -3173,6 +3578,24 @@
 <div class="highlight"><pre><span></span><code>0.1217 0.0526
 0.5872 0.1109
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">front</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">benchmarks</span><span class="p">.</span><span class="n">pareto_front</span><span class="p">(</span><span class="s">"dtlz2"</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<span class="n">points</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">1.05</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">benchmarks</span><span class="p">.</span><span class="n">pareto_front</span><span class="p">(</span><span class="s">"dtlz2"</span><span class="p">,</span><span class="w"> </span><span class="mi">28</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+
+<span class="n">igd</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">indicators</span><span class="p">.</span><span class="n">igd</span><span class="p">(</span><span class="n">points</span><span class="p">,</span><span class="w"> </span><span class="n">front</span><span class="p">);</span>
+<span class="n">gd</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">indicators</span><span class="p">.</span><span class="n">gd</span><span class="p">(</span><span class="n">points</span><span class="p">,</span><span class="w"> </span><span class="n">front</span><span class="p">);</span>
+<span class="n">hv</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">indicators</span><span class="p">.</span><span class="n">hypervolume</span><span class="p">(</span><span class="n">points</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">1.1</span><span class="w"> </span><span class="mf">1.1</span><span class="w"> </span><span class="mf">1.1</span><span class="p">]);</span>
+<span class="n">spacing</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">indicators</span><span class="p">.</span><span class="n">spacing</span><span class="p">(</span><span class="n">points</span><span class="p">);</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"%.4f %.4f\n"</span><span class="p">,</span><span class="w"> </span><span class="n">igd</span><span class="p">,</span><span class="w"> </span><span class="n">gd</span><span class="p">);</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"%.4f %.4f\n"</span><span class="p">,</span><span class="w"> </span><span class="n">hv</span><span class="p">,</span><span class="w"> </span><span class="n">spacing</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>0.1217 0.0526
+0.5872 0.1109
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>IGD measures both convergence and spread, so it needs a dense, even front sample (hundreds to thousands of points). GD measures only convergence. GD+ and IGD+ (Ishibuchi et al. 2015) never reward a set for being worse than another, which plain GD and IGD can.</p>
 <p>The hypervolume is exact for up to three objectives. Above that it is a Monte Carlo estimate from <code>n_samples</code> points (default one million), reproducible with <code>seed</code>. A common reference point is 1.1 times the nadir point of the true front, for example (1.1, 1.1, 1.1) for DTLZ2 with three objectives. An empty set gives inf for the distance indicators and 0 for the hypervolume.</p>
 <p>The indicators assume minimization. For a maximized objective, multiply its column of the points, the front and the reference point by -1. The experiment runner does this for you.</p>
@@ -3183,6 +3606,9 @@
 </figure>
 <h2 id="plots">Plots<a class="headerlink" href="#plots" title="Permanent link">&para;</a></h2>
 <p><code>ypea.plot.front</code> draws two objectives as a scatter plot, three in 3D, and more as parallel coordinates. It needs matplotlib (<code>pip install "ypea[plot]"</code>). This example runs NSGA-II on ZDT1 and saves its front, with the true front in gray, to <code>front.png</code>:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Python</label><label for="__tabbed_6_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
 <span class="n">problem</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">multi_problem</span><span class="p">(</span><span class="s2">"zdt1"</span><span class="p">)</span>
@@ -3190,6 +3616,18 @@
 <span class="n">ax</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">front</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">front</span><span class="o">.</span><span class="n">obj_values</span><span class="p">,</span> <span class="n">true_front</span><span class="o">=</span><span class="n">problem</span><span class="o">.</span><span class="n">info</span><span class="p">[</span><span class="s2">"pareto_front"</span><span class="p">])</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"front.png"</span><span class="p">)</span>
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: figures are saved with exportgraphics, here to tempdir.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">benchmarks</span><span class="p">.</span><span class="n">multi_problem</span><span class="p">(</span><span class="s">"zdt1"</span><span class="p">);</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">NSGAII</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">20000</span><span class="p">).</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="n">ax</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">plot</span><span class="p">.</span><span class="n">front</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">front</span><span class="p">.</span><span class="n">obj_values</span><span class="p">,</span><span class="w"> </span><span class="n">true_front</span><span class="p">=</span><span class="n">problem</span><span class="p">.</span><span class="n">info</span><span class="p">.</span><span class="n">pareto_front</span><span class="p">);</span>
+<span class="nb">exportgraphics</span><span class="p">(</span><span class="n">ax</span><span class="p">.</span><span class="n">Parent</span><span class="p">,</span><span class="w"> </span><span class="nb">fullfile</span><span class="p">(</span><span class="nb">tempdir</span><span class="p">,</span><span class="w"> </span><span class="s">"front.png"</span><span class="p">));</span>
+</code></pre></div>
+<p><img alt="MATLAB figure" src="../../snippets/guide/multi-objective-problems/plot_example.png" /></p>
+</div>
+</div>
+</div>
 <p>It draws several sets together, with <code>labels=</code> for the legend, <code>objectives=</code> for the axis names, and <code>kind="parallel"</code> for parallel coordinates with two or three objectives.</p>
 
 
@@ -3208,6 +3646,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -3226,7 +3666,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright 2026 Mostapha Kalami Heris, MIT license
+      Copyright 2026 Mostapha Kalami Heris, MIT license. MATLAB is a registered trademark of The MathWorks, Inc.
     </div>
   
   
@@ -3250,7 +3690,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

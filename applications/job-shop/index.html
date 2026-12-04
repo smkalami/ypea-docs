@@ -2735,6 +2735,345 @@
   
   
   
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference (MATLAB)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference (MATLAB)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems, results and runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/indicators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/neighborhoods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neighborhoods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-m/plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../comparison/" class="md-nav__link">
         
@@ -2955,6 +3294,9 @@
 <h2 id="the-model">The model<a class="headerlink" href="#the-model" title="Permanent link">&para;</a></h2>
 <p>A solution is an order of all operations: one <code>Permutation</code> variable with one item per operation. Item <code>i</code> belongs to job <code>i % n_jobs</code>, and the k-th item of a job in the order is its k-th operation. So every permutation gives a valid schedule, and no constraints are needed.</p>
 <p>The objective builds the schedule by going through the order. Each operation starts as early as possible: after the previous operation of its job, in the first idle gap on its machine that is long enough. Filling the gaps gives much shorter schedules than adding each operation at the end of its machine's queue.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
 
@@ -3019,6 +3361,72 @@
   feasible: True (violation 0)
   evaluations: 20000, iterations: 16, time: 2.28 s, stopped by: max_nfe
 </code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: MATLAB draws its own random numbers, so the results differ from Python's. Machines and jobs are numbered from 1.</em></p>
+<div class="highlight"><pre><span></span><code><span class="c">% ft06: each row is one job, as pairs of (machine, processing time) in the order the job needs them</span>
+<span class="n">ft06</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span><span class="w">  </span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="mi">6</span><span class="w">  </span><span class="mi">3</span><span class="w"> </span><span class="mi">7</span><span class="w">  </span><span class="mi">5</span><span class="w"> </span><span class="mi">3</span><span class="w">  </span><span class="mi">4</span><span class="w"> </span><span class="mi">6</span>
+<span class="w">    </span><span class="mi">1</span><span class="w"> </span><span class="mi">8</span><span class="w">  </span><span class="mi">2</span><span class="w"> </span><span class="mi">5</span><span class="w">  </span><span class="mi">4</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">    </span><span class="mi">2</span><span class="w"> </span><span class="mi">5</span><span class="w">  </span><span class="mi">3</span><span class="w"> </span><span class="mi">4</span><span class="w">  </span><span class="mi">5</span><span class="w"> </span><span class="mi">8</span><span class="w">  </span><span class="mi">0</span><span class="w"> </span><span class="mi">9</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="mi">1</span><span class="w">  </span><span class="mi">4</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">    </span><span class="mi">1</span><span class="w"> </span><span class="mi">5</span><span class="w">  </span><span class="mi">0</span><span class="w"> </span><span class="mi">5</span><span class="w">  </span><span class="mi">2</span><span class="w"> </span><span class="mi">5</span><span class="w">  </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w">  </span><span class="mi">4</span><span class="w"> </span><span class="mi">8</span><span class="w">  </span><span class="mi">5</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">    </span><span class="mi">2</span><span class="w"> </span><span class="mi">9</span><span class="w">  </span><span class="mi">1</span><span class="w"> </span><span class="mi">3</span><span class="w">  </span><span class="mi">4</span><span class="w"> </span><span class="mi">5</span><span class="w">  </span><span class="mi">5</span><span class="w"> </span><span class="mi">4</span><span class="w">  </span><span class="mi">0</span><span class="w"> </span><span class="mi">3</span><span class="w">  </span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="mi">1</span><span class="w"> </span><span class="mi">3</span><span class="w">  </span><span class="mi">3</span><span class="w"> </span><span class="mi">3</span><span class="w">  </span><span class="mi">5</span><span class="w"> </span><span class="mi">9</span><span class="w">  </span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="mi">4</span><span class="w">  </span><span class="mi">2</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="n">machines</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ft06</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">:</span><span class="k">end</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="c">% the data number machines from 0</span>
+<span class="n">times</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ft06</span><span class="p">(:,</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="mi">2</span><span class="p">:</span><span class="k">end</span><span class="p">);</span>
+<span class="p">[</span><span class="n">n_jobs</span><span class="p">,</span><span class="w"> </span><span class="n">n_machines</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">size</span><span class="p">(</span><span class="n">machines</span><span class="p">);</span>
+
+<span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Permutation</span><span class="p">(</span><span class="s">"order"</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">=</span><span class="n">n_jobs</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n_machines</span><span class="p">),</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">objective</span><span class="p">=@(</span><span class="n">sol</span><span class="p">)</span><span class="w"> </span><span class="n">makespan</span><span class="p">(</span><span class="n">sol</span><span class="p">.</span><span class="n">order</span><span class="p">,</span><span class="w"> </span><span class="n">machines</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="p">),</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">name</span><span class="p">=</span><span class="s">"ft06"</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">optimum</span><span class="p">=</span><span class="mi">55</span><span class="p">);</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">ILS</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">20000</span><span class="p">).</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">summary</span><span class="p">())</span>
+
+<span class="k">function</span><span class="w"> </span>span<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">makespan</span><span class="p">(</span>order, machines, times<span class="p">)</span>
+<span class="p">[</span><span class="n">n_jobs</span><span class="p">,</span><span class="w"> </span><span class="n">n_machines</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">size</span><span class="p">(</span><span class="n">machines</span><span class="p">);</span>
+<span class="n">job_ready</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_jobs</span><span class="p">);</span>
+<span class="n">next_op</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_jobs</span><span class="p">);</span>
+<span class="n">busy</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cell</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_machines</span><span class="p">);</span><span class="w">  </span><span class="c">% for each machine, its [start end] intervals in time order</span>
+<span class="k">for</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">n_machines</span>
+<span class="w">    </span><span class="n">busy</span><span class="p">{</span><span class="n">m</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="k">end</span>
+
+<span class="k">for</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">order</span>
+<span class="w">    </span><span class="n">job</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">item</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">n_jobs</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">op</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">next_op</span><span class="p">(</span><span class="n">job</span><span class="p">);</span>
+<span class="w">    </span><span class="n">machine</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">machines</span><span class="p">(</span><span class="n">job</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">time</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">times</span><span class="p">(</span><span class="n">job</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">);</span>
+
+<span class="w">    </span><span class="nb">start</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">job_ready</span><span class="p">(</span><span class="n">job</span><span class="p">);</span>
+<span class="w">    </span><span class="n">intervals</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">busy</span><span class="p">{</span><span class="n">machine</span><span class="p">};</span>
+<span class="w">    </span><span class="n">position</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">size</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="nb">i</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="nb">size</span><span class="p">(</span><span class="n">intervals</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nb">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">time</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">intervals</span><span class="p">(</span><span class="nb">i</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">  </span><span class="c">% it fits in the idle gap before this interval</span>
+<span class="w">            </span><span class="n">position</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">i</span><span class="p">;</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">        </span><span class="k">end</span>
+<span class="w">        </span><span class="nb">start</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="nb">start</span><span class="p">,</span><span class="w"> </span><span class="n">intervals</span><span class="p">(</span><span class="nb">i</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">));</span>
+<span class="w">    </span><span class="k">end</span>
+
+<span class="w">    </span><span class="n">busy</span><span class="p">{</span><span class="n">machine</span><span class="p">}</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">intervals</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">position</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p">:);</span><span class="w"> </span><span class="nb">start</span><span class="p">,</span><span class="w"> </span><span class="nb">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">time</span><span class="p">;</span><span class="w"> </span><span class="n">intervals</span><span class="p">(</span><span class="n">position</span><span class="p">:</span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="p">:)];</span>
+<span class="w">    </span><span class="n">job_ready</span><span class="p">(</span><span class="n">job</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">time</span><span class="p">;</span>
+<span class="w">    </span><span class="n">next_op</span><span class="p">(</span><span class="n">job</span><span class="p">)</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">end</span>
+<span class="n">span</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">job_ready</span><span class="p">);</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>ILS on ft06
+  best objective value: 55
+  error: 0
+  feasible: true (violation 0)
+  evaluations: 20000, iterations: 16, time: 15.3 s, stopped by: max_nfe
+</code></pre></div>
+</div>
+</div>
+</div>
 <p>Iterated local search finds the optimal makespan of 55 in about two seconds. The full script, <code>examples/applications/job_shop.py</code>, also solves ft10 and draws the Gantt chart below.</p>
 <h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
 <p>Five algorithms that suit permutations, each with 10 seeded runs: 20 000 evaluations on ft06 and 300 000 on ft10. GA and SA use the <a href="../../guide/operators/">native permutation operators</a> (<code>space="native"</code>). The gap is the distance of the best run from the optimum.</p>
@@ -3141,6 +3549,8 @@
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
@@ -3159,7 +3569,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright 2026 Mostapha Kalami Heris, MIT license
+      Copyright 2026 Mostapha Kalami Heris, MIT license. MATLAB is a registered trademark of The MathWorks, Inc.
     </div>
   
   
@@ -3183,7 +3593,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "content.tabs.link", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
