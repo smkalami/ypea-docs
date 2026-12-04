@@ -3403,10 +3403,11 @@
 </div>
 <h2 id="three-steps">Three steps<a class="headerlink" href="#three-steps" title="Permanent link">&para;</a></h2>
 <p>Define the problem, choose an algorithm, and call <code>solve</code>.</p>
-<pre class="mermaid"><code>flowchart LR
-    A["1. Problem&lt;br&gt;variables and objective"] --&gt; B["2. Algorithm&lt;br&gt;settings and stopping rule"]
-    B --&gt; C["3. solve(problem, seed)"]
-    C --&gt; D["Result&lt;br&gt;best solution, history"]</code></pre>
+<pre class="mermaid"><code>%%{init: {"flowchart": {"curve": "monotoneY"}}}%%
+flowchart LR
+    A("1. Problem&lt;br&gt;variables and objective") --&gt; B("2. Algorithm&lt;br&gt;settings and stopping rule")
+    B --&gt; C("3. solve(problem, seed)")
+    C --&gt; D("Result&lt;br&gt;best solution, history")</code></pre>
 <p><strong>1. Define the problem.</strong> A problem has decision variables and an objective. Here the variable is <code>x</code>, ten real numbers in [-5.12, 5.12]. The objective gets a decoded solution, with one attribute per variable (so <code>sol.x</code> is the array of ten numbers), and returns a number. The default sense is minimization. Use <code>sense="max"</code> to maximize.</p>
 <p><strong>2. Choose an algorithm.</strong> Settings go to the constructor, which checks them. Every algorithm takes <code>max_iter</code>, <code>pop_size</code>, <code>max_nfe</code>, <code>target</code>, <code>max_time</code> and <code>display</code>. <code>max_nfe</code> is the budget: the run stops after this many evaluations of the objective (NFE means number of function evaluations). <code>pop_size</code> is the number of solutions a population algorithm works with in each iteration. <a href="../guide/algorithms/">Algorithms</a> explains the other stopping rules.</p>
 <p><strong>3. Solve.</strong> <code>solve</code> runs the algorithm and returns a <code>Result</code>. The <code>seed</code> fixes the random numbers, so the same seed always gives the same result.</p>

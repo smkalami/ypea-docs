@@ -377,6 +377,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#author" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Author
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#citing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3298,6 +3309,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#author" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Author
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#citing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3488,15 +3510,18 @@
 </div>
 <p>The sphere has no constraints, so every solution is feasible with violation 0. The run used its whole budget of evaluations and stopped because of <code>max_nfe</code>.</p>
 <h2 id="how-it-fits-together">How it fits together<a class="headerlink" href="#how-it-fits-together" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>flowchart TB
-    P["Problem: variables, objective, sense, constraints"] --&gt; A["Algorithm: GA, PSO, DE, CMA-ES, NSGA-II, ..."]
-    A -- "codes in [0, 1]" --&gt; E["Evaluator: decodes, evaluates, counts, keeps the best"]
+<pre class="mermaid"><code>%%{init: {"flowchart": {"curve": "monotoneY"}}}%%
+flowchart TB
+    P("Problem: variables, objective, sense, constraints") --&gt; A("Algorithm: GA, PSO, DE, CMA-ES, NSGA-II, ...")
+    A -- "codes in [0, 1]" --&gt; E("Evaluator: decodes, evaluates, counts, keeps the best")
     E -- "values and violations" --&gt; A
-    C["Comparator: min or max, constraint rules, Pareto dominance"] -.- A
-    E --&gt; R["Result: best, front, history"]
-    R --&gt; X["Plots, experiments, statistics, tuning"]</code></pre>
+    C("Comparator: min or max, constraint rules, Pareto dominance") -.- A
+    E --&gt; R("Result: best, front, history")
+    R --&gt; X("Plots, experiments, statistics, tuning")</code></pre>
 <p>You describe the problem. The algorithm never sees your variable types. It searches over codes, plain numbers in [0, 1] that stand for a solution. The evaluator decodes the codes into your variables, calls your objective, counts the evaluations and keeps the best solution.</p>
 <p>Next: <a href="getting-started/">Getting started</a>, then the <a href="guide/problems/">user guide</a> or an <a href="algorithms/">algorithm</a>.</p>
+<h2 id="author">Author<a class="headerlink" href="#author" title="Permanent link">&para;</a></h2>
+<p>YPEA was created and is maintained by Mostapha Kalami Heris (<a href="https://orcid.org/0000-0002-2425-3796">ORCID</a>, <a href="https://yarpiz.com">Yarpiz</a>), for Python, MATLAB and the browser (YPEA Studio).</p>
 <h2 id="citing">Citing<a class="headerlink" href="#citing" title="Permanent link">&para;</a></h2>
 <p>If you use YPEA in research, see <a href="citing/">Citing</a>.</p>
 <h2 id="license">License<a class="headerlink" href="#license" title="Permanent link">&para;</a></h2>

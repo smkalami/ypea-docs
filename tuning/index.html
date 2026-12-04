@@ -3367,15 +3367,16 @@
 <h2 id="how-racing-works">How racing works<a class="headerlink" href="#how-racing-works" title="Permanent link">&para;</a></h2>
 <p>A race runs several settings on a stream of instances, each instance being one problem with one seed shared by all settings. On each instance the results are ranked: smallest error first (or best objective value without a known optimum), and infeasible results last. After <code>first_test</code> instances (5 by default), a Friedman test checks whether the average ranks of the settings differ more than chance would explain. If they do, a post hoc test (Holm corrected) drops the settings that are clearly worse than the best. See <a href="../guide/experiments/#statistical-tests">Statistical tests</a> for these tests. The race goes on, one instance at a time, until few settings are left or its share of the budget is used.</p>
 <p>Iterated racing repeats this. The first race starts from random settings. The survivors (elites) keep their results and go on to the next race, together with new settings drawn near them, closer each iteration. Tuning ends when the budget is used.</p>
-<pre class="mermaid"><code>flowchart TB
-    D["draw settings&lt;br&gt;from the space"] --&gt; R["race on instances&lt;br&gt;(problem, seed)"]
-    R --&gt; F{"Friedman test&lt;br&gt;after first_test&lt;br&gt;instances"}
-    F -- "clearly worse" --&gt; X["drop"]
-    F -- "still in" --&gt; R
-    R --&gt; E["elites"]
-    E --&gt; N["draw new settings&lt;br&gt;near the elites"]
+<pre class="mermaid"><code>%%{init: {"flowchart": {"curve": "monotoneY"}}}%%
+flowchart TB
+    D("draw settings&lt;br&gt;from the space") --&gt; R("race: run every setting&lt;br&gt;on the next instance")
+    R --&gt; F{"Friedman test&lt;br&gt;after first_test instances"}
+    F -- "clearly worse" --&gt; X("drop")
+    F -- "race goes on" --&gt; R
+    F -- "race over" --&gt; E("elites")
+    E -- "budget left" --&gt; N("draw new settings&lt;br&gt;near the elites")
     N --&gt; R
-    E --&gt; B["best setting&lt;br&gt;when the budget is used"]</code></pre>
+    E -- "budget used" --&gt; B("best setting")</code></pre>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
 <p>This example tunes every setting of DE on four shifted and rotated classic functions in 10 dimensions (see <a href="../guide/benchmarks/#shift-and-rotation">Benchmarks</a>). <code>budget=2000</code> allows 2000 runs in total, each with at most 20 000 evaluations (calls of the objective function). With 4 worker processes it takes one to two minutes. The <code>if __name__ == "__main__":</code> line is needed for worker processes on Windows and macOS:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">MATLAB</label></div>

@@ -3337,13 +3337,14 @@
 </ul>
 <h2 id="how-a-run-works">How a run works<a class="headerlink" href="#how-a-run-works" title="Permanent link">&para;</a></h2>
 <p>A run creates a first set of solutions, then repeats one iteration (a step that creates and evaluates new solutions) until a stopping rule is met. <a href="../callbacks/">Callbacks</a> run after every iteration.</p>
-<pre class="mermaid"><code>flowchart TB
-    S["solve(problem, seed)"] --&gt; I["initialize: create and evaluate&lt;br&gt;the first solutions"]
+<pre class="mermaid"><code>%%{init: {"flowchart": {"curve": "monotoneY"}}}%%
+flowchart TB
+    S("solve(problem, seed)") --&gt; I("initialize: create and evaluate&lt;br&gt;the first solutions")
     I --&gt; T{"stopping rule met?&lt;br&gt;max_iter, max_nfe, target,&lt;br&gt;max_time, callback"}
-    T -- no --&gt; IT["iterate: create new solutions,&lt;br&gt;evaluate them, select"]
-    IT --&gt; CB["callbacks"]
+    T -- no --&gt; IT("iterate: create new solutions,&lt;br&gt;evaluate them, select")
+    IT --&gt; CB("callbacks")
     CB --&gt; T
-    T -- yes --&gt; R["Result"]</code></pre>
+    T -- yes --&gt; R("Result")</code></pre>
 <h2 id="common-settings">Common settings<a class="headerlink" href="#common-settings" title="Permanent link">&para;</a></h2>
 <p>Every algorithm accepts these, next to its own settings:</p>
 <table>
