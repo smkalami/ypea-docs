@@ -1,0 +1,4004 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Yarpiz Evolutionary Algorithms: define an optimization problem once, solve it with any metaheuristic.">
+      
+      
+        <meta name="author" content="Mostapha Kalami Heris">
+      
+      
+        <link rel="canonical" href="https://smkalami.github.io/ypea-docs/changes/">
+      
+      
+        <link rel="prev" href="../comparison/">
+      
+      
+        <link rel="next" href="../changelog/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Changes from the original toolbox - YPEA for Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#changes-from-the-original-toolbox" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="YPEA for Python" class="md-header__button md-logo" aria-label="YPEA for Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            YPEA for Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changes from the original toolbox
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/smkalami/ypea-python" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    smkalami/ypea-python
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="YPEA for Python" class="md-nav__button md-logo" aria-label="YPEA for Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    YPEA for Python
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/smkalami/ypea-python" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    smkalami/ypea-python
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems and variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/objectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objectives and constraints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/multi-objective/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple objectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results and plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/callbacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Callbacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/ask-tell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask and tell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/test-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/multi-objective-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-objective benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments and statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/job-shop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job shop scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/project-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/graph-coloring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph coloring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/economic-dispatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic dispatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/pid-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PID controller tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/portfolio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/antenna-array/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antenna array design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/tsp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traveling salesman problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/vrptw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle routing with time windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/inventory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inventory control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supply chain network design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/water-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water network design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../applications/system-identification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algorithms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/abc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ABC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/acor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACOR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/ant-colony/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ant colony optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/ant-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/ant-colony-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/max-min-ant-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MMAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/ba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/bbo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BBO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/ca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/cmaes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMA-ES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/de/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/fa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/ga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/grasp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRASP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/hill-climbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/hs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/ica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/ils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ILS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/ipop-cmaes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPOP-CMA-ES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/iwo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IWO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/jade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JADE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/lshade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L-SHADE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/nelder-mead/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nelder-Mead
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/nsga2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSGA-II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/nsga3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSGA-III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/pso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/random-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Random Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/sa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/sequence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/memetic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memetic runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/shade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SHADE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/tlbo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLBO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/tabu-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/vns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/moead/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MOEA/D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/mopso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MOPSO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/spea2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SPEA2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems, results and runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/indicators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/neighborhoods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neighborhoods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with other libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changes from the original toolbox
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changes from the original toolbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#problems-and-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems and variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#algorithm-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithm framework
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Algorithms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PSO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#de" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cma-es" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CMA-ES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iwo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IWO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#abc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ABC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACOR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bbo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BBO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ICA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tlbo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLBO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kept-from-the-original" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kept from the original
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples-and-test-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples and test problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#default-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default values
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Default values">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-search-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local search methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#differences-from-the-papers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Differences from the papers
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#problems-and-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems and variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#algorithm-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithm framework
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithms
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Algorithms">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PSO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#de" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cma-es" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CMA-ES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iwo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IWO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#abc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ABC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACOR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bbo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BBO
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ICA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tlbo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLBO
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kept-from-the-original" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kept from the original
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples-and-test-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples and test problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#default-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default values
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Default values">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-search-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local search methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#differences-from-the-papers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Differences from the papers
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="changes-from-the-original-toolbox">Changes from the original toolbox<a class="headerlink" href="#changes-from-the-original-toolbox" title="Permanent link">&para;</a></h1>
+<p>YPEA for Python keeps the ideas and names of the original YPEA toolbox (v1.1), fixes its known defects and follows the published version of each algorithm. Results do not match the original run for run, because the random number generators differ. This page lists every behavior change.</p>
+<p>Codes such as F1, V1 and A1 label the defects found in a review of the original code: F for the framework, V for variable types, A for algorithms.</p>
+<h2 id="problems-and-variables">Problems and variables<a class="headerlink" href="#problems-and-variables" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Original</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Indices</td>
+<td>Permutations, selections and partitions are 1 based.</td>
+<td>0 based.</td>
+</tr>
+<tr>
+<td>Integer decoding (V1)</td>
+<td>A code of exactly 1 decodes to <code>ub + 1</code>.</td>
+<td>Decodes to <code>ub</code>. Every value in [lb, ub] is equally likely.</td>
+</tr>
+<tr>
+<td>Fixed sum decoding (V2)</td>
+<td>All zero codes give NaN.</td>
+<td>The target is shared equally.</td>
+</tr>
+<tr>
+<td>Fixed sum types</td>
+<td><code>fixed_sum</code>, <code>fixed_row_sum</code>, <code>fixed_column_sum</code>.</td>
+<td>One type, <code>FixedSum(axis=None, 1 or 0)</code>.</td>
+</tr>
+<tr>
+<td>Encoding</td>
+<td>Decode only.</td>
+<td>Every type also has <code>encode()</code>, which turns a known solution into codes.</td>
+</tr>
+<tr>
+<td>Variable type lookup (F7)</td>
+<td>Scans the toolbox folder on every <code>ypea_var</code> call.</td>
+<td>Types are classes. Subclass <code>Variable</code> to add one.</td>
+</tr>
+<tr>
+<td>Stopping rules</td>
+<td><code>goal</code> and <code>max_nfe</code> are set on the problem, and <code>max_iter</code> (100) always applies.</td>
+<td><code>target</code> (the old <code>goal</code>), <code>max_nfe</code>, <code>max_iter</code> and <code>max_time</code> are set on the algorithm, and the first limit reached stops the run. <code>max_iter</code> defaults to None. 100 iterations apply only when no limit is given at all, so <code>max_nfe</code> alone is never cut short.</td>
+</tr>
+<tr>
+<td>Constraints</td>
+<td>The user writes a penalty into the objective.</td>
+<td>The objective may return <code>(f, g)</code>. <code>Problem(constraints="feasibility")</code> (default) or <code>constraints="penalty"</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="algorithm-framework">Algorithm framework<a class="headerlink" href="#algorithm-framework" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Original</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ties (F1)</td>
+<td>A tie counts as better.</td>
+<td>Strictly better only. DE still accepts ties, as Storn and Price do.</td>
+</tr>
+<tr>
+<td>Evaluation budget (F3)</td>
+<td><code>max_nfe</code> is checked after each iteration, so it can be exceeded.</td>
+<td>Never exceeded. Rows past the budget are not evaluated.</td>
+</tr>
+<tr>
+<td>Best solution</td>
+<td>Each algorithm updates it, some only once per iteration.</td>
+<td>The framework updates it after every evaluation and keeps the exact trace of improvements.</td>
+</tr>
+<tr>
+<td>Selection probabilities (F2)</td>
+<td><code>exp(-beta * f)</code> on raw objective values, which overflows and depends on the scale and sign of <code>f</code>.</td>
+<td>Based on ranks, so independent of scale and sign.</td>
+</tr>
+<tr>
+<td>Reproducibility (F5)</td>
+<td>Uses the global random state.</td>
+<td><code>solve(problem, seed=...)</code>: the same seed gives the same result. <code>seed=ypea.StudioRng(n)</code> draws the same numbers as YPEA Studio.</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>One solution at a time.</td>
+<td>Also vectorized (<code>vectorized=True</code>) or parallel (<code>executor=</code>). Objective values that are not finite (NaN, inf, -inf) count as the worst, and NaN constraint values as infinite violation.</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>On by default, one line per iteration.</td>
+<td>Off by default. Use <code>display=True</code> or <code>callbacks=[ypea.callbacks.Print()]</code>.</td>
+</tr>
+<tr>
+<td>Plots</td>
+<td>Methods of the algorithm class.</td>
+<td><code>ypea.plot.convergence(result)</code>.</td>
+</tr>
+<tr>
+<td>Setting names</td>
+<td><code>wdamp</code> (PSO), <code>type</code> (BA), <code>mutation_prob</code> (BBO) and <code>selection="roulettewheel"</code> (GA).</td>
+<td><code>w_damp</code>, <code>variant</code>, <code>mutation_rate</code> and <code>selection="roulette"</code>. The old names still work. The first three give a deprecation warning and will be removed in version 2.0.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="algorithms">Algorithms<a class="headerlink" href="#algorithms" title="Permanent link">&para;</a></h2>
+<p>Changed defaults are listed with their evidence under <a href="#default-values">Default values</a>.</p>
+<h3 id="pso">PSO<a class="headerlink" href="#pso" title="Permanent link">&para;</a></h3>
+<ul>
+<li>All particles move at once (synchronous). In the original the global best changed during the loop over particles.</li>
+<li>New defaults for <code>w</code>, <code>w_final</code> and <code>max_velocity</code>. <code>w=1, w_damp=0.99, w_final=None, max_velocity=None</code> gives the original damping without a velocity limit.</li>
+</ul>
+<h3 id="de">DE<a class="headerlink" href="#de" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>rand-to-best</code> works (A1). The original crashed on a typo.</li>
+<li>Exponential crossover copies, from a random start, a run of consecutive components whose length depends on <code>crossover_prob</code> (A2). The original ignored <code>crossover_prob</code> and could copy more than all components. Storn and Price (1997) describe only binomial crossover, so this follows the usual rule.</li>
+<li><code>target-to-best</code> is also available under its usual name, <code>current-to-best</code>.</li>
+<li>A strategy can be given as <code>DE("DE/best/2/bin")</code> or with the separate settings.</li>
+<li>Trial vectors are built from the population at the start of the iteration (synchronous).</li>
+<li>In <code>rand-to-best</code>, the best minus base difference uses the same jittered scale factor as the random differences.</li>
+<li>Strategy names count the random difference vectors only: <code>current-to-best/1</code> adds the best minus current difference and one random difference. Some textbooks (for example Engelbrecht 2007) call the same strategy <code>current-to-best/2</code>.</li>
+<li>New defaults for <code>beta_min</code>, <code>beta_max</code> and <code>crossover_prob</code>. <code>beta_min=0.2, beta_max=0.9, crossover_prob=0.2</code> gives the original values.</li>
+</ul>
+<h3 id="ga">GA<a class="headerlink" href="#ga" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Roulette wheel selection is rank-based (F2). <code>selection="tournament"</code> is new.</li>
+<li>New default <code>crossover_inflation=0.5</code> (BLX-0.5). The original used 0.1.</li>
+</ul>
+<h3 id="sa">SA<a class="headerlink" href="#sa" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>selection="pool"</code> (default) ranks all moves of the population together and makes the k-th best move the candidate of the k-th best current solution. The original used the same pool but kept the current solutions in their stored order instead of sorting them.</li>
+<li><code>selection="chain"</code> is new: each solution keeps the best of its own <code>move_count</code> moves, giving independent chains.</li>
+<li>The Metropolis rule follows the problem's comparison rules. With feasibility rules, delta is the difference in violation when the violations differ, otherwise the difference in objective. With a penalty, it is the difference in penalized objective.</li>
+<li>The temperature never falls below <code>final_temp</code>.</li>
+<li>When only <code>max_nfe</code> is set, the cooling schedule is fitted to the number of iterations the budget allows.</li>
+</ul>
+<h3 id="cma-es">CMA-ES<a class="headerlink" href="#cma-es" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Rewritten from Hansen's tutorial (2016). Only the current mean, covariance, paths and step size are kept, so memory no longer grows with <code>max_iter</code> (A9).</li>
+<li><code>mu</code> comes from the population size in effect when the run starts (A8). The original fixed it at construction from the default population size.</li>
+<li>The step size update is the standard one, without the original's extra power of 0.3 (A10).</li>
+<li>Samples outside [0, 1] are reflected at the bounds, and the reflected points are used for the update. The original clipped them, which distorted the distribution (A10).</li>
+<li>Only the initial mean is evaluated, once. The original evaluated the mean every iteration.</li>
+<li>New settings: <code>sigma0</code> (fixed at 0.3 before) and <code>x0</code>, the initial mean.</li>
+<li>Recombination weights and learning rates follow Table 1 of the tutorial (equations 48 to 58), with positive weights only.</li>
+<li>The step size is capped at 1, the width of the whole search space in code units.</li>
+<li>Samples use the symmetric root of the covariance, mean + sigma * B D B^T z. The tutorial writes B D z, which has the same distribution, but the symmetric form does not depend on the signs or basis of the eigenvectors, so seeded runs are the same on every platform. Seeded CMA-ES and IPOP-CMA-ES results changed once, in 0.4.0.</li>
+<li>The default <code>pop_size</code> changed (see the table).</li>
+</ul>
+<h3 id="iwo">IWO<a class="headerlink" href="#iwo" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The step size follows the paper's nonlinear schedule from <code>step_size</code> to <code>final_step_size</code> with <code>modulation_index</code>, over the whole run (the largest share used of <code>max_nfe</code>, <code>max_iter</code> or <code>max_time</code>). The original multiplied the step size by <code>step_size_damp = 0.001</code> every iteration, which stopped the search after one or two iterations (A13).</li>
+<li>The run starts with <code>initial_pop_size</code> weeds (A14). The original started with <code>pop_size</code>.</li>
+<li>Seed counts follow the paper, linear between the worst and best objective value. When all weeds have the same value, every weed gets the maximum number of seeds. The original divided by zero (A11).</li>
+<li>With constraints, seed counts come from ranks (<code>fitness="auto"</code>, the default). <code>fitness="paper"</code> or <code>fitness="rank"</code> forces one rule.</li>
+</ul>
+<h3 id="abc">ABC<a class="headerlink" href="#abc" title="Permanent link">&para;</a></h3>
+<ul>
+<li>An employed or onlooker bee changes one random component, v_j = x_j + phi (x_j - x_kj) with phi uniform in [-max_acceleration, max_acceleration], as in the paper. The original changed every component.</li>
+<li>A source's trial counter resets to 0 when the source improves. The original never reset it.</li>
+<li>At most one scout per iteration: the source with the largest trial counter, if it has reached the limit. The original replaced every source at the limit.</li>
+<li>Onlooker probabilities use the fitness of Karaboga's reference code, 1/(1 + f) for f &gt;= 0 and 1 + |f| otherwise (F2). With constraints, ranks are used (<code>fitness="auto"</code>, the default). <code>fitness="paper"</code> or <code>"rank"</code> forces one rule.</li>
+<li>Both bee phases are evaluated as one batch. Each source keeps the best candidate its onlookers found, if it is better.</li>
+<li>New defaults for <code>onlooker_count</code> and <code>trial_limit</code>.</li>
+</ul>
+<h3 id="acor">ACOR<a class="headerlink" href="#acor" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Each new solution picks one guiding solution from the archive and samples all its components from it. The original picked a new guide for each component.</li>
+<li>When objective values tie, archive members are kept first.</li>
+</ul>
+<h3 id="ba">BA<a class="headerlink" href="#ba" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Maximization works (A5). The original crashed on every maximization problem.</li>
+<li>The probabilistic mode scores sites by rank instead of <code>1 ./ obj_values</code> (A6). The scores still average 1, and the rejection thresholds (0.6, 0.2, 0.05, 0) are unchanged.</li>
+<li>The standard mode draws every recruited bee uniformly from the patch around its site, in all components (Pham et al.). <code>neighborhood="component"</code> gives the original move, which changes one random component. The probabilistic mode always uses the one component move.</li>
+<li>A site moves to its best recruited bee only when that bee is strictly better.</li>
+</ul>
+<h3 id="bbo">BBO<a class="headerlink" href="#bbo" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>alpha</code> is the weight of the immigrating feature: x + alpha (x_j - x). Simon's book (2013, eq. 14.19) puts the weight on the current feature, a = 1 - alpha, so alpha = 1 here is the book's a = 0, plain copying.</li>
+<li>The default <code>alpha</code> is 1, which copies the feature as in Simon (2008). <code>alpha=0.9</code> gives the original blend.</li>
+<li>The migration source is never the habitat itself. Populations of one or two habitats no longer divide by zero.</li>
+<li><code>keep_rate</code> and <code>mutation_rate</code> must be in [0, 1].</li>
+</ul>
+<h3 id="ca">CA<a class="headerlink" href="#ca" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Influence types 2, 3 and 4 change only component j with the step for component j (A4). The original added the step to the whole position vector inside the loop over j.</li>
+<li>The best <code>pop_size</code> of parents and offspring survive, a deterministic form of the CAEP tournament (Chung and Reynolds 1998, each solution against c = 40 random rivals). The original had no selection. <code>survival="offspring"</code> gives the original scheme.</li>
+<li>The belief space (normative and situational knowledge) is updated with the problem's comparison rules, so maximization and constraints work.</li>
+<li>At least two solutions are accepted. With one, the normative intervals have zero width and the search stalls.</li>
+<li>The four influence types keep their original definitions. They are CAEP(Ns), CAEP(Sd), CAEP(Ns+Sd) and CAEP(Nsd) of Chung and Reynolds (1998), Section 3.7, also in Engelbrecht (2007), Section 14.3.4, with two differences. Every step is multiplied by <code>alpha</code>, which the source does not have, so <code>alpha=1</code> reproduces types 1 and 3, and type 4 with <code>beta=0.2</code> (the paper's value). Type 2 uses a constant step of 0.1 alpha, where the paper allows a constant or a self adapted step.</li>
+<li>New defaults for <code>influence_type</code> and <code>beta</code>.</li>
+</ul>
+<h3 id="fa">FA<a class="headerlink" href="#fa" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A firefly moves only toward strictly brighter fireflies (A12). The brightest firefly makes a random walk of <code>alpha * delta * U(-1, 1)</code>. The paper's random term is alpha (rand - 1/2) in problem units.</li>
+<li>Each firefly moves toward every brighter firefly in turn, and the moves add up. It is evaluated once after all its moves, so an iteration costs <code>pop_size</code> evaluations. The original evaluated one candidate per brighter firefly (up to <code>pop_size</code> squared evaluations) and kept only the best.</li>
+</ul>
+<h3 id="hs">HS<a class="headerlink" href="#hs" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Pitch adjustment uses the damped bandwidth, so <code>fret_width_damp</code> has an effect (A3).</li>
+<li>Pitch adjustment adds <code>bandwidth * U(-1, 1)</code>, the uniform step of Lee and Geem (2005), whose bandwidth is a fixed distance with no stated value. The original used a normal distribution.</li>
+<li><code>fret_width_damp=1</code> keeps the bandwidth fixed, and <code>new_count=1</code> gives the paper's one new harmony per iteration. The 2001 paper itself moves discrete values to a neighboring value.</li>
+<li>New default <code>par=0.35</code>.</li>
+</ul>
+<h3 id="ica">ICA<a class="headerlink" href="#ica" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Empire power and the competition use rank-based costs, so they work for maximization, any objective scale, and constraints (F2). The total cost of an empire is c(imperialist) + zeta * mean(c(colonies)), where c is the normalized rank from 0 (best) to 1 (worst).</li>
+<li>A collapsed empire's imperialist really becomes a colony of an empire drawn by the same competition (A7).</li>
+<li>The weakest empire never wins the competition for its own colony: the winner is drawn among the other empires only.</li>
+<li>The initial colonies are split in proportion to the imperialists' power, as in the paper, with the rank-based power and largest remainder rounding so the counts add up. The original drew the empire of each colony at random.</li>
+<li>A colony that revolts is evaluated once. The original evaluated it twice.</li>
+<li>Each iteration evaluates exactly <code>pop_size</code> solutions.</li>
+<li>New defaults from the paper for <code>assimilation_coeff</code>, <code>zeta</code>, <code>empire_count</code> and <code>competition</code>. <code>competition="roulette"</code> gives the original draw.</li>
+</ul>
+<h3 id="tlbo">TLBO<a class="headerlink" href="#tlbo" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Each phase updates all learners at once (synchronous). The original updated them one by one.</li>
+<li>A learner moves away from its partner only if it is strictly better than the partner, otherwise toward it, as in the paper.</li>
+<li><code>pop_size</code> must be at least 2.</li>
+<li>An iteration costs <code>2 * pop_size</code> evaluations, one per learner in each phase. The paper counts <code>pop_size</code> per generation, so its evaluation budgets are half the real cost.</li>
+</ul>
+<h2 id="kept-from-the-original">Kept from the original<a class="headerlink" href="#kept-from-the-original" title="Permanent link">&para;</a></h2>
+<p>These choices of the original toolbox differ from the papers but stay, so ported code behaves the same way:</p>
+<ul>
+<li><strong>ACOR:</strong> each component is sampled along its own axis. The paper rotates the coordinate system of each ant (Appendix A), which helps on rotated functions.</li>
+<li><strong>BA:</strong> the probabilistic mode and its thresholds, which are the original author's own design. The geometric damping of the patch size (<code>dance_radius_damp</code>, 1 gives a fixed patch). Derived counts round half away from zero (the original rounding).</li>
+<li><strong>BBO:</strong> Gaussian mutation with a fixed probability per feature and a shrinking step. Simon (2008) mutates by species count probability and replaces the feature with a random value.</li>
+<li><strong>DE:</strong> trial components outside [0, 1] are clipped to the bound. Some textbooks reset them at random instead.</li>
+<li><strong>FA:</strong> the distance is divided by sqrt(d), the attraction term has a random factor U(0, 1), the new fireflies are merged with the old ones, and <code>delta</code> scales the random step.</li>
+<li><strong>GA:</strong> (mu + lambda) survival of parents, children and mutants. The crossover and mutation counts round halves up.</li>
+<li><strong>ICA:</strong> the power is exponential in rank-based costs. Assimilation draws an independent U(0, beta) factor per component, without the paper's random angle. Each imperialist tries one Gaussian revolution per iteration and keeps it only if better, while a revolved colony always keeps the change. After each competition only the weakest empire is checked for collapse, so an empty empire lasts until it is the weakest.</li>
+<li><strong>PSO:</strong> particles that leave [0, 1] are clipped and the offending velocity components reversed. <code>use_constriction_coeffs</code> scales phi1 and phi2 up to a sum of 4 when their sum is below 4.</li>
+</ul>
+<h2 id="examples-and-test-problems">Examples and test problems<a class="headerlink" href="#examples-and-test-problems" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The scripts in <code>examples</code> follow the examples of the original toolbox. <code>sphere_all.py</code> runs every algorithm with its original example settings. The algorithm pages use the defaults.</li>
+<li><code>ypea.problems.small_knapsack()</code> is the 20-item knapsack of the original documentation (optimum 73). The original subtracts a penalty in the objective, and <code>examples/knapsack.py</code> returns the constraint instead.</li>
+<li><code>ypea.problems.circle_tsp()</code> is the TSP of the original SA example. Its optimum is the perimeter of the regular polygon, <code>2 n radius sin(pi / n)</code>. The original example used the circumference <code>2 pi radius</code>, which no tour reaches.</li>
+</ul>
+<h2 id="default-values">Default values<a class="headerlink" href="#default-values" title="Permanent link">&para;</a></h2>
+<p>Each default is the value recommended in the algorithm's paper or the standard literature, and a default changes only when a benchmark experiment confirms it. Every original value is still available as a setting.</p>
+<p>Unless a row says otherwise, the evidence comes from 119 problems: the classic functions shifted and rotated at d = 10 and 30 (25 each), CEC 2017 at d = 10 and 30 (29 each), and a combinatorial block (11 problems). Each problem has 15 runs with 10 000 d evaluations (50 000 on the combinatorial block). Wins, ties and losses are Wilcoxon rank sum results of the new value against the old one, and the Friedman rank is that of the mean error (lower is better).</p>
+<p>These defaults differ from the original:</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Parameter</th>
+<th>Original</th>
+<th>Python</th>
+<th>Source</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ABC</td>
+<td><code>onlooker_count</code></td>
+<td>100</td>
+<td><code>pop_size</code> (SN)</td>
+<td>Karaboga (2005), Table 2, p. 8</td>
+<td>paper value</td>
+</tr>
+<tr>
+<td>ABC</td>
+<td><code>trial_limit</code></td>
+<td>round(0.6 * d * pop_size)</td>
+<td>onlookers * d</td>
+<td>Karaboga (2005), Table 2, p. 8</td>
+<td>paper value</td>
+</tr>
+<tr>
+<td>BA</td>
+<td><code>neighborhood</code></td>
+<td>one component</td>
+<td><code>"patch"</code></td>
+<td>Pham et al. (2006)</td>
+<td>paper value. The one component move works much better in many dimensions (about 1e-3 against 0.15 on the 10D sphere)</td>
+</tr>
+<tr>
+<td>BBO</td>
+<td><code>alpha</code></td>
+<td>0.9</td>
+<td>1 (copy)</td>
+<td>Simon (2008)</td>
+<td>copy migration of the paper</td>
+</tr>
+<tr>
+<td>CA</td>
+<td><code>survival</code></td>
+<td>offspring only</td>
+<td><code>"best"</code></td>
+<td>Chung and Reynolds (1998), CAEP</td>
+<td>without it the old default influence type did not converge (about 60 to 70 on the 10D sphere)</td>
+</tr>
+<tr>
+<td>CA</td>
+<td><code>influence_type</code>, <code>beta</code></td>
+<td>3, 1</td>
+<td>4, 0.2</td>
+<td>CAEP(Nsd), Chung and Reynolds (1998), Section 3.7</td>
+<td>108 wins, 11 ties, 0 losses</td>
+</tr>
+<tr>
+<td>CMA-ES</td>
+<td><code>pop_size</code></td>
+<td>100</td>
+<td>None, giving 4 + floor(3 ln n)</td>
+<td>Hansen (2016), Table 1, p. 31</td>
+<td>paper value</td>
+</tr>
+<tr>
+<td>DE</td>
+<td><code>beta_min</code>, <code>beta_max</code></td>
+<td>0.2, 0.9 (F drawn per component)</td>
+<td>0.5, 0.5 (fixed F = 0.5)</td>
+<td>Storn and Price (1997), Simon (2013), Engelbrecht (2007)</td>
+<td>38 wins, 81 ties, 0 losses. Friedman rank 1.25 against 1.75</td>
+</tr>
+<tr>
+<td>DE</td>
+<td><code>crossover_prob</code></td>
+<td>0.2</td>
+<td>0.9</td>
+<td>Price, Storn and Lampinen (2005), p. 166: 0.9 when variables depend on each other, 0.2 for separable functions</td>
+<td>77 wins, 21 ties, 21 losses, best Friedman rank in every block. 0.1 (Storn and Price 1997) had 39 wins, 34 ties, 46 losses</td>
+</tr>
+<tr>
+<td>GA</td>
+<td><code>crossover_inflation</code></td>
+<td>0.1</td>
+<td>0.5 (BLX-0.5)</td>
+<td>Eshelman and Schaffer (1993), Simon (2013), Engelbrecht (2007)</td>
+<td>41 wins, 70 ties, 8 losses. Friedman rank 1.42 against 1.58, slightly worse mean rank on CEC 2017 at d = 30 (1.59)</td>
+</tr>
+<tr>
+<td>HS</td>
+<td><code>par</code></td>
+<td>0.1</td>
+<td>0.35</td>
+<td>Lee and Geem (2005) use 0.1 to 0.5</td>
+<td>14 wins, 105 ties, 0 losses</td>
+</tr>
+<tr>
+<td>ICA</td>
+<td><code>assimilation_coeff</code>, <code>zeta</code>, <code>empire_count</code>, <code>competition</code></td>
+<td>1.5, 0.2, 5, roulette</td>
+<td>2, 0.1, 10, <code>"paper"</code> (the largest P - U(0, 1))</td>
+<td>Atashpaz-Gargari and Lucas (2007)</td>
+<td>30 wins, 83 ties, 6 losses. Friedman rank 1.80 against 2.35</td>
+</tr>
+<tr>
+<td>IWO</td>
+<td>step size schedule</td>
+<td><code>step_size_damp = 0.001</code> per iteration</td>
+<td><code>final_step_size = 0.001</code> with <code>modulation_index = 3</code></td>
+<td>Mehrabian and Lucas (2006), eq. 1, with the recommended n = 3 (p. 366). 0.001 in code units is our choice</td>
+<td>the old schedule stopped the search (A13). n = 3 did better than 2 on 40 problems and worse on 2</td>
+</tr>
+<tr>
+<td>PSO</td>
+<td><code>w</code>, <code>w_damp</code>, <code>w_final</code>, <code>max_velocity</code></td>
+<td>1, 0.99, none, none</td>
+<td>0.9, unused, 0.4, 0.15</td>
+<td>Shi and Eberhart (1998) and their later 0.9 to 0.4 schedule. The limit 0.15 (15 percent of the range) is our choice</td>
+<td>71 wins, 41 ties, 7 losses. The limit alone gave 55 wins, 55 ties, 9 losses. Worse on the combinatorial block (1 win, 5 ties, 5 losses), so the original settings stay the advice for random-key combinatorial problems</td>
+</tr>
+<tr>
+<td>SA</td>
+<td><code>selection</code></td>
+<td>pool, current solutions unsorted</td>
+<td><code>"pool"</code>, both sides sorted</td>
+<td>original toolbox</td>
+<td>40 wins, 47 ties, 32 losses against independent chains (<code>"chain"</code>). Better on the classic functions (26 wins, 8 losses), worse on CEC 2017 (12 wins, 22 losses)</td>
+</tr>
+</tbody>
+</table>
+<p>These paper values were tested and not adopted, because they did worse:</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Parameter</th>
+<th>Default</th>
+<th>Paper value</th>
+<th>Source</th>
+<th>Evidence (paper value against default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ABC</td>
+<td><code>pop_size</code> (SN)</td>
+<td>100</td>
+<td>10 (colony of 20)</td>
+<td>Karaboga (2005), Table 2, p. 8</td>
+<td>108 problems (classic and CEC 2017 at d = 10 and 30): Friedman rank 1.56 against 1.44. Significantly worse on CEC 2017 at d = 30 (p = 0.005), better on the classic functions at d = 30</td>
+</tr>
+<tr>
+<td>ABC</td>
+<td><code>trial_limit</code></td>
+<td>onlookers * d</td>
+<td>10 d, or 100</td>
+<td>other common values</td>
+<td>10 d: 4 wins, 98 ties, 17 losses. 100: 2 wins, 83 ties, 34 losses</td>
+</tr>
+<tr>
+<td>ACOR</td>
+<td><code>pop_size</code>, <code>sample_count</code>, <code>q</code>, <code>zeta</code></td>
+<td>100, 50, 0.5, 1</td>
+<td>50, 2, 0.0001, 0.85</td>
+<td>Socha and Dorigo (2008), Table 2</td>
+<td>42 wins, 26 ties, 51 losses: slightly better at d = 30, worse on the combinatorial block (0 wins, 1 tie, 10 losses)</td>
+</tr>
+<tr>
+<td>BA</td>
+<td>site counts, <code>dance_radius</code></td>
+<td>0.5, 0.4, 0.1, radius 0.1</td>
+<td>0.1, 1/3, 0.05, radius 0.03</td>
+<td>Pham et al. (2006)</td>
+<td>48 wins, 26 ties, 45 losses: better at d = 10, worse at d = 30 (CEC 2017 at d = 30: 2 wins, 21 losses). The smaller patch alone gave 53 wins, 24 ties, 42 losses with the same split</td>
+</tr>
+<tr>
+<td>BBO</td>
+<td><code>keep_rate</code></td>
+<td>0.2</td>
+<td>0.04 (about 2 of 50)</td>
+<td>Simon (2008)</td>
+<td>12 wins, 92 ties, 15 losses</td>
+</tr>
+<tr>
+<td>DE</td>
+<td>F (<code>beta_min</code>, <code>beta_max</code>) with CR 0.9</td>
+<td>0.5</td>
+<td>0.8</td>
+<td>Price, Storn and Lampinen (2005), p. 166</td>
+<td>3 wins, 10 ties, 106 losses. F = 0.8 converges too slowly at 10 000 d evaluations</td>
+</tr>
+<tr>
+<td>FA</td>
+<td><code>pop_size</code></td>
+<td>100</td>
+<td>40</td>
+<td>Yang (2009), p. 176</td>
+<td>classic functions at d = 10 and 30: Friedman rank 1.67 against 1.33, significantly worse at d = 30 (2 wins, 12 ties, 11 losses, p = 0.003)</td>
+</tr>
+<tr>
+<td>HS</td>
+<td><code>new_count</code></td>
+<td>20</td>
+<td>1 (one new harmony per iteration)</td>
+<td>Geem, Kim and Loganathan (2001)</td>
+<td>classic functions at d = 10 and 30: 1 win, 39 ties, 10 losses, significantly worse at d = 10 (p = 0.003)</td>
+</tr>
+<tr>
+<td>MOPSO</td>
+<td><code>w</code></td>
+<td>0.7</td>
+<td>0.4</td>
+<td>Coello Coello et al. (2004)</td>
+<td>21 ZDT, DTLZ and WFG problems: 0.7 had 14 wins, 2 ties, 5 losses in IGD and 13, 4, 4 in hypervolume against 0.4</td>
+</tr>
+</tbody>
+</table>
+<p>The other defaults equal their paper value (CMA-ES, IPOP-CMA-ES, L-SHADE, FA <code>gamma</code>), use the standard published values (JADE, SHADE, Nelder-Mead), or keep the original value, because their papers give no general value or have not been checked yet.</p>
+<h3 id="local-search-methods">Local search methods<a class="headerlink" href="#local-search-methods" title="Permanent link">&para;</a></h3>
+<p>Hill climbing, tabu search, VNS, ILS, GRASP and the ant colony algorithms are new, and their defaults are the values of their sources, except tabu search's step. The evidence below comes from 130 problems: the 119 above plus 11 native problems (QAP, n-Queens, GAP, CVRP, hub location), with 15 runs each. Settings that act only on real or only on discrete variables were compared on those problems only.</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Parameter</th>
+<th>Default</th>
+<th>Alternative</th>
+<th>Evidence (alternative against default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TabuSearch</td>
+<td><code>step</code></td>
+<td>0.01</td>
+<td>0.1 (our first choice, no source)</td>
+<td>0.01 was adopted: 59 wins, 20 ties, 29 losses against 0.1 on the 108 real-valued problems</td>
+</tr>
+<tr>
+<td>HillClimbing</td>
+<td><code>batch</code></td>
+<td>10</td>
+<td>1</td>
+<td>20 wins, 107 ties, 3 losses, but several times slower when evaluations are cheap, so 1 is advised for expensive objectives only</td>
+</tr>
+<tr>
+<td>HillClimbing</td>
+<td><code>improvement</code></td>
+<td>"first"</td>
+<td>"best"</td>
+<td>worse: 10 wins, 73 ties, 47 losses</td>
+</tr>
+<tr>
+<td>HillClimbing</td>
+<td><code>real_moves</code></td>
+<td>"coordinate"</td>
+<td>"gaussian"</td>
+<td>even: 34 wins, 37 ties, 37 losses</td>
+</tr>
+<tr>
+<td>TabuSearch</td>
+<td><code>tenure</code></td>
+<td>(7, 20)</td>
+<td>"sqrt", 7</td>
+<td>worse: 12 wins, 92 ties, 26 losses, and 7 wins, 85 ties, 38 losses</td>
+</tr>
+<tr>
+<td>TabuSearch</td>
+<td><code>real_moves</code></td>
+<td>"coordinate"</td>
+<td>"gaussian"</td>
+<td>worse: 36 wins, 17 ties, 55 losses</td>
+</tr>
+<tr>
+<td>TabuSearch</td>
+<td><code>candidate_size</code></td>
+<td>1000</td>
+<td>100</td>
+<td>even: 2 wins, 19 ties, 1 loss on the 22 discrete problems</td>
+</tr>
+</tbody>
+</table>
+<h2 id="differences-from-the-papers">Differences from the papers<a class="headerlink" href="#differences-from-the-papers" title="Permanent link">&para;</a></h2>
+<p>Details where ypea departs from an algorithm's paper or leaves an open point settled. The algorithm pages keep only the differences that change results a reader would compare with the paper.</p>
+<ul>
+<li><strong>ABC:</strong> a source visited by several onlookers keeps the best of their candidates if it is better. Its trial counter then resets to 0, or else grows by the number of visits. At most one scout appears per iteration: the source with the largest trial counter, if it has reached the limit.</li>
+<li><strong>BA:</strong> the 2005 note replaces each selected site by its best recruit even when that is worse. Here a site moves only to a strictly better recruit, and r shrinks geometrically by <code>dance_radius_damp</code>. Derived counts round halves up.</li>
+<li><strong>BBO:</strong> Simon (2008) mutates a habitat with a probability based on its species count and replaces a feature with a random value, and keeps a fixed number of elite habitats.</li>
+<li><strong>CA:</strong> the survivors are chosen by truncation, not by the CAEP tournament (each solution against 40 random rivals). A component that leaves the domain is clipped to the bound, where CAEP repairs it to a point just inside.</li>
+<li><strong>CMA-ES:</strong> samples use the symmetric root B D B^T z of the covariance, where the tutorial writes B D z. Both have the same distribution, but seeded runs then do not depend on the signs of the eigenvectors.</li>
+<li><strong>DE:</strong> the 1995 report needs a strict improvement to replace a target, and Storn and Price (1997, Fig. 3) accept ties, as ypea does. The report's exponential crossover allows L = 0 copied components, which wastes an evaluation, and its DE2 strategy has a separate lambda for the pull toward the best vector, where ypea uses F.</li>
+<li><strong>FA:</strong> the distance is divided by sqrt(d), the attraction term has a random factor U(0, 1), and the new fireflies are merged with the old ones. Brightness is updated once per iteration, as in Yang's reference code. The random term alpha (rand - 1/2) of eq. 9 becomes <code>alpha * delta * U(-1, 1)</code> in code units, and <code>alpha_damp</code> shrinks it, which the paper only suggests as future work.</li>
+<li><strong>HS:</strong> Lee and Geem (2005) use a fixed bandwidth in the units of each variable and keep the old value when a step leaves the bounds. The 2001 paper works on discrete values and moves a value to a neighboring one.</li>
+<li><strong>ICA:</strong> the paper uses a linear power (cost minus the largest cost) on raw objective values, and <code>competition="paper"</code> applies the paper's rule to the rank-based total costs. The paper removes every empire without colonies, and here only the weakest empire is checked after each competition. Colonies are split with largest remainder rounding, so the counts add up. The paper stops when one empire is left, and here the run continues until a limit.</li>
+<li><strong>IPOP-CMA-ES:</strong> <code>tol_hist_fun</code> defaults to 1e-12, where the paper uses zero.</li>
+<li><strong>MOEA/D:</strong> of the two children of SBX, the first is kept (SBX swaps them at random). <code>update="generational"</code> is a variant that is not in the paper. Its children cannot use the improvements made earlier in the same iteration, although on ZDT1 and DTLZ2 both modes reach a similar IGD.</li>
+<li><strong>MOPSO:</strong> the grid spans the range of the repository in each objective and is computed again after every change (the paper moves the grid bounds only when a new member falls outside them). Hypercubes with one member get fitness 10 like the others. r1 and r2 are drawn for each component, and mutation acts after the move and before the evaluation. A full repository drops a random member of its most crowded hypercube, and of members with equal objective values and violation only the first is kept.</li>
+<li><strong>NSGA-II:</strong> the initial population also gets crowding distances, so the first tournaments use them. A full tie in a tournament is decided by a coin. The competitors are drawn with replacement and compared by front, where Deb's C code pairs two shuffled copies of the population and compares by direct domination.</li>
+<li><strong>NSGA-III:</strong> when the hyperplane through the extreme points does not exist, the intercepts fall back to the largest values in the first front (the paper does not say what to do). The ideal and extreme points are kept over the whole run, as the paper's text (Section IV C) says, while its Algorithm 2 computes them from S_t alone. Aspiration points supplied by the user are not supported. The constrained NSGA-III of part II, which changes the selection and the niching for infeasible solutions, is not implemented.</li>
+<li><strong>SHADE:</strong> this is the 2013 version, with the arithmetic mean for CR. The "SHADE 1.1" of the L-SHADE paper is <code>LSHADE</code> without population reduction.</li>
+<li><strong>TLBO:</strong> the paper describes the phases learner by learner, and an asynchronous version lets later learners see the earlier updates. The random factor r is drawn per learner and per component, and TF per learner, where the paper writes one r and one TF.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 Mostapha Kalami Heris, MIT license
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

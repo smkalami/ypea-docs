@@ -1,0 +1,6098 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Yarpiz Evolutionary Algorithms: define an optimization problem once, solve it with any metaheuristic.">
+      
+      
+        <meta name="author" content="Mostapha Kalami Heris">
+      
+      
+        <link rel="canonical" href="https://smkalami.github.io/ypea-docs/api/problems/">
+      
+      
+        <link rel="prev" href="../indicators/">
+      
+      
+        <link rel="next" href="../experiment/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Test problems - YPEA for Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#test-problems" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="YPEA for Python" class="md-header__button md-logo" aria-label="YPEA for Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            YPEA for Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Test problems
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/smkalami/ypea-python" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    smkalami/ypea-python
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="YPEA for Python" class="md-nav__button md-logo" aria-label="YPEA for Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    YPEA for Python
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/smkalami/ypea-python" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    smkalami/ypea-python
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems and variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/objectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objectives and constraints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/multi-objective/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple objectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results and plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/callbacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Callbacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/ask-tell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask and tell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/test-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/multi-objective-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-objective benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments and statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/job-shop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job shop scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/project-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/graph-coloring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph coloring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/economic-dispatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic dispatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/pid-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PID controller tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/portfolio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/antenna-array/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antenna array design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/tsp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traveling salesman problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/vrptw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle routing with time windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/inventory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inventory control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supply chain network design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/water-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water network design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/system-identification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algorithms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/abc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ABC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/acor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACOR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ant-colony/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ant colony optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ant-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ant-colony-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/max-min-ant-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MMAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/bbo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BBO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/cmaes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMA-ES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/de/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/fa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/grasp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRASP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/hill-climbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/hs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ILS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ipop-cmaes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPOP-CMA-ES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/iwo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IWO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/jade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JADE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/lshade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L-SHADE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/nelder-mead/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nelder-Mead
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/nsga2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSGA-II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/nsga3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSGA-III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/pso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/random-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Random Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/sa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/sequence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/memetic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memetic runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/shade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SHADE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/tlbo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLBO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/tabu-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/vns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/moead/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MOEA/D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/mopso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MOPSO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/spea2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SPEA2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems, results and runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indicators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#engineering-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Engineering design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        engineering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.pressure_vessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pressure_vessel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.welded_beam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        welded_beam
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.spring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.speed_reducer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        speed_reducer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.three_bar_truss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        three_bar_truss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.gear_train" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gear_train
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traveling-salesman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traveling salesman
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Traveling salesman">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.TSPLIB_OPTIMA" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TSPLIB_OPTIMA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.TourLength" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TourLength
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.tsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.random_tsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        random_tsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.circle_tsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        circle_tsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.plot_tour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot_tour
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knapsack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knapsack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Knapsack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        knapsack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack.KnapsackObjective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KnapsackObjective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack.knapsack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        knapsack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack.integer_knapsack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        integer_knapsack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack.small_knapsack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        small_knapsack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack.mknap1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mknap1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quadratic-assignment-and-n-queens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quadratic assignment and n-Queens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quadratic assignment and n-Queens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.qap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.qap.QAPLIB_OPTIMA" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QAPLIB_OPTIMA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.qap.QAPCost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QAPCost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.qap.qap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.nqueens.nqueens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nqueens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vehicle-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vehicle routing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vehicle routing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vrp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp.RouteCost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RouteCost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp.cvrp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cvrp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp.cvrp_routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cvrp_routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp.read_cvrplib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_cvrplib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp.plot_routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot_routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generalized-assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generalized assignment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Generalized assignment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap.ORLIB_GAP_OPTIMA" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ORLIB_GAP_OPTIMA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap.AssignmentCost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AssignmentCost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap.gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap.orlib_gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        orlib_gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap.read_orlib_gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_orlib_gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hub-location" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hub location
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hub location">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.hub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.hub.hub_location" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hub_location
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.hub.cab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.hub.read_orlib_cab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_orlib_cab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.hub.hub_allocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hub_allocation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transportation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transportation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transportation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.transportation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transportation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.transportation.ShippingCost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShippingCost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.transportation.transportation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transportation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instance-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instance files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instance files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        io
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.read_tsplib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_tsplib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.read_tsplib_tour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_tsplib_tour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.tsplib_distances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tsplib_distances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.read_qaplib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_qaplib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.read_qaplib_solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_qaplib_solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.read_orlib_mknap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_orlib_mknap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data sets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data sets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        datasets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.datasets.port1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        port1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../neighborhoods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neighborhoods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with other libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changes from the original toolbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#engineering-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Engineering design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Engineering design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        engineering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.pressure_vessel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pressure_vessel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.welded_beam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        welded_beam
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.spring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.speed_reducer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        speed_reducer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.three_bar_truss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        three_bar_truss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.engineering.gear_train" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gear_train
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#traveling-salesman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traveling salesman
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Traveling salesman">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.TSPLIB_OPTIMA" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TSPLIB_OPTIMA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.TourLength" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TourLength
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.tsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.random_tsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        random_tsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.circle_tsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        circle_tsp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.tsp.plot_tour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot_tour
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knapsack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knapsack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Knapsack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        knapsack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack.KnapsackObjective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KnapsackObjective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack.knapsack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        knapsack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack.integer_knapsack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        integer_knapsack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack.small_knapsack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        small_knapsack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.knapsack.mknap1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mknap1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quadratic-assignment-and-n-queens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quadratic assignment and n-Queens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Quadratic assignment and n-Queens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.qap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.qap.QAPLIB_OPTIMA" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QAPLIB_OPTIMA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.qap.QAPCost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QAPCost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.qap.qap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.nqueens.nqueens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nqueens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vehicle-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vehicle routing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vehicle routing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vrp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp.RouteCost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RouteCost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp.cvrp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cvrp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp.cvrp_routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cvrp_routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp.read_cvrplib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_cvrplib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.vrp.plot_routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plot_routes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generalized-assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generalized assignment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Generalized assignment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap.ORLIB_GAP_OPTIMA" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ORLIB_GAP_OPTIMA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap.AssignmentCost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AssignmentCost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap.gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap.orlib_gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        orlib_gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.gap.read_orlib_gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_orlib_gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hub-location" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hub location
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hub location">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.hub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.hub.hub_location" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hub_location
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.hub.cab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.hub.read_orlib_cab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_orlib_cab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.hub.hub_allocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hub_allocation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transportation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transportation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transportation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.transportation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transportation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.transportation.ShippingCost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShippingCost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.transportation.transportation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transportation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instance-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instance files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instance files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        io
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.read_tsplib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_tsplib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.read_tsplib_tour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_tsplib_tour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.tsplib_distances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tsplib_distances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.read_qaplib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_qaplib
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.read_qaplib_solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_qaplib_solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.io.read_orlib_mknap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_orlib_mknap
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data sets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data sets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        datasets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.problems.datasets.port1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        port1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="test-problems">Test problems<a class="headerlink" href="#test-problems" title="Permanent link">&para;</a></h1>
+<p>Guide: <a href="../../guide/test-problems/">Test problems</a>.</p>
+<h2 id="engineering-design">Engineering design<a class="headerlink" href="#engineering-design" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ypea.problems.engineering"></a>
+    <div class="doc doc-contents first">
+
+        <p>Constrained engineering design problems.</p>
+<p>Each function returns a vectorized <code>Problem</code> (minimization) in the most cited formulation,
+with constraints <code>g &lt;= 0</code>, the best-known value as <code>optimum</code>, and <code>info</code> holding the
+best-known solution (<code>x_opt</code>), the variant and the source. The best-known points are stored with
+full precision: each was computed on the active constraints of the formulation below, and it
+rounds to the values published in the cited papers.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.engineering.pressure_vessel" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pressure_vessel</span>
+
+
+<a href="#ypea.problems.engineering.pressure_vessel" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">pressure_vessel</span><span class="p">(</span><span class="n">mixed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Pressure vessel design (Sandgren 1990, Kannan and Kramer 1994).</p>
+<p>Minimize the cost of material, forming and welding of a cylindrical vessel with
+hemispherical heads. The design is the shell thickness Ts, the head thickness Th, the
+inner radius R and the length L of the cylinder:</p>
+<p>f = 0.6224 Ts R L + 1.7781 Th R^2 + 3.1661 Ts^2 L + 19.84 Ts^2 R, subject to
+g1 = -Ts + 0.0193 R, g2 = -Th + 0.00954 R, g3 = -pi R^2 L - 4/3 pi R^3 + 1296000,
+g4 = L - 240, and 10 &lt;= R, L &lt;= 200.</p>
+<p>mixed=True (default, the original problem): Ts and Th are integer multiples of 0.0625 inch,
+given by <code>Integer("thickness", 2, lb=1, ub=99)</code> in those units, and <code>Real("x")</code> holds
+(R, L). Best-known f = 6059.714335 at Ts = 0.8125, Th = 0.4375, R = 42.098446,
+L = 176.636596.</p>
+<p>mixed=False: the continuous version, with <code>Real("x")</code> = (Ts, Th, R, L) and
+0 &lt;= Ts, Th &lt;= 99. Best-known f = 5885.332774 at (0.778169, 0.384649, 40.319619, 200),
+often reported as 5885.3328.</p>
+<p>References: E. Sandgren, "Nonlinear integer and discrete programming in mechanical design
+optimization", Journal of Mechanical Design 112 (1990) 223 to 229. B. K. Kannan and
+S. N. Kramer, "An augmented Lagrange multiplier based method for mixed integer discrete
+continuous optimization", Journal of Mechanical Design 116 (1994) 405 to 411.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.engineering.welded_beam" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">welded_beam</span>
+
+
+<a href="#ypea.problems.engineering.welded_beam" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">welded_beam</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Welded beam design, in the seven constraint version of Coello (2000).</p>
+<p>Minimize the fabrication cost f = 1.10471 h^2 l + 0.04811 t b (14 + l) of a beam welded to a
+support, with weld thickness h, weld length l, bar height t and bar thickness b. The
+constraints bound the shear stress (tau &lt;= 13600 psi), the bending stress
+(sigma &lt;= 30000 psi), the end deflection (delta &lt;= 0.25 inch) and the buckling load
+(P &lt;= Pc), with h &lt;= b, h &gt;= 0.125 and a cost limit of 5. The polar moment of inertia is
+J = 2 (sqrt(2) h l (l^2 / 12 + ((h + t) / 2)^2)) and the buckling load is
+Pc = 4.013 E sqrt(t^2 b^6 / 36) / L^2 (1 - t / (2 L) sqrt(E / (4 G))), with P = 6000 lb,
+L = 14 inch, E = 30e6 psi and G = 12e6 psi. Bounds: 0.1 &lt;= h, b &lt;= 2 and 0.1 &lt;= l, t &lt;= 10.</p>
+<p>Best-known f = 1.724852 at (h, l, t, b) = (0.205730, 3.470489, 9.036624, 0.205730).
+Other versions of this problem use other constants or constraints, with other best values.</p>
+<p>Reference: C. A. C. Coello, "Use of a self adaptive penalty approach for engineering
+optimization problems", Computers in Industry 41 (2000) 113 to 127.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.engineering.spring" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">spring</span>
+
+
+<a href="#ypea.problems.engineering.spring" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">spring</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Tension/compression spring design (Belegundu 1982, Arora 1989).</p>
+<p>Minimize the weight f = (N + 2) D d^2 of a spring with wire diameter d, mean coil diameter D
+and N active coils, subject to limits on deflection, shear stress, surge frequency and
+outer diameter (four constraints). Bounds: 0.05 &lt;= d &lt;= 2, 0.25 &lt;= D &lt;= 1.3, 2 &lt;= N &lt;= 15.
+N is continuous, as in most papers.</p>
+<p>Best-known f = 0.012665233 at (d, D, N) = (0.051689, 0.356718, 11.288966). The rounded
+point violates the first constraint by about 4e-6, the stored <code>x_opt</code> is feasible.</p>
+<p>Reference: J. S. Arora, Introduction to Optimum Design, McGraw-Hill, 1989. A. D. Belegundu,
+"A study of mathematical programming methods for structural optimization", PhD thesis,
+University of Iowa, 1982.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.engineering.speed_reducer" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">speed_reducer</span>
+
+
+<a href="#ypea.problems.engineering.speed_reducer" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">speed_reducer</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Speed reducer design (Golinski 1973), with the eleven constraints of Mezura-Montes and Coello (2005).</p>
+<p>Minimize the weight of a gear box. The variables are the face width x1, the tooth module x2,
+the number of pinion teeth x3 (continuous, as in most papers), the shaft lengths x4 and x5
+between bearings, and the shaft diameters x6 and x7. The constraints bound the bending and
+surface stress of the teeth, the deflection and stress of the shafts, and the dimensions.
+Bounds: 2.6 &lt;= x1 &lt;= 3.6, 0.7 &lt;= x2 &lt;= 0.8, 17 &lt;= x3 &lt;= 28, 7.3 &lt;= x4, x5 &lt;= 8.3,
+2.9 &lt;= x6 &lt;= 3.9, 5.0 &lt;= x7 &lt;= 5.5.</p>
+<p>Best-known f = 2994.471066 at (3.5, 0.7, 17, 7.3, 7.715320, 3.350215, 5.286654). Some papers
+use 7.8 as the lower bound of x5, which makes this point infeasible.</p>
+<p>References: J. Golinski, "An adaptive optimization system applied to machine synthesis",
+Mechanism and Machine Theory 8 (1973) 419 to 436. E. Mezura-Montes and C. A. C. Coello,
+"Useful infeasible solutions in engineering optimization with evolutionary algorithms",
+MICAI 2005, LNAI 3789, 652 to 662.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.engineering.three_bar_truss" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">three_bar_truss</span>
+
+
+<a href="#ypea.problems.engineering.three_bar_truss" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">three_bar_truss</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Three bar truss design (Nowacki 1973, Ray and Saini 2001).</p>
+<p>Minimize the volume f = (2 sqrt(2) x1 + x2) l of a symmetric truss with bar cross sections
+x1 (outer bars) and x2 (middle bar), subject to three stress constraints, with l = 100 cm,
+P = 2 kN/cm^2 and sigma = 2 kN/cm^2. Bounds: 0 &lt;= x1, x2 &lt;= 1.</p>
+<p>Best-known f = 263.8958434 at (0.7886751, 0.4082483).</p>
+<p>Reference: T. Ray and P. Saini, "Engineering design optimization using a swarm with an
+intelligent information sharing among individuals", Engineering Optimization 33 (2001)
+735 to 748.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.engineering.gear_train" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">gear_train</span>
+
+
+<a href="#ypea.problems.engineering.gear_train" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">gear_train</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Gear train design (Sandgren 1990).</p>
+<p>Choose the numbers of teeth (Ta, Tb, Td, Tf) of four gears, integers from 12 to 60, so that
+the gear ratio Ta Tb / (Td Tf) is as close as possible to 1/6.931:
+f = (1/6.931 - Ta Tb / (Td Tf))^2. Only the bounds constrain the problem.</p>
+<p>Best-known f = 2.700857e-12 at (16, 19, 43, 49), which is the global optimum (checked by
+enumeration). Swapping Ta with Tb, or Td with Tf, gives the same value.</p>
+<p>Reference: E. Sandgren, "Nonlinear integer and discrete programming in mechanical design
+optimization", Journal of Mechanical Design 112 (1990) 223 to 229.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="traveling-salesman">Traveling salesman<a class="headerlink" href="#traveling-salesman" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ypea.problems.tsp"></a>
+    <div class="doc doc-contents first">
+
+        <p>Traveling salesman problem (TSP).</p>
+<p>A tour is a permutation of the cities (zero-based). Its length is the sum of the distances
+between consecutive cities, including the edge back from the last city to the first.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="ypea.problems.tsp.TSPLIB_OPTIMA" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">TSPLIB_OPTIMA</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#ypea.problems.tsp.TSPLIB_OPTIMA" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">TSPLIB_OPTIMA</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'att48'</span><span class="p">:</span> <span class="mi">10628</span><span class="p">,</span> <span class="s1">'bayg29'</span><span class="p">:</span> <span class="mi">1610</span><span class="p">,</span> <span class="s1">'bays29'</span><span class="p">:</span> <span class="mi">2020</span><span class="p">,</span> <span class="s1">'berlin52'</span><span class="p">:</span> <span class="mi">7542</span><span class="p">,</span> <span class="s1">'burma14'</span><span class="p">:</span> <span class="mi">3323</span><span class="p">,</span> <span class="s1">'eil51'</span><span class="p">:</span> <span class="mi">426</span><span class="p">,</span> <span class="s1">'eil76'</span><span class="p">:</span> <span class="mi">538</span><span class="p">,</span> <span class="s1">'gr17'</span><span class="p">:</span> <span class="mi">2085</span><span class="p">,</span> <span class="s1">'gr21'</span><span class="p">:</span> <span class="mi">2707</span><span class="p">,</span> <span class="s1">'gr24'</span><span class="p">:</span> <span class="mi">1272</span><span class="p">,</span> <span class="s1">'kroA100'</span><span class="p">:</span> <span class="mi">21282</span><span class="p">,</span> <span class="s1">'pr76'</span><span class="p">:</span> <span class="mi">108159</span><span class="p">,</span> <span class="s1">'st70'</span><span class="p">:</span> <span class="mi">675</span><span class="p">,</span> <span class="s1">'ulysses16'</span><span class="p">:</span> <span class="mi">6859</span><span class="p">,</span> <span class="s1">'ulysses22'</span><span class="p">:</span> <span class="mi">7013</span><span class="p">}</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="ypea.problems.tsp.TourLength" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">TourLength</span>
+
+
+<a href="#ypea.problems.tsp.TourLength" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">TourLength</span><span class="p">(</span><span class="n">distances</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Objective: length of the closed tour <code>sol.tour</code> on the distance matrix <code>distances</code>.</p>
+<p>Works on one tour with shape (n,) and on a batch with shape (m, n).</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.tsp.tsp" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tsp</span>
+
+
+<a href="#ypea.problems.tsp.tsp" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">tsp</span><span class="p">(</span><span class="n">coords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">distances</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'tsp'</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A TSP from city coordinates or from a distance matrix.</p>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><code>coords</code> (array of shape (n, 2), optional):
+    City coordinates. Without <code>distances</code>, the distances are Euclidean.
+    With <code>distances</code>, they are kept only for plotting.</li>
+<li><code>distances</code> (array of shape (n, n), optional):
+    Distance matrix. It may be asymmetric: the tour goes from <code>tour[i]</code> to <code>tour[i + 1]</code>.</li>
+<li><code>name</code>: str</li>
+<li><code>optimum</code> (float, optional):
+    Known optimal tour length.</li>
+<li><code>source</code> (str, optional):
+    Where the instance comes from, stored in <code>info["source"]</code>.</li>
+</ul>
+<p>The variable is <code>Permutation("tour", n)</code> and the problem is vectorized.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.tsp.random_tsp" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">random_tsp</span>
+
+
+<a href="#ypea.problems.tsp.random_tsp" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">random_tsp</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mf">100.0</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A TSP with <code>n</code> cities placed uniformly at random in a square of side <code>size</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.tsp.circle_tsp" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">circle_tsp</span>
+
+
+<a href="#ypea.problems.tsp.circle_tsp" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">circle_tsp</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">50.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">))</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A TSP with <code>n</code> cities evenly spaced on a circle, in shuffled order.</p>
+<p>The optimal tour follows the circle, so the optimum is the perimeter of the regular
+polygon, <code>2 n radius sin(pi / n)</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.tsp.plot_tour" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">plot_tour</span>
+
+
+<a href="#ypea.problems.tsp.plot_tour" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">plot_tour</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">tour</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Plot a closed tour on the city coordinates of <code>problem</code> (needs matplotlib).</p>
+<p><code>tour</code> is a permutation, a <code>Solution</code> with a <code>tour</code> attribute, or a <code>Result</code>.
+Returns the axes.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="knapsack">Knapsack<a class="headerlink" href="#knapsack" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ypea.problems.knapsack"></a>
+    <div class="doc doc-contents first">
+
+        <p>Knapsack problems: 0/1, multidimensional and generalized integer.</p>
+<p>Each problem maximizes the total value <code>x @ values</code> subject to <code>weights @ x &lt;= capacity</code>.
+The constraints are returned as <code>g = weights @ x - capacity</code>, satisfied when <code>g &lt;= 0</code>.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="ypea.problems.knapsack.KnapsackObjective" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">KnapsackObjective</span>
+
+
+<a href="#ypea.problems.knapsack.KnapsackObjective" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">KnapsackObjective</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">capacity</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Objective: total value of <code>sol.x</code>, with one constraint per row of <code>weights</code>.</p>
+<p>Works on one solution with shape (n,) and on a batch with shape (m, n).</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.knapsack.knapsack" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">knapsack</span>
+
+
+<a href="#ypea.problems.knapsack.knapsack" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">knapsack</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">capacity</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'knapsack'</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A 0/1 knapsack problem, or a multidimensional one when <code>weights</code> is a matrix.</p>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><code>values</code>: array of shape (n,)</li>
+<li><code>weights</code>: array of shape (n,), or (m, n) for m constraints</li>
+<li><code>capacity</code>: float, or array of shape (m,)</li>
+<li><code>optimum</code> (float, optional):
+    Known optimal value.</li>
+</ul>
+<p>The variable is <code>Binary("x", n)</code>, the sense is "max", and the problem is vectorized.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.knapsack.integer_knapsack" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">integer_knapsack</span>
+
+
+<a href="#ypea.problems.knapsack.integer_knapsack" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">integer_knapsack</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">capacity</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'integer_knapsack'</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A generalized (bounded) knapsack: item <code>i</code> may be packed from 0 to <code>upper[i]</code> times.</p>
+<p>The variable is <code>Integer("x", n, lb=0, ub=upper)</code>. Otherwise as <code>knapsack</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.knapsack.small_knapsack" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">small_knapsack</span>
+
+
+<a href="#ypea.problems.knapsack.small_knapsack" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">small_knapsack</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A small 0/1 knapsack: 20 items, capacity 20, optimum 73.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.knapsack.mknap1" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">mknap1</span>
+
+
+<a href="#ypea.problems.knapsack.mknap1" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">mknap1</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The 7 multidimensional knapsack problems of OR-Library file mknap1 (Petersen 1967), bundled.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="quadratic-assignment-and-n-queens">Quadratic assignment and n-Queens<a class="headerlink" href="#quadratic-assignment-and-n-queens" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ypea.problems.qap"></a>
+    <div class="doc doc-contents first">
+
+        <p>Quadratic assignment problem (QAP).</p>
+<p>Facility <code>i</code> goes to location <code>p[i]</code>. The cost is
+<code>sum over i, j of flow[i, j] * distance[p[i], p[j]]</code>, as in QAPLIB.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="ypea.problems.qap.QAPLIB_OPTIMA" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">QAPLIB_OPTIMA</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#ypea.problems.qap.QAPLIB_OPTIMA" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">QAPLIB_OPTIMA</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'chr12a'</span><span class="p">:</span> <span class="mi">9552</span><span class="p">,</span> <span class="s1">'esc16a'</span><span class="p">:</span> <span class="mi">68</span><span class="p">,</span> <span class="s1">'had12'</span><span class="p">:</span> <span class="mi">1652</span><span class="p">,</span> <span class="s1">'nug12'</span><span class="p">:</span> <span class="mi">578</span><span class="p">,</span> <span class="s1">'nug14'</span><span class="p">:</span> <span class="mi">1014</span><span class="p">,</span> <span class="s1">'nug15'</span><span class="p">:</span> <span class="mi">1150</span><span class="p">,</span> <span class="s1">'scr12'</span><span class="p">:</span> <span class="mi">31410</span><span class="p">,</span> <span class="s1">'tai12a'</span><span class="p">:</span> <span class="mi">224416</span><span class="p">}</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="ypea.problems.qap.QAPCost" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">QAPCost</span>
+
+
+<a href="#ypea.problems.qap.QAPCost" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">QAPCost</span><span class="p">(</span><span class="n">flow</span><span class="p">,</span> <span class="n">distance</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Objective: QAP cost of the assignment <code>sol.p</code>, for one (n,) or a batch (m, n).</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.qap.qap" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">qap</span>
+
+
+<a href="#ypea.problems.qap.qap" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">qap</span><span class="p">(</span><span class="n">flow</span><span class="p">,</span> <span class="n">distance</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'qap'</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A QAP from a flow matrix and a distance matrix, both (n, n).</p>
+<p>The variable is <code>Permutation("p", n)</code> and the problem is vectorized.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.nqueens.nqueens" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">nqueens</span>
+
+
+<a href="#ypea.problems.nqueens.nqueens" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">nqueens</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>An n-Queens problem with the variable <code>Permutation("q", n)</code>, vectorized.</p>
+
+
+    </div>
+
+</div><h2 id="vehicle-routing">Vehicle routing<a class="headerlink" href="#vehicle-routing" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ypea.problems.vrp"></a>
+    <div class="doc doc-contents first">
+
+        <p>Capacitated vehicle routing problem (CVRP).</p>
+<p>Node 0 is the depot and nodes 1 to n are the customers. Each of at most k vehicles leaves the
+depot, visits some customers and comes back. Every customer is visited once, and the demand
+served on one route must not exceed the vehicle capacity.</p>
+<p>Encoding: one <code>Permutation("route", n + k - 1)</code>. Values 0 to n - 1 are the customers (node
+value + 1), and values n and above are separators between routes. Reading the permutation from
+left to right gives up to k routes in their visiting order, and a route may be empty (fewer
+vehicles used). This is the same code as <code>Partition(n, k)</code> with the order kept inside each
+group, but it decodes to an array, so the problem is vectorized.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="ypea.problems.vrp.RouteCost" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">RouteCost</span>
+
+
+<a href="#ypea.problems.vrp.RouteCost" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">RouteCost</span><span class="p">(</span><span class="n">distances</span><span class="p">,</span> <span class="n">demands</span><span class="p">,</span> <span class="n">capacity</span><span class="p">,</span> <span class="n">n_vehicles</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Objective: total route length, with one capacity constraint per vehicle (load - capacity).</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.vrp.cvrp" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">cvrp</span>
+
+
+<a href="#ypea.problems.vrp.cvrp" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">cvrp</span><span class="p">(</span><span class="n">coords</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">demands</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">capacity</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">n_vehicles</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">distances</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'cvrp'</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A CVRP from node coordinates or a distance matrix.</p>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><code>coords</code> (array of shape (n + 1, 2), optional):
+    Node coordinates, the depot first. Without <code>distances</code>, distances are Euclidean.</li>
+<li><code>demands</code> (array of shape (n + 1,)):
+    Demand of each node. The depot's demand (the first value) must be 0.</li>
+<li><code>capacity</code> (float):
+    Vehicle capacity.</li>
+<li><code>n_vehicles</code> (int):
+    Number of vehicles k (the most routes a solution may have).</li>
+<li><code>distances</code>: array of shape (n + 1, n + 1), optional</li>
+<li><code>name</code>, <code>optimum</code>, <code>source</code>: optional metadata. The coordinates go to <code>info["coords"]</code>.</li>
+</ul>
+<p>The variable is <code>Permutation("route", n + k - 1)</code>, the objective is the total distance,
+and there are k capacity constraints. Use <code>cvrp_routes</code> to get the routes of a solution.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.vrp.cvrp_routes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">cvrp_routes</span>
+
+
+<a href="#ypea.problems.vrp.cvrp_routes" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">cvrp_routes</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">solution</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The routes of a solution: a list of k arrays of node indices (customers are 1 to n).</p>
+<p>Empty routes are kept, so route i is vehicle i. <code>solution</code> is a <code>Solution</code> or the
+permutation itself.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.vrp.read_cvrplib" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_cvrplib</span>
+
+
+<a href="#ypea.problems.vrp.read_cvrplib" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_cvrplib</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">n_vehicles</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">rounding</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a CVRPLIB file (TSPLIB like <code>.vrp</code> format) and return the CVRP <code>Problem</code>.</p>
+<p>Needs NODE_COORD_SECTION (EUC_2D) or an EXPLICIT edge weight section, DEMAND_SECTION and
+DEPOT_SECTION with one depot. <code>n_vehicles</code> defaults to the <code>-kN</code> part of the name (for
+example A-n32-k5), else to ceil(total demand / capacity). With <code>rounding</code> (default, the
+CVRPLIB convention for EUC_2D), distances are rounded to the nearest integer. <code>optimum</code>
+defaults to a value given in the COMMENT line ("Optimal value: 784"). In some sets the
+<code>-kN</code> number is the fewest vehicles possible, and the best-known solution uses more
+routes, so pass a larger <code>n_vehicles</code> when the instance needs it.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.vrp.plot_routes" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">plot_routes</span>
+
+
+<a href="#ypea.problems.vrp.plot_routes" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">plot_routes</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">solution</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Plot the routes of a CVRP solution (needs coordinates and matplotlib). Returns the axes.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="generalized-assignment">Generalized assignment<a class="headerlink" href="#generalized-assignment" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ypea.problems.gap"></a>
+    <div class="doc doc-contents first">
+
+        <p>Generalized assignment problem (GAP).</p>
+<p>Assign each of n jobs to one of m machines. Job j on machine i costs <code>cost[i, j]</code> and uses
+<code>resource[i, j]</code> of the machine's capacity <code>capacity[i]</code>. The total resource used on each
+machine must not exceed its capacity.</p>
+<p>The variable is <code>Integer("machine", n, lb=0, ub=m - 1)</code>: <code>machine[j]</code> is the machine of
+job j. The problem is vectorized, with one capacity constraint per machine.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="ypea.problems.gap.ORLIB_GAP_OPTIMA" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">ORLIB_GAP_OPTIMA</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#ypea.problems.gap.ORLIB_GAP_OPTIMA" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">ORLIB_GAP_OPTIMA</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'c515-1'</span><span class="p">:</span> <span class="mi">336</span><span class="p">,</span> <span class="s1">'c515-2'</span><span class="p">:</span> <span class="mi">327</span><span class="p">,</span> <span class="s1">'c515-3'</span><span class="p">:</span> <span class="mi">339</span><span class="p">,</span> <span class="s1">'c515-4'</span><span class="p">:</span> <span class="mi">341</span><span class="p">,</span> <span class="s1">'c515-5'</span><span class="p">:</span> <span class="mi">326</span><span class="p">,</span> <span class="s1">'c520-1'</span><span class="p">:</span> <span class="mi">434</span><span class="p">,</span> <span class="s1">'c520-2'</span><span class="p">:</span> <span class="mi">436</span><span class="p">,</span> <span class="s1">'c520-3'</span><span class="p">:</span> <span class="mi">420</span><span class="p">,</span> <span class="s1">'c520-4'</span><span class="p">:</span> <span class="mi">419</span><span class="p">,</span> <span class="s1">'c520-5'</span><span class="p">:</span> <span class="mi">428</span><span class="p">,</span> <span class="s1">'c525-1'</span><span class="p">:</span> <span class="mi">580</span><span class="p">,</span> <span class="s1">'c525-2'</span><span class="p">:</span> <span class="mi">564</span><span class="p">,</span> <span class="s1">'c525-3'</span><span class="p">:</span> <span class="mi">573</span><span class="p">,</span> <span class="s1">'c525-4'</span><span class="p">:</span> <span class="mi">570</span><span class="p">,</span> <span class="s1">'c525-5'</span><span class="p">:</span> <span class="mi">564</span><span class="p">,</span> <span class="s1">'c530-1'</span><span class="p">:</span> <span class="mi">656</span><span class="p">,</span> <span class="s1">'c530-2'</span><span class="p">:</span> <span class="mi">644</span><span class="p">,</span> <span class="s1">'c530-3'</span><span class="p">:</span> <span class="mi">673</span><span class="p">,</span> <span class="s1">'c530-4'</span><span class="p">:</span> <span class="mi">647</span><span class="p">,</span> <span class="s1">'c530-5'</span><span class="p">:</span> <span class="mi">664</span><span class="p">,</span> <span class="s1">'c824-1'</span><span class="p">:</span> <span class="mi">563</span><span class="p">,</span> <span class="s1">'c824-2'</span><span class="p">:</span> <span class="mi">558</span><span class="p">,</span> <span class="s1">'c824-3'</span><span class="p">:</span> <span class="mi">564</span><span class="p">,</span> <span class="s1">'c824-4'</span><span class="p">:</span> <span class="mi">568</span><span class="p">,</span> <span class="s1">'c824-5'</span><span class="p">:</span> <span class="mi">559</span><span class="p">,</span> <span class="s1">'c832-1'</span><span class="p">:</span> <span class="mi">761</span><span class="p">,</span> <span class="s1">'c832-2'</span><span class="p">:</span> <span class="mi">759</span><span class="p">,</span> <span class="s1">'c832-3'</span><span class="p">:</span> <span class="mi">758</span><span class="p">,</span> <span class="s1">'c832-4'</span><span class="p">:</span> <span class="mi">752</span><span class="p">,</span> <span class="s1">'c832-5'</span><span class="p">:</span> <span class="mi">747</span><span class="p">,</span> <span class="s1">'c840-1'</span><span class="p">:</span> <span class="mi">942</span><span class="p">,</span> <span class="s1">'c840-2'</span><span class="p">:</span> <span class="mi">949</span><span class="p">,</span> <span class="s1">'c840-3'</span><span class="p">:</span> <span class="mi">968</span><span class="p">,</span> <span class="s1">'c840-4'</span><span class="p">:</span> <span class="mi">945</span><span class="p">,</span> <span class="s1">'c840-5'</span><span class="p">:</span> <span class="mi">951</span><span class="p">,</span> <span class="s1">'c848-1'</span><span class="p">:</span> <span class="mi">1133</span><span class="p">,</span> <span class="s1">'c848-2'</span><span class="p">:</span> <span class="mi">1134</span><span class="p">,</span> <span class="s1">'c848-3'</span><span class="p">:</span> <span class="mi">1141</span><span class="p">,</span> <span class="s1">'c848-4'</span><span class="p">:</span> <span class="mi">1117</span><span class="p">,</span> <span class="s1">'c848-5'</span><span class="p">:</span> <span class="mi">1127</span><span class="p">,</span> <span class="s1">'c1030-1'</span><span class="p">:</span> <span class="mi">709</span><span class="p">,</span> <span class="s1">'c1030-2'</span><span class="p">:</span> <span class="mi">717</span><span class="p">,</span> <span class="s1">'c1030-3'</span><span class="p">:</span> <span class="mi">712</span><span class="p">,</span> <span class="s1">'c1030-4'</span><span class="p">:</span> <span class="mi">723</span><span class="p">,</span> <span class="s1">'c1030-5'</span><span class="p">:</span> <span class="mi">706</span><span class="p">,</span> <span class="s1">'c1040-1'</span><span class="p">:</span> <span class="mi">958</span><span class="p">,</span> <span class="s1">'c1040-2'</span><span class="p">:</span> <span class="mi">963</span><span class="p">,</span> <span class="s1">'c1040-3'</span><span class="p">:</span> <span class="mi">960</span><span class="p">,</span> <span class="s1">'c1040-4'</span><span class="p">:</span> <span class="mi">947</span><span class="p">,</span> <span class="s1">'c1040-5'</span><span class="p">:</span> <span class="mi">947</span><span class="p">,</span> <span class="s1">'c1050-1'</span><span class="p">:</span> <span class="mi">1139</span><span class="p">,</span> <span class="s1">'c1050-2'</span><span class="p">:</span> <span class="mi">1178</span><span class="p">,</span> <span class="s1">'c1050-3'</span><span class="p">:</span> <span class="mi">1195</span><span class="p">,</span> <span class="s1">'c1050-4'</span><span class="p">:</span> <span class="mi">1171</span><span class="p">,</span> <span class="s1">'c1050-5'</span><span class="p">:</span> <span class="mi">1171</span><span class="p">,</span> <span class="s1">'c1060-1'</span><span class="p">:</span> <span class="mi">1451</span><span class="p">,</span> <span class="s1">'c1060-2'</span><span class="p">:</span> <span class="mi">1449</span><span class="p">,</span> <span class="s1">'c1060-3'</span><span class="p">:</span> <span class="mi">1433</span><span class="p">,</span> <span class="s1">'c1060-4'</span><span class="p">:</span> <span class="mi">1447</span><span class="p">,</span> <span class="s1">'c1060-5'</span><span class="p">:</span> <span class="mi">1446</span><span class="p">}</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="ypea.problems.gap.AssignmentCost" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">AssignmentCost</span>
+
+
+<a href="#ypea.problems.gap.AssignmentCost" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">AssignmentCost</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">resource</span><span class="p">,</span> <span class="n">capacity</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Objective: total cost of the assignment <code>sol.machine</code>, with resource used - capacity per machine.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.gap.gap" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">gap</span>
+
+
+<a href="#ypea.problems.gap.gap" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">gap</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">resource</span><span class="p">,</span> <span class="n">capacity</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="s1">'min'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'gap'</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A generalized assignment problem.</p>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><code>cost</code> (array of shape (m, n)):
+    Cost (or profit, with <code>sense="max"</code>) of each job on each machine.</li>
+<li><code>resource</code> (array of shape (m, n)):
+    Capacity used by each job on each machine.</li>
+<li><code>capacity</code>: array of shape (m,)</li>
+<li><code>sense</code>: "min" or "max"</li>
+<li><code>name</code>, <code>optimum</code>, <code>source</code>: optional metadata.</li>
+</ul>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.gap.orlib_gap" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">orlib_gap</span>
+
+
+<a href="#ypea.problems.gap.orlib_gap" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">orlib_gap</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Problem c515-<code>index</code> (5 machines, 15 jobs, maximization) of the bundled OR-Library file gap1.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.gap.read_orlib_gap" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_orlib_gap</span>
+
+
+<a href="#ypea.problems.gap.read_orlib_gap" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_orlib_gap</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="s1">'max'</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read an OR-Library GAP file (gap1 to gap12, gapa to gapd) and return a list of <code>Problem</code>.</p>
+<p>The file holds several problems: for each, m and n, the (m, n) cost matrix, the (m, n)
+resource matrix and the m capacities. gap1 to gap12 are usually solved as maximization
+problems (the default here), and their problems get the optimum from <code>ORLIB_GAP_OPTIMA</code>.
+The type A to D files are minimization problems, so read them with <code>sense="min"</code>.
+Problems are named as in OR-Library, for example "c515-1" (5 machines, 15 jobs, number 1).</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="hub-location">Hub location<a class="headerlink" href="#hub-location" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ypea.problems.hub"></a>
+    <div class="doc doc-contents first">
+
+        <p>Uncapacitated single allocation p-hub median problem.</p>
+<p>Choose p of the n nodes as hubs and allocate every node to one hub (a hub to itself). The flow
+W[i, j] from node i to node j travels i -&gt; hub(i) -&gt; hub(j) -&gt; j, and its cost per unit is
+chi C[i, hub(i)] + alpha C[hub(i), hub(j)] + delta C[hub(j), j]. The objective is the total
+cost over all pairs. The discount factor alpha (&lt; 1) models the cheaper transport between hubs.</p>
+<p>Variables: <code>Selection("hubs", n, p)</code> gives the hub nodes, and <code>Integer("alloc", n, 0, p - 1)</code>
+gives each node's hub as an index into <code>hubs</code>. The allocation of a hub node is ignored, since
+a hub serves itself. The problem is vectorized.</p>
+<p>The CAB data set (25 US cities, O'Kelly 1987) from OR-Library is bundled, see <code>cab</code>.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.hub.hub_location" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">hub_location</span>
+
+
+<a href="#ypea.problems.hub.hub_location" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">hub_location</span><span class="p">(</span><span class="n">flows</span><span class="p">,</span> <span class="n">costs</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">chi</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'hub_location'</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A single allocation p-hub median problem.</p>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><code>flows</code> (array of shape (n, n)):
+    Flow W[i, j] from node i to node j.</li>
+<li><code>costs</code> (array of shape (n, n)):
+    Unit transport cost (usually the distance) C[i, j].</li>
+<li><code>p</code> (int):
+    Number of hubs.</li>
+<li><code>alpha</code> (float):
+    Discount factor for transport between hubs.</li>
+<li><code>chi</code>, <code>delta</code> (float):
+    Factors for collection (node to hub) and distribution (hub to node), 1 by default.</li>
+</ul>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.hub.cab" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">cab</span>
+
+
+<a href="#ypea.problems.hub.cab" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">cab</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>CAB p-hub median instance (O'Kelly 1987), bundled from OR-Library.</p>
+<p><code>n</code> is 10, 15, 20 or 25: the subsets are the first n cities. With <code>normalize</code> (default,
+as in most papers), the flows are divided by their total, so the objective is the mean cost
+per unit of flow. Collection and distribution factors are 1.</p>
+<p>Reference: M. E. O'Kelly, "A quadratic integer program for the location of interacting hub
+facilities", European Journal of Operational Research 32 (1987) 393 to 404.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.hub.read_orlib_cab" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_orlib_cab</span>
+
+
+<a href="#ypea.problems.hub.read_orlib_cab" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_orlib_cab</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read the OR-Library CAB file (phub4). Returns <code>(flows, costs)</code>, both 25 by 25.</p>
+<p>The file lists <code>i j W[i, j] C[i, j]</code> for every pair, after the line starting with "param".</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.hub.hub_allocation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">hub_allocation</span>
+
+
+<a href="#ypea.problems.hub.hub_allocation" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">hub_allocation</span><span class="p">(</span><span class="n">hubs</span><span class="p">,</span> <span class="n">alloc</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The hub node of every node: <code>hubs[alloc]</code>, with each hub allocated to itself.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="transportation">Transportation<a class="headerlink" href="#transportation" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ypea.problems.transportation"></a>
+    <div class="doc doc-contents first">
+
+        <p>Transportation problem.</p>
+<p>Ship goods from m sources with <code>supply[i]</code> to n destinations with <code>demand[j]</code> at unit cost
+<code>cost[i, j]</code>, and minimize the total cost. Each source ships all of its supply, and each
+destination receives at least its demand.</p>
+<p>The variable is <code>FixedSum("x", (m, n), target=supply, axis=1)</code>: the decoded shipments x[i, j]
+are nonnegative and each row sums to the supply, so the supply constraints always hold. The
+demand constraints <code>demand[j] - sum_i x[i, j] &lt;= 0</code> are the problem's constraints. When the
+total supply equals the total demand, these hold only with equality, which a metaheuristic
+reaches only approximately, so give some spare supply for search runs. The problem is vectorized.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="ypea.problems.transportation.ShippingCost" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">ShippingCost</span>
+
+
+<a href="#ypea.problems.transportation.ShippingCost" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">ShippingCost</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">demand</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Objective: total shipping cost of <code>sol.x</code>, with one demand constraint per destination.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.transportation.transportation" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">transportation</span>
+
+
+<a href="#ypea.problems.transportation.transportation" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">transportation</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">supply</span><span class="p">,</span> <span class="n">demand</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'transportation'</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>A transportation problem.</p>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><code>cost</code> (array of shape (m, n)):
+    Unit shipping cost from source i to destination j.</li>
+<li><code>supply</code>: array of shape (m,)</li>
+<li><code>demand</code> (array of shape (n,)):
+    The total supply must be at least the total demand.</li>
+</ul>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="instance-files">Instance files<a class="headerlink" href="#instance-files" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ypea.problems.io"></a>
+    <div class="doc doc-contents first">
+
+        <p>Readers for standard instance files: TSPLIB, QAPLIB and OR-Library (mknap).</p>
+<p>The files are not bundled (except OR-Library mknap1). Download them from the libraries:</p>
+<ul>
+<li>TSPLIB: http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/</li>
+<li>QAPLIB: https://coral.ise.lehigh.edu/data-sets/qaplib/</li>
+<li>OR-Library: https://people.brunel.ac.uk/~mastjjb/jeb/orlib/mknapinfo.html</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.io.read_tsplib" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_tsplib</span>
+
+
+<a href="#ypea.problems.io.read_tsplib" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_tsplib</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a TSPLIB file (TSP or ATSP) and return the TSP <code>Problem</code>.</p>
+<p><code>optimum</code> defaults to the TSPLIB value for the known instances in <code>TSPLIB_OPTIMA</code>.
+Node coordinates (or display coordinates) are kept in <code>info["coords"]</code> for plotting.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.io.read_tsplib_tour" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_tsplib_tour</span>
+
+
+<a href="#ypea.problems.io.read_tsplib_tour" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_tsplib_tour</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a TSPLIB tour file (<code>.opt.tour</code>) and return the tour as a zero-based array.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.io.tsplib_distances" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">tsplib_distances</span>
+
+
+<a href="#ypea.problems.io.tsplib_distances" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">tsplib_distances</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>TSPLIB distance matrix of <code>coords</code> for the edge weight type <code>kind</code>.</p>
+<p>Supports EUC_2D, EUC_3D, MAN_2D, MAN_3D, MAX_2D, MAX_3D, CEIL_2D, ATT and GEO, with the
+rounding rules of the TSPLIB documentation.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.io.read_qaplib" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_qaplib</span>
+
+
+<a href="#ypea.problems.io.read_qaplib" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_qaplib</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">optimum</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a QAPLIB <code>.dat</code> file (n, then the matrices A and B) and return the QAP <code>Problem</code>.</p>
+<p>A is the flow and B the distance, so the cost is <code>sum A[i, j] * B[p[i], p[j]]</code>.
+<code>optimum</code> defaults to the QAPLIB value for the instances in <code>QAPLIB_OPTIMA</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.io.read_qaplib_solution" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_qaplib_solution</span>
+
+
+<a href="#ypea.problems.io.read_qaplib_solution" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_qaplib_solution</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read a QAPLIB <code>.sln</code> file. Returns <code>(cost, p)</code> with <code>p</code> zero-based.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.io.read_orlib_mknap" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">read_orlib_mknap</span>
+
+
+<a href="#ypea.problems.io.read_orlib_mknap" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">read_orlib_mknap</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Read an OR-Library multidimensional knapsack file (mknap1, mknapcb1 to mknapcb9).</p>
+<p>Returns a list of <code>Problem</code> objects. The optimum is set when the file gives one (not 0).</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="data-sets">Data sets<a class="headerlink" href="#data-sets" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="ypea.problems.datasets"></a>
+    <div class="doc doc-contents first">
+
+        <p>Small real data sets for examples.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.problems.datasets.port1" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">port1</span>
+
+
+<a href="#ypea.problems.datasets.port1" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">port1</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The Hang Seng portfolio data of OR-Library (port1): 31 assets.</p>
+<p>Returns <code>(mean, cov, frontier)</code>: the mean weekly return of each asset (31,), the
+covariance matrix of the returns (31, 31), and 2000 points of the unconstrained efficient
+frontier as (return, variance) pairs (2000, 2), from the file portef1.</p>
+<p>T.-J. Chang, N. Meade, J. E. Beasley and Y. M. Sharaiha, "Heuristics for cardinality
+constrained portfolio optimisation", Computers and Operations Research 27, 2000, 1271 to
+1302. Data from OR-Library (J. E. Beasley, MIT license).</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 Mostapha Kalami Heris, MIT license
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

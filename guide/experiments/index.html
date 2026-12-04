@@ -1,0 +1,3467 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Yarpiz Evolutionary Algorithms: define an optimization problem once, solve it with any metaheuristic.">
+      
+      
+        <meta name="author" content="Mostapha Kalami Heris">
+      
+      
+        <link rel="canonical" href="https://smkalami.github.io/ypea-docs/guide/experiments/">
+      
+      
+        <link rel="prev" href="../multi-objective-problems/">
+      
+      
+        <link rel="next" href="../operators/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Experiments and statistics - YPEA for Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#experiments-and-statistics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="YPEA for Python" class="md-header__button md-logo" aria-label="YPEA for Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            YPEA for Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Experiments and statistics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/smkalami/ypea-python" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    smkalami/ypea-python
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="YPEA for Python" class="md-nav__button md-logo" aria-label="YPEA for Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    YPEA for Python
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/smkalami/ypea-python" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    smkalami/ypea-python
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems and variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../objectives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objectives and constraints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-objective/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple objectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results and plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../callbacks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Callbacks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ask-tell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask and tell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-objective-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-objective benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments and statistics
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments and statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#running-an-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running an experiment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running an experiment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#seeds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seeds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resuming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resuming
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistical-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statistical tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exporting-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporting tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figures-and-the-html-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figures and the HTML report
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameter-sweeps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter sweeps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Applications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/job-shop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job shop scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/project-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/graph-coloring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph coloring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/economic-dispatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic dispatch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/pid-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PID controller tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/portfolio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/antenna-array/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antenna array design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/tsp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traveling salesman problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/vrptw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vehicle routing with time windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/inventory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inventory control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supply chain network design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/water-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Water network design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applications/system-identification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Algorithms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/abc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ABC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/acor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACOR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ant-colony/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ant colony optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ant-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ant-colony-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/max-min-ant-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MMAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/bbo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BBO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/cmaes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMA-ES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/de/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/fa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/grasp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRASP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/hill-climbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/hs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ILS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/ipop-cmaes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPOP-CMA-ES
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/iwo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IWO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/jade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JADE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/lshade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L-SHADE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/nelder-mead/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nelder-Mead
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/nsga2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSGA-II
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/nsga3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSGA-III
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/pso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PSO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/random-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Random Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/sa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/sequence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/memetic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memetic runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/shade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SHADE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/tlbo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TLBO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/tabu-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/vns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/moead/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MOEA/D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/mopso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MOPSO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/spea2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SPEA2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problems, results and runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/indicators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test problems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/experiment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/neighborhoods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neighborhoods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with other libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changes from the original toolbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#running-an-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running an experiment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running an experiment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#seeds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seeds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resuming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resuming
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reports
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reports">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#statistical-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statistical tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exporting-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporting tables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figures-and-the-html-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figures and the HTML report
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameter-sweeps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter sweeps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="experiments-and-statistics">Experiments and statistics<a class="headerlink" href="#experiments-and-statistics" title="Permanent link">&para;</a></h1>
+<p>An experiment runs several algorithms on several problems, many times each, and compares them with tables, statistical tests and figures. <code>ypea.Experiment</code> runs and stores the runs, and <code>ypea.Report</code> analyzes them.</p>
+<p>Statistical tests need SciPy (<code>pip install "ypea[stats]"</code>) and figures need matplotlib (<code>pip install "ypea[plot]"</code>). Without SciPy, the tables still have the statistics and the Friedman ranks.</p>
+<h2 id="running-an-experiment">Running an experiment<a class="headerlink" href="#running-an-experiment" title="Permanent link">&para;</a></h2>
+<p>This example compares DE, PSO and L-SHADE on three CEC 2017 functions in 10 dimensions (see <a href="../benchmarks/#cec-2017">Benchmarks</a>), with 5 runs of 3000 evaluations each. An <em>evaluation</em> is one call of the objective function on one solution. The runs are saved in the folder <code>results/cec2017</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ypea.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span>
+
+<span class="n">problems</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">cec2017</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">functions</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
+<span class="n">algorithms</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"DE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">DE</span><span class="p">(),</span>
+    <span class="s2">"PSO"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">PSO</span><span class="p">(),</span>
+    <span class="s2">"L-SHADE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">LSHADE</span><span class="p">(),</span>
+<span class="p">}</span>
+
+<span class="n">exp</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span>
+    <span class="n">algorithms</span><span class="p">,</span>
+    <span class="n">problems</span><span class="p">,</span>
+    <span class="n">runs</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">max_nfe</span><span class="o">=</span><span class="mi">3_000</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">"results/cec2017"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">exp</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>algorithms</code></td>
+<td>a dict from label to algorithm, or a list (labeled by their short names)</td>
+</tr>
+<tr>
+<td><code>problems</code></td>
+<td>a list of problems with unique names</td>
+</tr>
+<tr>
+<td><code>runs</code></td>
+<td>runs of each algorithm on each problem (30 by default)</td>
+</tr>
+<tr>
+<td><code>max_nfe</code>, <code>max_iter</code></td>
+<td>the budget of every run. If either is given, it replaces the limits of every algorithm (on a copy).</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>the base seed</td>
+</tr>
+<tr>
+<td><code>seeds</code></td>
+<td><code>"numpy"</code> (default) or <code>"studio"</code>, see below</td>
+</tr>
+<tr>
+<td><code>n_jobs</code></td>
+<td>worker processes. The results are the same for any value.</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>a folder for the run files, or None to keep the runs in memory</td>
+</tr>
+<tr>
+<td><code>checkpoints</code></td>
+<td>fractions of <code>max_nfe</code> at which the best value and the error are recorded. The default is the CEC 2017 rule: 0.01, 0.02, 0.03, 0.05, 0.1, 0.2, ..., 1.0.</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>n_jobs &gt; 1</code> the problems must be picklable. Every ready-made problem is, and your own objectives must be top-level functions, not lambdas. On Windows and macOS, put the script under <code>if __name__ == "__main__":</code>.</p>
+<h3 id="seeds">Seeds<a class="headerlink" href="#seeds" title="Permanent link">&para;</a></h3>
+<p>Each run has its own seed, so a result does not depend on <code>n_jobs</code> or on which algorithms and problems are included:</p>
+<ul>
+<li><code>seeds="numpy"</code>: every run gets an independent random stream, derived from the seed, the label, the problem name and the run number.</li>
+<li><code>seeds="studio"</code>: run <code>i</code> uses the <a href="../algorithms/#the-studio-generator">Studio generator</a> with the seed <code>ypea.derive_seed(seed, i)</code>, so run <code>i</code> gets the same seed for every algorithm and problem.</li>
+</ul>
+<h3 id="resuming">Resuming<a class="headerlink" href="#resuming" title="Permanent link">&para;</a></h3>
+<p>The output folder holds <code>metadata.json</code> and one file per run, <code>runs/&lt;label&gt;/&lt;problem&gt;/run_&lt;i&gt;.json</code>. <code>run()</code> skips every run already stored with the same settings, problem, budget and seeds. So an interrupted experiment continues where it stopped, added runs or problems run alone, and a run whose settings changed runs again. After the first example, this call runs only the sixth run of each algorithm and problem:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ypea.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span>
+
+<span class="n">problems</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">cec2017</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">functions</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
+<span class="n">algorithms</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"DE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">DE</span><span class="p">(),</span>
+    <span class="s2">"PSO"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">PSO</span><span class="p">(),</span>
+    <span class="s2">"L-SHADE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">LSHADE</span><span class="p">(),</span>
+<span class="p">}</span>
+
+<span class="n">exp</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span>
+    <span class="n">algorithms</span><span class="p">,</span>
+    <span class="n">problems</span><span class="p">,</span>
+    <span class="n">runs</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">max_nfe</span><span class="o">=</span><span class="mi">3_000</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">"results/cec2017"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">exp</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>  <span class="c1"># runs 0 to 4 are read from the folder, run 5 is new</span>
+</code></pre></div>
+<h2 id="reports">Reports<a class="headerlink" href="#reports" title="Permanent link">&para;</a></h2>
+<p><code>exp.report()</code> gives a <code>Report</code> of the runs, and <code>ypea.Report.load(folder)</code> reads the same report later from the output folder. <code>report.table()</code> compares the algorithms. This example repeats the experiment of the first example (the stored runs are read, not run again) and prints its table:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ypea.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span>
+
+<span class="n">problems</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">cec2017</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">functions</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
+<span class="n">algorithms</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"DE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">DE</span><span class="p">(),</span>
+    <span class="s2">"PSO"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">PSO</span><span class="p">(),</span>
+    <span class="s2">"L-SHADE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">LSHADE</span><span class="p">(),</span>
+<span class="p">}</span>
+
+<span class="n">exp</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span>
+    <span class="n">algorithms</span><span class="p">,</span>
+    <span class="n">problems</span><span class="p">,</span>
+    <span class="n">runs</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">max_nfe</span><span class="o">=</span><span class="mi">3_000</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">"results/cec2017"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">exp</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="n">report</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">Report</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"results/cec2017"</span><span class="p">)</span>
+<span class="n">report</span><span class="o">.</span><span class="n">zero_below</span> <span class="o">=</span> <span class="mf">1e-8</span>  <span class="c1"># the CEC rule: errors below 1e-8 count as 0</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">stat</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">,</span> <span class="n">baseline</span><span class="o">=</span><span class="s2">"L-SHADE"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>| Problem | Statistic | DE | PSO | L-SHADE |
+|:---|:---|---:|---:|---:|
+| cec2017_f1_d10 | Mean | 6.765e+08 − | 2.399e+07 − | **1.344e+07** |
+|  | Std | 1.487e+08 | 6.998e+06 | 5.013e+06 |
+|  | Best | 5.494e+08 | 1.513e+07 | **6.283e+06** |
+|  | Worst | 9.195e+08 | 3.380e+07 | **1.988e+07** |
+|  | Median | 6.469e+08 | 2.494e+07 | **1.480e+07** |
+| cec2017_f5_d10 | Mean | 6.063e+01 − | 4.160e+01 = | **2.816e+01** |
+|  | Std | 4.985e+00 | 9.776e+00 | 1.081e+01 |
+|  | Best | 5.570e+01 | 3.198e+01 | **1.229e+01** |
+|  | Worst | 6.706e+01 | 5.712e+01 | **4.158e+01** |
+|  | Median | 5.916e+01 | 3.804e+01 | **3.035e+01** |
+| cec2017_f11_d10 | Mean | 1.137e+02 − | 7.046e+01 = | **3.391e+01** |
+|  | Std | 7.575e+00 | 8.080e+01 | 6.973e+00 |
+|  | Best | 1.037e+02 | **2.388e+01** | 2.904e+01 |
+|  | Worst | 1.240e+02 | 2.138e+02 | **4.532e+01** |
+|  | Median | 1.125e+02 | 3.940e+01 | **2.981e+01** |
+| +/=/− | vs L-SHADE | 0/0/3 | 0/2/1 | control |
+| Friedman | Avg. rank | 3.00 | 2.00 | **1.00** |
+|  | Holm APV | 0.0286 | 0.221 | control |
+
+Wilcoxon rank sum test against L-SHADE at alpha = 0.05: + better, = no significant difference, − worse.
+Friedman test on the mean error over 3 problems: chi2 = 6, p = 0.0498. Post hoc z test against L-SHADE with Holm adjusted p values (Derrac et al. 2011).
+</code></pre></div>
+<p>The table is Markdown text. For every problem, it has the mean, standard deviation, best, worst and median of the final error over the runs, with the best of each row in bold. The marks after the means and the last three rows come from the statistical tests explained below. Here L-SHADE has the lowest mean error on all three problems, so it ranks first. This tiny example only shows the format: a real study needs more runs and the full budget.</p>
+<p>The <code>metric</code> is the error <code>abs(f - optimum)</code> by default (<code>metric="error"</code>), or the objective value on problems without a known optimum. <code>metric="obj_value"</code> always uses the objective value.</p>
+<h3 id="statistical-tests">Statistical tests<a class="headerlink" href="#statistical-tests" title="Permanent link">&para;</a></h3>
+<p>Random algorithms give a different result in every run, so a lower mean can be luck. The tests check whether a difference is larger than chance would explain. They follow Derrac, Garcia, Molina and Herrera (2011):</p>
+<ul>
+<li><strong>Wilcoxon rank sum test</strong> of each algorithm against the control on each problem, at <code>alpha=0.05</code>. It compares the final values of the runs of two algorithms. <code>+</code> means significantly better than the control, <code>=</code> no significant difference, <code>−</code> significantly worse, and the <code>+/=/−</code> row counts them. The control is <code>baseline</code>, or else the algorithm with the best Friedman rank. <code>test=None</code> turns the test off.</li>
+<li><strong>Friedman test</strong> over the problems on the chosen statistic (<code>stat</code>, the mean by default). On each problem the algorithms are ranked 1, 2, 3 and so on, and the <em>Friedman rank</em> of an algorithm is its average rank over the problems (lower is better). The test gives a p value (the notes also give the Iman and Davenport version when it is defined): a small p value means the algorithms really differ.</li>
+<li><strong>Post hoc test</strong>: each algorithm against the control, with Holm adjusted p values (APV). An APV below <code>alpha</code> means the algorithm differs significantly from the control over all problems.</li>
+</ul>
+<p><code>table.data</code> holds the numbers, for example <code>table.data["friedman"]["ranks"]</code>. <code>report.values(label, problem)</code> gives the final values of the runs, and <code>report.curves(label, problem)</code> the best value of every run along the evaluations.</p>
+<h3 id="exporting-tables">Exporting tables<a class="headerlink" href="#exporting-tables" title="Permanent link">&para;</a></h3>
+<p>Each table can be saved as CSV, Markdown, LaTeX or HTML:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ypea.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span>
+
+<span class="n">problems</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">cec2017</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">functions</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
+<span class="n">algorithms</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"DE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">DE</span><span class="p">(),</span>
+    <span class="s2">"PSO"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">PSO</span><span class="p">(),</span>
+    <span class="s2">"L-SHADE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">LSHADE</span><span class="p">(),</span>
+<span class="p">}</span>
+
+<span class="n">exp</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span>
+    <span class="n">algorithms</span><span class="p">,</span>
+    <span class="n">problems</span><span class="p">,</span>
+    <span class="n">runs</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">max_nfe</span><span class="o">=</span><span class="mi">3_000</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">"results/cec2017"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">exp</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">baseline</span><span class="o">=</span><span class="s2">"L-SHADE"</span><span class="p">)</span>
+
+<span class="n">table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"results/cec2017/table.csv"</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">to_markdown</span><span class="p">(</span><span class="s2">"results/cec2017/table.md"</span><span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">to_latex</span><span class="p">(</span>
+    <span class="s2">"results/cec2017/table.tex"</span><span class="p">,</span>
+    <span class="n">caption</span><span class="o">=</span><span class="s2">"Mean error on CEC 2017, D = 10"</span><span class="p">,</span>
+    <span class="n">label</span><span class="o">=</span><span class="s2">"tab:cec"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">table</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="s2">"results/cec2017/table.html"</span><span class="p">)</span>
+</code></pre></div>
+<p>Each method also returns the text. The LaTeX table needs <code>\usepackage{booktabs}</code>, and <code>to_dataframe()</code> gives a pandas DataFrame if pandas is installed.</p>
+<h3 id="figures-and-the-html-report">Figures and the HTML report<a class="headerlink" href="#figures-and-the-html-report" title="Permanent link">&para;</a></h3>
+<p>The report draws three figures: the convergence of each algorithm on one problem, a box plot of the final errors, and the Friedman ranks. <code>save_html</code> writes one self-contained page with the settings, the table and every figure:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ypea.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span>
+
+<span class="n">problems</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">cec2017</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">functions</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
+<span class="n">algorithms</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"DE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">DE</span><span class="p">(),</span>
+    <span class="s2">"PSO"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">PSO</span><span class="p">(),</span>
+    <span class="s2">"L-SHADE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">LSHADE</span><span class="p">(),</span>
+<span class="p">}</span>
+
+<span class="n">exp</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span>
+    <span class="n">algorithms</span><span class="p">,</span>
+    <span class="n">problems</span><span class="p">,</span>
+    <span class="n">runs</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">max_nfe</span><span class="o">=</span><span class="mi">3_000</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">"results/cec2017"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">exp</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">plot_convergence</span><span class="p">(</span><span class="s2">"cec2017_f5_d10"</span><span class="p">)</span>  <span class="c1"># median and 25 to 75 percent band</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"results/cec2017/convergence_f5.pdf"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="p">)</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">plot_box</span><span class="p">(</span><span class="s2">"cec2017_f5_d10"</span><span class="p">)</span>  <span class="c1"># final errors</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">plot_ranks</span><span class="p">()</span>  <span class="c1"># Friedman ranks</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="s2">"all"</span><span class="p">)</span>
+
+<span class="n">path</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">save_html</span><span class="p">()</span>  <span class="c1"># results/cec2017/report.html</span>
+</code></pre></div>
+<p>The figures fit one column of a paper (3.5 by 2.6 inches, 8 point text).</p>
+<figure>
+  <img alt="Convergence band, box plot and rank bars of a small experiment" src="../../assets/figures/experiment.svg" />
+<br />
+<figcaption>The three report figures for a small experiment (DE, PSO and CMA-ES with default settings, shifted Rastrigin and Rosenbrock in 10 dimensions, 10 runs of 10 000 evaluations): <code>plot_convergence</code> and <code>plot_box</code> for Rastrigin (top), and <code>plot_ranks</code> over both problems (bottom). The ranks use each algorithm's mean final error on each problem, so PSO and CMA-ES can tie overall.</figcaption>
+</figure>
+<h2 id="parameter-sweeps">Parameter sweeps<a class="headerlink" href="#parameter-sweeps" title="Permanent link">&para;</a></h2>
+<p><code>Experiment.sweep</code> runs one algorithm with every combination of the given values. Each combination becomes one algorithm of the experiment, labeled by its settings. Here DE runs with two crossover probabilities and two values of <code>beta_max</code>, which gives four settings:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ypea.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span>
+
+<span class="n">problems</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">cec2017</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">functions</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="n">values</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"crossover_prob"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">],</span>
+    <span class="s2">"beta_max"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="n">sweep</span> <span class="o">=</span> <span class="n">Experiment</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span>
+    <span class="n">ypea</span><span class="o">.</span><span class="n">DE</span><span class="p">,</span>
+    <span class="n">values</span><span class="p">,</span>
+    <span class="n">problems</span><span class="p">,</span>
+    <span class="n">runs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">max_nfe</span><span class="o">=</span><span class="mi">2_000</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">sweep</span><span class="o">.</span><span class="n">algorithms</span><span class="p">))</span>
+
+<span class="n">sweep</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">sweep</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>['DE(crossover_prob=0.1, beta_max=0.7)', 'DE(crossover_prob=0.1, beta_max=0.9)', 'DE(crossover_prob=0.9, beta_max=0.7)', 'DE(crossover_prob=0.9, beta_max=0.9)']
+</code></pre></div>
+<p>For automatic tuning with racing, see <a href="../../tuning/">Tuning</a>.</p>
+<h2 id="several-objectives">Several objectives<a class="headerlink" href="#several-objectives" title="Permanent link">&para;</a></h2>
+<p>Experiments also compare multi-objective algorithms (see <a href="../multi-objective/">Multiple objectives</a>). Each run then stores its final front and two quality indicators, IGD and hypervolume (explained below), at the end and at every checkpoint. The benchmarks of <code>ypea.benchmarks.multi_problem</code> carry their true fronts, so they work as they are. This example compares three algorithms on three problems and prints the mean of each indicator. It takes about a minute:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ypea.benchmarks</span><span class="w"> </span><span class="kn">import</span> <span class="n">multi_problem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ypea.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span>
+
+<span class="n">problems</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">multi_problem</span><span class="p">(</span><span class="s2">"zdt1"</span><span class="p">),</span>
+    <span class="n">multi_problem</span><span class="p">(</span><span class="s2">"dtlz2"</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span>
+    <span class="n">multi_problem</span><span class="p">(</span><span class="s2">"wfg4"</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">algorithms</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"NSGA-II"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">NSGAII</span><span class="p">(),</span>
+    <span class="s2">"MOEA/D"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">MOEAD</span><span class="p">(),</span>
+    <span class="s2">"SPEA2"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">SPEA2</span><span class="p">(),</span>
+<span class="p">}</span>
+
+<span class="n">exp</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span>
+    <span class="n">algorithms</span><span class="p">,</span>
+    <span class="n">problems</span><span class="p">,</span>
+    <span class="n">runs</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">max_nfe</span><span class="o">=</span><span class="mi">5_000</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">"results/multi"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">exp</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">"igd"</span><span class="p">,</span> <span class="n">stats</span><span class="o">=</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">]))</span>  <span class="c1"># lower is better</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">metric</span><span class="o">=</span><span class="s2">"hypervolume"</span><span class="p">,</span> <span class="n">stats</span><span class="o">=</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">]))</span>  <span class="c1"># higher is better</span>
+<span class="n">report</span><span class="o">.</span><span class="n">plot_convergence</span><span class="p">(</span><span class="s2">"zdt1_m2_d30"</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"igd"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>| Problem | Statistic | NSGA-II | MOEA/D | SPEA2 |
+|:---|:---|---:|---:|---:|
+| zdt1_m2_d30 | Mean | 1.490e-01 = | **1.109e-01** | 1.553e-01 = |
+| dtlz2_m3_d12 | Mean | 3.546e-02 − | **2.676e-02** | 3.907e-02 − |
+| wfg4_m3_d24 | Mean | 2.491e-01 − | **1.622e-01** | 2.354e-01 − |
+| +/=/− | vs MOEA/D | 0/1/2 | control | 0/1/2 |
+| Friedman | Avg. rank | 2.33 | **1.00** | 2.67 |
+|  | Holm APV | 0.102 | control | 0.0825 |
+
+Wilcoxon rank sum test against MOEA/D at alpha = 0.05: + better, = no significant difference, − worse.
+Friedman test on the mean IGD over 3 problems: chi2 = 4.667, p = 0.097. Iman and Davenport: F = 7, p = 0.0494. Post hoc z test against MOEA/D with Holm adjusted p values (Derrac et al. 2011).
+
+| Problem | Statistic | NSGA-II | MOEA/D | SPEA2 |
+|:---|:---|---:|---:|---:|
+| zdt1_m2_d30 | Mean | 6.514e-01 = | **7.434e-01** | 6.357e-01 − |
+| dtlz2_m3_d12 | Mean | 7.494e-01 − | **7.702e-01** | 7.445e-01 − |
+| wfg4_m3_d24 | Mean | 6.149e-01 − | **6.940e-01** | 6.275e-01 − |
+| +/=/− | vs MOEA/D | 0/1/2 | control | 0/0/3 |
+| Friedman | Avg. rank | 2.33 | **1.00** | 2.67 |
+|  | Holm APV | 0.102 | control | 0.0825 |
+
+Wilcoxon rank sum test against MOEA/D at alpha = 0.05: + better, = no significant difference, − worse.
+Friedman test on the mean hypervolume over 3 problems: chi2 = 4.667, p = 0.097. Iman and Davenport: F = 7, p = 0.0494. Post hoc z test against MOEA/D with Holm adjusted p values (Derrac et al. 2011).
+</code></pre></div>
+<p>The tables have the same statistics and tests as with one objective, and the default <code>metric="error"</code> means IGD. <code>report.values(label, problem, "igd")</code> gives the final values, and <code>report.curves</code> the values at the checkpoints.</p>
+<p>Both indicators use only the feasible members of the front, with every objective turned into minimization:</p>
+<ul>
+<li><strong>IGD</strong> (inverted generational distance) is the average distance from the points of the true front to the nearest point of the found front, so lower is better. It uses the raw objective values, as most papers report it, and the sampled true front in <code>problem.info["pareto_front"]</code> (1000 points by default). Objectives with a larger range weigh more: on WFG, whose objectives have the scales 2, 4, 6 and so on, the later objectives dominate.</li>
+<li><strong>Hypervolume</strong> is the volume of objective space that the found front dominates, up to a reference point, so higher is better. It normalizes each objective by the ideal point z and the nadir point n of the true front, f' = (f - z) / (n - z), and uses the reference point 1.1 in every objective. Values of different problems thus share one scale, with a maximum below 1.1^m. It is exact for up to three objectives and a seeded Monte Carlo estimate above.</li>
+</ul>
+<p>For your own problem, give the true front as <code>info={"pareto_front": F}</code> (shape (n, m), in the problem's own objective values), or a reference point as <code>info={"ref_point": r}</code>. With only a reference point, the report has the hypervolume of the raw values and no IGD. A reference point given with a front replaces the 1.1 point and is normalized like the values. A problem with neither raises an error.</p>
+<p>Runs without <code>max_nfe</code> have no checkpoints, so no convergence plots. <code>ypea.tune</code> accepts only single-objective problems, but <code>ypea.tuning.sweep</code> works with several objectives and returns this report.</p>
+<p><code>examples/experiment_cec2017.py</code> is a complete script with all of these steps.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 Mostapha Kalami Heris, MIT license
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
