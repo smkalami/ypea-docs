@@ -3268,7 +3268,7 @@
 
 
 <a href="#ypea.algorithms.nsga.NSGAII" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">NSGAII</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">crossover</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mutation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s1">'encoded'</span><span class="p">,</span> <span class="n">operators</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">max_archive</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">NSGAII</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">crossover</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mutation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span> <span class="n">operators</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">max_archive</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
@@ -3297,7 +3297,9 @@ tournaments both use it.</p>
     <code>space="native"</code>. None (the default) is polynomial mutation with the paper's
     settings, <code>PolynomialMutation(eta=20)</code>, which changes each of the n codes with
     probability 1/n.</li>
-<li><code>space</code>: "encoded" (the default) applies <code>crossover</code> and <code>mutation</code> to the [0, 1]
+<li><code>space</code>: "auto" (the default) chooses "native" when every variable is a permutation, selection
+    or partition type, or when the operator settings ask for it, and "encoded" otherwise.
+    "encoded" applies <code>crossover</code> and <code>mutation</code> to the [0, 1]
     codes. "native" applies the native operators of each variable type (see the guide
     Native operators). Real variables keep SBX and polynomial mutation, so a problem
     with only Real variables runs exactly as with "encoded".</li>

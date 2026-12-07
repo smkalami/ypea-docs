@@ -3445,7 +3445,7 @@ flowchart TB
 </div>
 </div>
 <p>The first line is the best setting found. The second describes the first race: 83 random settings ran on 6 instances (484 runs, because settings were dropped along the way), and 55 survived. <code>result.runs</code> is the number of runs used in total, and <code>result.elites</code> holds the surviving settings of the last race, best first.</p>
-<p><code>budget</code> counts runs, not evaluations. With <code>output</code>, every run is saved, and the same call resumes an interrupted tuning. The result depends only on <code>seed</code>, not on <code>n_jobs</code>.</p>
+<p><code>budget</code> counts runs, not evaluations. With <code>output</code>, every run is saved, and the same call resumes an interrupted tuning. A changed model or data is recognized and runs again, as in an experiment. The result depends only on <code>seed</code>, not on <code>n_jobs</code>.</p>
 <h3 id="choosing-what-to-tune">Choosing what to tune<a class="headerlink" href="#choosing-what-to-tune" title="Permanent link">&para;</a></h3>
 <p><code>ypea.tuning.space(ypea.DE)</code> shows the built-in <em>space</em>, the settings that <code>tune</code> varies: the type, typical range and valid range of each setting, and in <code>.fixed</code> the settings left out and why. Fix settings with <code>fixed</code>, or pass your own space. This example tunes only three settings of DE, with <code>beta_min</code> and <code>beta_max</code> fixed, in a budget of 1000 runs of 10 000 evaluations each (the default <code>max_nfe_per_run</code>). <code>log=True</code> samples the population size on a log scale, so small values are tried as often as large ones:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Python</label><label for="__tabbed_2_2">MATLAB</label></div>
@@ -3551,6 +3551,7 @@ flowchart TB
 |  | Holm APV | 1 | 1 | control | 0.653 | 1 | 1 |
 
 Friedman test on the mean error over 4 problems: chi2 = 3.857, p = 0.57. Iman and Davenport: F = 0.7168, p = 0.621. Post hoc z test against DE(crossover_prob=0.5, pop_size=20) with Holm adjusted p values (Derrac et al. 2011).
+With 4 problems, the p values of the Friedman test are rough: use about 10 problems or more for a ranking.
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -3593,6 +3594,7 @@ Friedman test on the mean error over 4 problems: chi2 = 3.857, p = 0.57. Iman an
 |  | Holm APV | 1 | 1 | 1 | 0.653 | 1 | control |
 
 Friedman test on the mean error over 4 problems: chi2 = 3, p = 0.7. Iman and Davenport: F = 0.5294, p = 0.751. Post hoc z test against DE(crossover_prob=0.9, pop_size=50) with Holm adjusted p values (Derrac et al. 2011).
+With 4 problems, the p values of the Friedman test are rough: use about 10 problems or more for a ranking.
 </code></pre></div>
 </div>
 </div>

@@ -3318,6 +3318,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#search-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search space
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#local-search-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3671,6 +3682,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#search-space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search space
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#local-search-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3825,7 +3847,7 @@
 <tr>
 <td>Setting names</td>
 <td><code>wdamp</code> (PSO), <code>type</code> (BA), <code>mutation_prob</code> (BBO) and <code>selection="roulettewheel"</code> (GA).</td>
-<td><code>w_damp</code>, <code>variant</code>, <code>mutation_rate</code> and <code>selection="roulette"</code>. The old names still work. The first three give a deprecation warning and will be removed in version 2.0.</td>
+<td><code>w_damp</code>, <code>variant</code>, <code>mutation_rate</code> and <code>selection="roulette"</code>. The old names are no longer accepted.</td>
 </tr>
 </tbody>
 </table>
@@ -4190,6 +4212,27 @@
 </tbody>
 </table>
 <p>The other defaults equal their paper value (CMA-ES, IPOP-CMA-ES, L-SHADE, FA <code>gamma</code>), use the standard published values (JADE, SHADE, Nelder-Mead), or keep the original value, because their papers give no general value or have not been checked yet.</p>
+<h3 id="search-space">Search space<a class="headerlink" href="#search-space" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Algorithms</th>
+<th>Parameter</th>
+<th>Default</th>
+<th>Alternative</th>
+<th>Evidence (default against alternative)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GA, SA, NSGA-II, NSGA-III, SPEA2, MOEA/D</td>
+<td><code>space</code></td>
+<td>"auto" (native for permutation, selection and partition problems)</td>
+<td>"encoded"</td>
+<td>permutations: GA on the [0, 1] codes ends 79.6 percent above the optimum of eil51 in its best of 10 runs, against 1.4 percent with native operators (<a href="../applications/tsp/">TSP</a>); selections and partitions: no study yet, native operators follow the same reasoning</td>
+</tr>
+</tbody>
+</table>
 <h3 id="local-search-methods">Local search methods<a class="headerlink" href="#local-search-methods" title="Permanent link">&para;</a></h3>
 <p>Hill climbing, tabu search, VNS, ILS, GRASP and the ant colony algorithms are new, and their defaults are the values of their sources, except tabu search's step. The evidence below comes from 130 problems: the 119 above plus 11 native problems (QAP, n-Queens, GAP, CVRP, hub location), with 15 runs each. Settings that act only on real or only on discrete variables were compared on those problems only.</p>
 <table>

@@ -3217,9 +3217,9 @@ solution is improved, with probability <code>local_search_prob</code> (default 0
 algorithm of at most <code>local_search_nfe</code> evaluations (default 100). A better solution replaces it
 in the population (Lamarckian). The local search counts its evaluations, including its start,
 toward the run's budget, and the run's limits stop it too.</p>
-<p>Use moves that differ from the population's own variation, or the local search undoes it. On
-tours, for example, a hill climber with inversion (2-opt) moves suits a GA that uses order
-crossover.</p>
+<p>Use moves that differ from the population's own variation, or the local search undoes it. A
+local search helps most where the population's own operators are weak, for example a GA that
+searches the [0, 1] codes of a tour.</p>
 <h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">MATLAB</label></div>
 <div class="tabbed-content">
@@ -3231,14 +3231,14 @@ crossover.</p>
 <span class="n">moves</span> <span class="o">=</span> <span class="p">{</span><span class="n">ypea</span><span class="o">.</span><span class="n">Permutation</span><span class="p">:</span> <span class="p">(</span><span class="s2">"inversion"</span><span class="p">,)}</span>
 <span class="n">two_opt</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">HillClimbing</span><span class="p">(</span><span class="n">moves</span><span class="o">=</span><span class="n">moves</span><span class="p">,</span> <span class="n">restart</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-<span class="n">alg</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">GA</span><span class="p">(</span><span class="n">local_search</span><span class="o">=</span><span class="n">two_opt</span><span class="p">,</span> <span class="n">local_search_nfe</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">max_nfe</span><span class="o">=</span><span class="mi">50_000</span><span class="p">)</span>
+<span class="n">alg</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">GA</span><span class="p">(</span><span class="n">space</span><span class="o">=</span><span class="s2">"encoded"</span><span class="p">,</span> <span class="n">local_search</span><span class="o">=</span><span class="n">two_opt</span><span class="p">,</span> <span class="n">local_search_nfe</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">max_nfe</span><span class="o">=</span><span class="mi">50_000</span><span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">alg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>GA on random_tsp50
   best objective value: 870.115
   feasible: True (violation 0)
-  evaluations: 50000, iterations: 11, time: 2.28 s, stopped by: max_nfe
+  evaluations: 50000, iterations: 11, time: 1.39 s, stopped by: max_nfe
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -3248,19 +3248,21 @@ crossover.</p>
 <span class="n">moves</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">struct</span><span class="p">(</span><span class="s">"Permutation"</span><span class="p">,</span><span class="w"> </span><span class="s">"inversion"</span><span class="p">);</span>
 <span class="n">two_opt</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">HillClimbing</span><span class="p">(</span><span class="n">moves</span><span class="p">=</span><span class="n">moves</span><span class="p">,</span><span class="w"> </span><span class="n">restart</span><span class="p">=</span><span class="nb">false</span><span class="p">);</span>
 
-<span class="n">alg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">GA</span><span class="p">(</span><span class="n">local_search</span><span class="p">=</span><span class="n">two_opt</span><span class="p">,</span><span class="w"> </span><span class="n">local_search_nfe</span><span class="p">=</span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">50000</span><span class="p">);</span>
+<span class="n">alg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">GA</span><span class="p">(</span><span class="n">space</span><span class="p">=</span><span class="s">"encoded"</span><span class="p">,</span><span class="w"> </span><span class="n">local_search</span><span class="p">=</span><span class="n">two_opt</span><span class="p">,</span><span class="w"> </span><span class="n">local_search_nfe</span><span class="p">=</span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">50000</span><span class="p">);</span>
 <span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">alg</span><span class="p">.</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
 <span class="nb">disp</span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">summary</span><span class="p">())</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>GA on random_tsp50
   best objective value: 846.706
   feasible: true (violation 0)
-  evaluations: 50000, iterations: 8, time: 2.96 s, stopped by: max_nfe
+  evaluations: 50000, iterations: 8, time: 4.04 s, stopped by: max_nfe
 </code></pre></div>
 </div>
 </div>
 </div>
-<p>The same GA without the local search ends near 1450 on this problem.</p>
+<p>The same GA without the local search ends near 1450 on this problem. With its native tour operators,
+the default for a tour (<code>space="auto"</code>), GA alone reaches about 612, so on tours the native space
+matters more than the local search.</p>
 
 
 

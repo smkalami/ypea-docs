@@ -3413,7 +3413,7 @@
 <h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
 <p>Six setups, each with 10 seeded runs of 100 000 evaluations:</p>
 <ul>
-<li><strong>GA, codes</strong>: GA on the [0, 1] codes of the tour (random keys), the default <code>space="encoded"</code>.</li>
+<li><strong>GA, codes</strong>: GA on the [0, 1] codes of the tour (random keys), <code>space="encoded"</code>.</li>
 <li><strong>GA, native</strong>: GA with <code>space="native"</code>, so the permutation crossovers (OX, PMX and CX) and moves.</li>
 <li><strong>Memetic GA</strong>: the native GA with a population of 20, where 10 percent of the new tours get a 2-opt local search of up to 1000 evaluations (<code>local_search=</code>, see <a href="../../algorithms/memetic/">Memetic runs</a>).</li>
 <li><strong>HC, 2-opt</strong>: hill climbing with inversion moves only, which restarts from a random tour at each local optimum.</li>

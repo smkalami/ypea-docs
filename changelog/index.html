@@ -3107,6 +3107,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#110-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.0 (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#101-2026-12-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0.1 (2026-12-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#100-2026-12-04" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3344,6 +3366,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#110-2026-12-07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.0 (2026-12-07)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#101-2026-12-06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0.1 (2026-12-06)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#100-2026-12-04" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3540,6 +3584,26 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="110-2026-12-07">1.1.0 (2026-12-07)<a class="headerlink" href="#110-2026-12-07" title="Permanent link">&para;</a></h2>
+<p>Improvements made while the library has no users yet. Seeded results change only where an item says so. The old setting names are removed in this release: the promise of 1.0.0 to keep them through 1.x is withdrawn, because nobody used them.</p>
+<ul>
+<li><strong>Changed:</strong> ypea now needs Python 3.10 or newer (before, 3.12). The tests run on 3.10, 3.11 and 3.12, and the continuous integration also covers 3.14.</li>
+<li><strong>Changed:</strong> GA, SA, NSGA-II, NSGA-III, SPEA2 and MOEA/D default to <code>space="auto"</code>. It chooses the native operators when every variable is a permutation, selection or partition type, or when <code>operators=</code> or a native operator is given, and the [0, 1] codes otherwise. Seeded results change for those algorithms on such problems with the default setting. <code>result.extra["space"]</code> says which space a run used. <code>space="encoded"</code> keeps the old behavior.</li>
+<li><strong>Changed:</strong> in reports, the value of a single-objective run is that of its best feasible solution, and a run that found no feasible solution counts as the worst. It loses every comparison, ranks last in the Friedman test on that problem, and the table adds a "Feasible" row. Before, an infeasible best solution was scored like a feasible one.</li>
+<li><strong>Changed:</strong> an experiment or a tuning run with an output folder recognizes a stored run by a fingerprint of the model as well (variables, bounds, sense, optimum and the objective's values at three fixed points), so a changed objective or data runs again under the same problem name. A noisy objective is recognized by its structure only, so it still resumes. Stored runs of earlier versions are not reused.</li>
+<li><strong>Changed:</strong> a constraint whose largest violation among the first solutions is below 1e-9 gets the scale 1, so a violation at rounding level cannot give it a huge weight.</li>
+<li><strong>Removed:</strong> the old setting names of 1.0 (<code>wdamp</code>, <code>type</code> of BA, <code>mutation_prob</code> of BBO, <code>selection</code> of CA, <code>batch</code> of MOEA/D, <code>mutation_rate</code> of MOPSO, <code>incpopsize</code>, <code>strategy</code> of the local searches) and GA's selection aliases <code>"roulettewheel"</code>, <code>"rw"</code> and <code>"rand"</code>. Use the names of the docs.</li>
+<li>A report table notes when the Friedman test runs on fewer than 10 problems.</li>
+<li>GRASP and the ant colony algorithms name themselves in their errors and suggest algorithms for real and fixed-sum variables.</li>
+</ul>
+<h2 id="101-2026-12-06">1.0.1 (2026-12-06)<a class="headerlink" href="#101-2026-12-06" title="Permanent link">&para;</a></h2>
+<p>Fixes. Seeded results change only where the first item says so.</p>
+<ul>
+<li><strong>Fixed:</strong> inside a <code>Sequence</code>, a stage after the first measured its progress from the start of the whole run instead of its own start. It reached the end of its schedules too early: the inertia weight of <code>PSO(w_final=...)</code>, the population reduction of L-SHADE, the step schedule of IWO and the mutation rate of MOPSO. The same applied to an algorithm used as the local search of a memetic algorithm. Seeded results of such runs change. Runs without a <code>Sequence</code> or local search are unchanged.</li>
+<li><strong>Fixed:</strong> the stored best known points of <code>pressure_vessel()</code>, <code>spring()</code> and <code>speed_reducer()</code> broke a constraint by rounding (by 5e-10 or less). They are now strictly feasible, and <code>optimum</code> is the value at the stored point, which changes only in the last digits.</li>
+<li><strong>Fixed:</strong> an integer setting on a log scale in a tuning space could return one below its lower bound, for example 4 for <code>integer(5, 100, log=True)</code>.</li>
+<li><strong>Examples:</strong> the inventory, supply chain and system identification examples load their data from CSV files in <code>examples/applications/data/</code>, the same numbers as before. The MATLAB toolbox ships the same files.</li>
+</ul>
 <h2 id="100-2026-12-04">1.0.0 (2026-12-04)<a class="headerlink" href="#100-2026-12-04" title="Permanent link">&para;</a></h2>
 <p>The first stable release. The public API follows semantic versioning from now on: setting names, defaults and seeded results change only in a new major version, or with a note here when a fix needs it. Subclassing <code>Algorithm</code> stays provisional in 1.x.</p>
 <ul>

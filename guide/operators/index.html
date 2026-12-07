@@ -3300,8 +3300,8 @@
 
 
 <h1 id="native-operators">Native operators<a class="headerlink" href="#native-operators" title="Permanent link">&para;</a></h1>
-<p>By default every algorithm searches the <em>codes</em> of the variables: each variable is stored as numbers in [0, 1], and <code>decode</code> turns them into a tour, a mask, integers and so on (see <a href="../problems/#how-variables-work">How variables work</a>). That works for every type, but some types do better with <em>native operators</em>, which change the decoded values directly and follow the rules of the type. A crossover of two tours, for example, should give a tour that keeps parts of both parents.</p>
-<p>GA, SA, NSGA-II, NSGA-III, SPEA2 and MOEA/D take <code>space="native"</code>. They then decode each variable, apply its native operators, and encode the children back. This example solves a random 40 city traveling salesman problem (TSP) with GA in both spaces and prints the length of the best tour (shorter is better):</p>
+<p>Every algorithm can search the <em>codes</em> of the variables: each variable is stored as numbers in [0, 1], and <code>decode</code> turns them into a tour, a mask, integers and so on (see <a href="../problems/#how-variables-work">How variables work</a>). That works for every type, but some types do better with <em>native operators</em>, which change the decoded values directly and follow the rules of the type. A crossover of two tours, for example, should give a tour that keeps parts of both parents.</p>
+<p>GA, SA, NSGA-II, NSGA-III, SPEA2 and MOEA/D take <code>space="native"</code>. They then decode each variable, apply its native operators, and encode the children back. Their default, <code>space="auto"</code>, chooses the native space when every variable is a permutation, selection or partition type (or when <code>operators=</code> or a native operator is given), and the encoded space otherwise. <code>result.extra["space"]</code> says which one a run used. This example solves a random 40 city traveling salesman problem (TSP) with GA in both spaces and prints the length of the best tour (shorter is better):</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python</label><label for="__tabbed_1_2">MATLAB</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3540,7 +3540,7 @@ native   shortest tours [633.9 654.4]
 </div>
 </div>
 </div>
-<p>A code operator needs <code>space="encoded"</code> (the default). A native operator needs <code>space="native"</code> and changes only the variables of the types it lists. An <code>operators</code> entry for a variable overrides it. The run raises a clear error before it starts if they do not fit, for example <code>SBX</code> with <code>space="native"</code>.</p>
+<p>A code operator needs <code>space="encoded"</code> or <code>"auto"</code>. A native operator needs <code>space="native"</code> or <code>"auto"</code> and changes only the variables of the types it lists. An <code>operators</code> entry for a variable overrides it. The run raises a clear error before it starts if they do not fit, for example <code>SBX</code> with <code>space="native"</code>.</p>
 <p><code>eta</code> is the distribution index: larger values keep children and mutants closer to their parents. The defaults are the NSGA-II settings of Deb et al. (2002).</p>
 <p>To write your own code operator, subclass <code>ypea.operators.Crossover</code> or <code>Mutation</code> and implement <code>__call__(x1, x2, rng)</code> or <code>__call__(x, rng)</code> on code batches of shape (n, d).</p>
 <h2 id="your-own-operators">Your own operators<a class="headerlink" href="#your-own-operators" title="Permanent link">&para;</a></h2>

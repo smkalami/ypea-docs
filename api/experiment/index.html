@@ -2702,6 +2702,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ypea.experiment.runner.Experiment._model_key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        _model_key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ypea.experiment.runner.Experiment.metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3855,6 +3866,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ypea.experiment.runner.Experiment._model_key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        _model_key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ypea.experiment.runner.Experiment.metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4622,6 +4644,26 @@ is run), or a list of dicts. Labels name the settings that vary, for example
 <div class="doc doc-object doc-function">
 
 
+<h3 id="ypea.experiment.runner.Experiment._model_key" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">_model_key</span>
+
+
+<a href="#ypea.experiment.runner.Experiment._model_key" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">_model_key</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The fingerprint of a problem's model, computed once per problem.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h3 id="ypea.experiment.runner.Experiment.metadata" class="doc doc-heading">
             <span class="doc doc-object-name doc-function-name">metadata</span>
 
@@ -4943,6 +4985,9 @@ There, <code>metric="error"</code> means IGD, or the hypervolume on problems wit
     <div class="doc doc-contents ">
 
         <p>Final values of the runs of one algorithm on one problem.</p>
+<p>The value of a single-objective run is that of its best feasible solution. A run that
+found no feasible solution gets the worst value (infinite), so it loses every
+comparison, and tables count it in a "Feasible" row.</p>
 
 
     </div>

@@ -3290,7 +3290,7 @@
 
 
 <a href="#ypea.algorithms.ga.GA" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">GA</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">crossover_prob</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">crossover_inflation</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">mutation_prob</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">mutation_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">mutation_step_size</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">mutation_step_size_damp</span><span class="o">=</span><span class="mf">0.99</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="s1">'roulette'</span><span class="p">,</span> <span class="n">selection_pressure</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">tournament_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s1">'encoded'</span><span class="p">,</span> <span class="n">operators</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">crossover</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mutation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">GA</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">crossover_prob</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">crossover_inflation</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">mutation_prob</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">mutation_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">mutation_step_size</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">mutation_step_size_damp</span><span class="o">=</span><span class="mf">0.99</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="s1">'roulette'</span><span class="p">,</span> <span class="n">selection_pressure</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">tournament_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span> <span class="n">operators</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">crossover</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mutation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
@@ -3312,13 +3312,15 @@ depend on the scale or sign of the objective.</p>
 <li><code>mutation_rate</code>: fraction of components changed in a mutant. 0 turns mutation off, also in the native space</li>
 <li><code>mutation_step_size</code>: standard deviation of the Gaussian mutation (in code units)</li>
 <li><code>mutation_step_size_damp</code>: the step size is multiplied by this after every iteration</li>
-<li><code>selection</code>: "roulette" (rank-based roulette wheel, also "roulettewheel" or "rw"), "tournament"
+<li><code>selection</code>: "roulette" (rank-based roulette wheel), "tournament"
     or "random"</li>
 <li><code>selection_pressure</code>: roulette wheel probabilities are proportional to
     exp(-selection_pressure * r), with the rank r from 0 (best) to 1 (worst). Larger values
     favor the best solutions more.</li>
 <li><code>tournament_size</code>: number of competitors in tournament selection</li>
-<li><code>space</code>: "encoded" (the default) works on the [0, 1] codes. "native" decodes each
+<li><code>space</code>: "auto" (the default) chooses "native" when every variable is a permutation, selection
+    or partition type, or when the operator settings ask for it, and "encoded" otherwise.
+    "encoded" works on the [0, 1] codes. "native" decodes each
     variable, applies its native operators (<code>ypea.operators</code>), and encodes the
     children back. Types without native operators use the code operators.</li>
 <li><code>operators</code> (dict, optional):
