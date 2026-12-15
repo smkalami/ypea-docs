@@ -774,6 +774,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#comparing-every-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing every pair
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reaching-a-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reaching a target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#exporting-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3343,6 +3365,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#comparing-every-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing every pair
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reaching-a-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reaching a target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#exporting-tables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3683,9 +3727,177 @@ With 3 problems, the p values of the Friedman test are rough: use about 10 probl
 <li><strong>Post hoc test</strong>: each algorithm against the control, with Holm adjusted p values (APV). An APV below <code>alpha</code> means the algorithm differs significantly from the control over all problems.</li>
 </ul>
 <p><code>table.data</code> holds the numbers, for example <code>table.data["friedman"]["ranks"]</code>. <code>report.values(label, problem)</code> gives the final values of the runs, and <code>report.curves(label, problem)</code> the best value of every run along the evaluations.</p>
+<h3 id="comparing-every-pair">Comparing every pair<a class="headerlink" href="#comparing-every-pair" title="Permanent link">&para;</a></h3>
+<p>The table above compares each algorithm with one control. When no algorithm is the control, <code>report.pairwise(problem)</code> compares every pair on one problem:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ypea.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span>
+
+<span class="n">problems</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">cec2017</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">functions</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
+<span class="n">algorithms</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"DE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">DE</span><span class="p">(),</span>
+    <span class="s2">"PSO"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">PSO</span><span class="p">(),</span>
+    <span class="s2">"L-SHADE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">LSHADE</span><span class="p">(),</span>
+<span class="p">}</span>
+
+<span class="n">exp</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span>
+    <span class="n">algorithms</span><span class="p">,</span>
+    <span class="n">problems</span><span class="p">,</span>
+    <span class="n">runs</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">max_nfe</span><span class="o">=</span><span class="mi">3_000</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">"results/cec2017"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">exp</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">pairwise</span><span class="p">(</span><span class="s2">"cec2017_f5_d10"</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>| A | B | p | Holm p | A12 | Effect | Better |
+|:---|:---|---:|---:|---:|---:|---:|
+| DE | PSO | 0.0317 | 0.0635 | 0.08 | large | no difference |
+| DE | L-SHADE | 0.00794 | 0.0238 | 0.00 | large | L-SHADE |
+| PSO | L-SHADE | 0.0952 | 0.0952 | 0.16 | large | no difference |
+
+cec2017_f5_d10: Kruskal-Wallis test over 3 algorithms: H = 9.74, p = 0.00767.
+Wilcoxon rank sum test of each pair, with Holm adjusted p values over the 3 pairs. Better: the algorithm that is significantly better at alpha = 0.05.
+A12: the chance that a run of A beats a run of B (Vargha and Delaney 2000), 0.5 means no difference.
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: MATLAB draws its own random numbers, so the values differ from Python's.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problems</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">benchmarks</span><span class="p">.</span><span class="n">cec2017</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nb">functions</span><span class="p">=[</span><span class="mi">1</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="mi">11</span><span class="p">]);</span>
+<span class="n">algorithms</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ypea</span><span class="p">.</span><span class="n">DE</span><span class="p">()</span>
+<span class="w">    </span><span class="n">ypea</span><span class="p">.</span><span class="n">PSO</span><span class="p">()</span>
+<span class="w">    </span><span class="n">ypea</span><span class="p">.</span><span class="n">LSHADE</span><span class="p">()</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="n">labels</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s">"DE"</span><span class="p">,</span><span class="w"> </span><span class="s">"PSO"</span><span class="p">,</span><span class="w"> </span><span class="s">"L-SHADE"</span><span class="p">];</span>
+
+<span class="nb">exp</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">experiment</span><span class="p">.</span><span class="n">Experiment</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">algorithms</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">problems</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">labels</span><span class="p">=</span><span class="n">labels</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">runs</span><span class="p">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">3000</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">seed</span><span class="p">=</span><span class="mi">2026</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">output</span><span class="p">=</span><span class="s">"results/cec2017"</span><span class="p">);</span>
+<span class="nb">exp</span><span class="p">.</span><span class="n">run</span><span class="p">();</span>
+<span class="n">report</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">exp</span><span class="p">.</span><span class="n">report</span><span class="p">();</span>
+
+<span class="nb">disp</span><span class="p">(</span><span class="n">report</span><span class="p">.</span><span class="n">pairwise</span><span class="p">(</span><span class="s">"cec2017_f5_d10"</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>| A | B | p | Holm p | A12 | Effect | Better |
+|:---|:---|---:|---:|---:|---:|---:|
+| DE | PSO | 0.0952 | 0.19 | 0.16 | large | no difference |
+| DE | L-SHADE | 0.0159 | 0.0476 | 0.04 | large | L-SHADE |
+| PSO | L-SHADE | 0.31 | 0.31 | 0.28 | large | no difference |
+
+cec2017_f5_d10: Kruskal-Wallis test over 3 algorithms: H = 6.98, p = 0.0305.
+Wilcoxon rank sum test of each pair, with Holm adjusted p values over the 3 pairs. Better: the algorithm that is significantly better at alpha = 0.05.
+A12: the chance that a run of A beats a run of B (Vargha and Delaney 2000), 0.5 means no difference.
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Kruskal-Wallis test</strong> over all algorithms: a small p value means that at least one algorithm differs from the others on this problem.</li>
+<li><strong>p</strong> is the Wilcoxon rank sum test of the pair, and <strong>Holm p</strong> corrects it for the number of pairs. Testing many pairs finds some "significant" differences by chance, and the correction guards against that. Here the first pair is below 0.05 alone, but not after the correction.</li>
+<li><strong>A12</strong> is an effect size (Vargha and Delaney 2000): the chance that a random run of A beats a random run of B. 0.5 means no difference, 0 that B always wins and 1 that A always wins. A p value says whether a difference is real, and A12 says how large it is. The label is negligible, small (from 0.56 or 0.44), medium (from 0.64 or 0.36) or large (from 0.71 or 0.29).</li>
+</ul>
+<p>With 5 runs the effects look large while most tests stay undecided. Use 20 runs or more for a real comparison.</p>
+<h3 id="reaching-a-target">Reaching a target<a class="headerlink" href="#reaching-a-target" title="Permanent link">&para;</a></h3>
+<p>A table of final values says how good the results are at the end of the budget. A fixed-target analysis asks the other question: how many evaluations does an algorithm need to reach a given quality? <code>report.fixed_target(target)</code> counts the runs that reached the target and gives the expected running time (ERT):</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Python</label><label for="__tabbed_5_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ypea.experiment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span>
+
+<span class="n">problems</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">cec2017</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">functions</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">])</span>
+<span class="n">algorithms</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"DE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">DE</span><span class="p">(),</span>
+    <span class="s2">"PSO"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">PSO</span><span class="p">(),</span>
+    <span class="s2">"L-SHADE"</span><span class="p">:</span> <span class="n">ypea</span><span class="o">.</span><span class="n">LSHADE</span><span class="p">(),</span>
+<span class="p">}</span>
+
+<span class="n">exp</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span>
+    <span class="n">algorithms</span><span class="p">,</span>
+    <span class="n">problems</span><span class="p">,</span>
+    <span class="n">runs</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">max_nfe</span><span class="o">=</span><span class="mi">3_000</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">2026</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">"results/cec2017"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">exp</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">report</span><span class="p">()</span>
+
+<span class="n">table</span> <span class="o">=</span> <span class="n">report</span><span class="o">.</span><span class="n">fixed_target</span><span class="p">(</span><span class="mf">100.0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">evals_to_target</span><span class="p">(</span><span class="s2">"L-SHADE"</span><span class="p">,</span> <span class="s2">"cec2017_f5_d10"</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>| Problem | Statistic | DE | PSO | L-SHADE |
+|:---|:---|---:|---:|---:|
+| cec2017_f1_d10 | Success | 0 of 5 | 0 of 5 | 0 of 5 |
+|  | ERT | n/a | n/a | n/a |
+| cec2017_f5_d10 | Success | 5 of 5 | 5 of 5 | 5 of 5 |
+|  | ERT | 754.6 | **332.4** | 415.2 |
+| cec2017_f11_d10 | Success | 0 of 5 | 4 of 5 | 5 of 5 |
+|  | ERT | n/a | **2316** | 2710 |
+
+Success: the runs that reached the target error of 100.
+ERT: the expected running time, the evaluations of all runs divided by the number of runs that reached the target (Auger and Hansen 2005). Lower is better, and n/a means that no run reached it.
+
+[428. 655. 246. 362. 385.]
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: target is a number, or a containers.Map or struct from problem name to number; MATLAB draws its own random numbers.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problems</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">benchmarks</span><span class="p">.</span><span class="n">cec2017</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nb">functions</span><span class="p">=[</span><span class="mi">1</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="mi">11</span><span class="p">]);</span>
+<span class="n">algorithms</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ypea</span><span class="p">.</span><span class="n">DE</span><span class="p">()</span>
+<span class="w">    </span><span class="n">ypea</span><span class="p">.</span><span class="n">PSO</span><span class="p">()</span>
+<span class="w">    </span><span class="n">ypea</span><span class="p">.</span><span class="n">LSHADE</span><span class="p">()</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="n">labels</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s">"DE"</span><span class="p">,</span><span class="w"> </span><span class="s">"PSO"</span><span class="p">,</span><span class="w"> </span><span class="s">"L-SHADE"</span><span class="p">];</span>
+
+<span class="nb">exp</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">experiment</span><span class="p">.</span><span class="n">Experiment</span><span class="p">(</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">algorithms</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">problems</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">labels</span><span class="p">=</span><span class="n">labels</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">runs</span><span class="p">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">3000</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">seed</span><span class="p">=</span><span class="mi">2026</span><span class="p">,</span><span class="w"> </span><span class="k">...</span>
+<span class="w">    </span><span class="n">output</span><span class="p">=</span><span class="s">"results/cec2017"</span><span class="p">);</span>
+<span class="nb">exp</span><span class="p">.</span><span class="n">run</span><span class="p">();</span>
+<span class="n">report</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">exp</span><span class="p">.</span><span class="n">report</span><span class="p">();</span>
+
+<span class="nb">table</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">report</span><span class="p">.</span><span class="n">fixed_target</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="nb">disp</span><span class="p">(</span><span class="nb">table</span><span class="p">)</span>
+<span class="nb">disp</span><span class="p">(</span><span class="n">report</span><span class="p">.</span><span class="n">evals_to_target</span><span class="p">(</span><span class="s">"L-SHADE"</span><span class="p">,</span><span class="w"> </span><span class="s">"cec2017_f5_d10"</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="o">'</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>| Problem | Statistic | DE | PSO | L-SHADE |
+|:---|:---|---:|---:|---:|
+| cec2017_f1_d10 | Success | 0 of 5 | 0 of 5 | 0 of 5 |
+|  | ERT | n/a | n/a | n/a |
+| cec2017_f5_d10 | Success | 5 of 5 | 5 of 5 | 5 of 5 |
+|  | ERT | 585 | **260** | 500 |
+| cec2017_f11_d10 | Success | 1 of 5 | 5 of 5 | 5 of 5 |
+|  | ERT | 1.489e+04 | **2025** | 2569 |
+
+Success: the runs that reached the target error of 100.
+ERT: the expected running time, the evaluations of all runs divided by the number of runs that reached the target (Auger and Hansen 2005). Lower is better, and n/a means that no run reached it.
+   678   188   551   705   378
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>The ERT estimates how many evaluations it takes to reach the target once, when a failed run is followed by a new one. On the last problem PSO has the lower ERT although one of its runs failed, because its successful runs were fast. <code>target</code> is one number for all problems, or a dict from problem name to number. <code>evals_to_target</code> gives the evaluations of each run (infinite for a run that never reached the target), and <code>report.plot_ecdf(problem, target)</code> draws the share of runs that reached it against the evaluations. With one objective only feasible solutions count. With several objectives the target is an IGD or a hypervolume, checked at the checkpoints.</p>
 <h3 id="exporting-tables">Exporting tables<a class="headerlink" href="#exporting-tables" title="Permanent link">&para;</a></h3>
 <p>Each table can be saved as CSV, Markdown, LaTeX or HTML:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">MATLAB</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Python</label><label for="__tabbed_6_2">MATLAB</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
@@ -3754,7 +3966,7 @@ With 3 problems, the p values of the Friedman test are rough: use about 10 probl
 <p>Each method also returns the text. The LaTeX table needs <code>\usepackage{booktabs}</code>, and <code>to_dataframe()</code> gives a pandas DataFrame if pandas is installed.</p>
 <h3 id="figures-and-the-html-report">Figures and the HTML report<a class="headerlink" href="#figures-and-the-html-report" title="Permanent link">&para;</a></h3>
 <p>The report draws three figures: the convergence of each algorithm on one problem, a box plot of the final errors, and the Friedman ranks. <code>save_html</code> writes one self-contained page with the settings, the table and every figure:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Python</label><label for="__tabbed_5_2">MATLAB</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Python</label><label for="__tabbed_7_2">MATLAB</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -3832,7 +4044,7 @@ With 3 problems, the p values of the Friedman test are rough: use about 10 probl
 </figure>
 <h2 id="parameter-sweeps">Parameter sweeps<a class="headerlink" href="#parameter-sweeps" title="Permanent link">&para;</a></h2>
 <p><code>Experiment.sweep</code> runs one algorithm with every combination of the given values. Each combination becomes one algorithm of the experiment, labeled by its settings. Here DE runs with two crossover probabilities and two values of <code>beta_max</code>, which gives four settings:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Python</label><label for="__tabbed_6_2">MATLAB</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Python</label><label for="__tabbed_8_2">MATLAB</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
@@ -3888,7 +4100,7 @@ With 3 problems, the p values of the Friedman test are rough: use about 10 probl
 <p>For automatic tuning with racing, see <a href="../../tuning/">Tuning</a>.</p>
 <h2 id="several-objectives">Several objectives<a class="headerlink" href="#several-objectives" title="Permanent link">&para;</a></h2>
 <p>Experiments also compare multi-objective algorithms (see <a href="../multi-objective/">Multiple objectives</a>). Each run then stores its final front and two quality indicators, IGD and hypervolume (explained below), at the end and at every checkpoint. The benchmarks of <code>ypea.benchmarks.multi_problem</code> carry their true fronts, so they work as they are. This example compares three algorithms on three problems and prints the mean of each indicator. It takes about a minute:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Python</label><label for="__tabbed_7_2">MATLAB</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Python</label><label for="__tabbed_9_2">MATLAB</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>

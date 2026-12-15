@@ -3363,7 +3363,7 @@
 
 <h1 class="hero-title" id="ypea-yarpiz-evolutionary-algorithms">YPEA: Yarpiz Evolutionary Algorithms<a class="headerlink" href="#ypea-yarpiz-evolutionary-algorithms" title="Permanent link">&para;</a></h1>
 <p><img alt="YPEA: Yarpiz Evolutionary Algorithms" src="assets/brand/ypea-hero.svg" /></p>
-<p><strong>Define your optimization problem once. Solve it with any of 34 metaheuristics.</strong></p>
+<p><strong>Define your optimization problem once. Solve it with any of 30+ metaheuristics.</strong></p>
 <p>Yarpiz Evolutionary Algorithms (YPEA) puts genetic algorithms, particle swarms, CMA-ES, L-SHADE, NSGA-II, ant colonies, tabu search and more behind one problem definition and one result. Switching methods is one line, so you can find what works for your problem and compare methods fairly. It replaces the <a href="https://github.com/smkalami/ypea">original YPEA toolbox</a>, redesigned, with known defects fixed and each algorithm checked against its paper.</p>
 <p>YPEA is available for Python and, from version 2.0, for MATLAB, with the same algorithms, settings and problems. Every example on this site has a Python tab and a MATLAB tab.</p>
 <h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">&para;</a></h2>
@@ -3379,7 +3379,7 @@
 </li>
 <li>
 <p><strong><a href="algorithms/">Algorithms</a></strong></p>
-<p>All 34 methods, how to choose one, and a run with real output on each page.</p>
+<p>More than 30 metaheuristics and three reference methods, how to choose one, and a run with real output on each page.</p>
 </li>
 <li>
 <p><strong><a href="applications/">Applications</a></strong></p>
@@ -3401,7 +3401,7 @@
 </div>
 <h2 id="why-ypea">Why YPEA<a class="headerlink" href="#why-ypea" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Every algorithm solves every problem.</strong> All variable types (real, integer, binary, permutation, selection, partition, fixed sum) are encoded in [0, 1], so all 34 algorithms solve every problem.</li>
+<li><strong>One problem model for every algorithm.</strong> All variable types (real, integer, binary, permutation, selection, partition, fixed sum) are encoded in [0, 1], so an algorithm made for real vectors also solves orders, selections and groupings. Only the three ant colony methods and GRASP, which build discrete solutions, do not take real and fixed sum variables.</li>
 <li><strong>Constraints built in.</strong> The objective may return <code>(f, g)</code> with <code>g &lt;= 0</code>. Deb's feasibility rules are the default, and a penalty method is the alternative.</li>
 <li><strong>Results you can trust.</strong> The same seed gives the same result. The evaluation budget is never exceeded, and every improvement of the best solution is recorded with its evaluation count.</li>
 <li><strong>Fast when you need it.</strong> Vectorized objectives get the whole population at once, and an executor evaluates solutions in parallel.</li>
@@ -3418,7 +3418,7 @@
 <p>YPEA needs Python 3.10 or newer. The optional extras for plots and statistics are in <a href="getting-started/">Getting started</a>.</p>
 </div>
 <div class="tabbed-block">
-<p>Download <code>ypea-2.1.0.mltbx</code> from the <a href="https://github.com/smkalami/ypea/releases/latest">latest release</a> and open it in MATLAB, which installs it as an add-on. Or clone <a href="https://github.com/smkalami/ypea">smkalami/ypea</a> and add its folder (the one that holds <code>+ypea</code>) to the path:</p>
+<p>Download <code>ypea-2.2.0.mltbx</code> from the <a href="https://github.com/smkalami/ypea/releases/latest">latest release</a> and open it in MATLAB, which installs it as an add-on. Or clone <a href="https://github.com/smkalami/ypea">smkalami/ypea</a> and add its folder (the one that holds <code>+ypea</code>) to the path:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">addpath</span><span class="p">(</span><span class="s">"path/to/ypea"</span><span class="p">)</span>
 </code></pre></div>
 <p>YPEA for MATLAB needs R2021a or newer and no other toolbox. With the Parallel Computing Toolbox, experiments, tuning and <code>solve(..., parallel=true)</code> run in parallel.</p>

@@ -3395,6 +3395,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ypea.result.Front.sense" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sense
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ypea.result.Front.feasible" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3421,6 +3432,61 @@
     <span class="md-ellipsis">
       
         __getitem__
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.result.Front.normalized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalized
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.result.Front.knee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        knee
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.result.Front.compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compromise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.result.Front.pseudo_weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pseudo_weights
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.result.Front.by_weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        by_weights
       
     </span>
   </a>
@@ -5538,6 +5604,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ypea.result.Front.sense" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sense
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ypea.result.Front.feasible" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5564,6 +5641,61 @@
     <span class="md-ellipsis">
       
         __getitem__
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.result.Front.normalized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalized
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.result.Front.knee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        knee
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.result.Front.compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compromise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.result.Front.pseudo_weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pseudo_weights
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ypea.result.Front.by_weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        by_weights
       
     </span>
   </a>
@@ -8046,7 +8178,7 @@ shape (k, n_obj).</p>
   </span>
 
 <a href="#ypea.result.Front" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">Front</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">obj_values</span><span class="p">,</span> <span class="n">violations</span><span class="p">,</span> <span class="n">solutions</span><span class="p">)</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">Front</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">obj_values</span><span class="p">,</span> <span class="n">violations</span><span class="p">,</span> <span class="n">solutions</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
 
     <div class="doc doc-contents first">
@@ -8057,7 +8189,11 @@ shape (k, n_obj).</p>
 <p><code>positions</code> has shape (k, code_size), <code>obj_values</code> (k, n_obj) and <code>violations</code>
 (k,). <code>solutions</code> holds the k decoded solutions. The rows are sorted by the first
 objective (then the second, and so on), best first. <code>front[i]</code> gives an
-<code>Individual</code> whose <code>obj_value</code> is an array.</p>
+<code>Individual</code> whose <code>obj_value</code> is an array. <code>sense</code> holds "min" or "max" for each
+objective (None means all are minimized).</p>
+<p><code>knee()</code>, <code>compromise()</code> and <code>by_weights(weights)</code> each choose one solution and
+return its index, so <code>front[front.knee()]</code> is that solution. They work on normalized
+objectives: 0 is the best value of an objective on the front and 1 its worst.</p>
 
 
 
@@ -8169,6 +8305,29 @@ objective (then the second, and so on), best first. <code>front[i]</code> gives 
 
 
 
+<h3 id="ypea.result.Front.sense" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">sense</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#ypea.result.Front.sense" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="n">sense</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
 <h3 id="ypea.result.Front.feasible" class="doc doc-heading">
             <span class="doc doc-object-name doc-attribute-name">feasible</span>
 
@@ -8222,6 +8381,122 @@ objective (then the second, and so on), best first. <code>front[i]</code> gives 
 </code></pre></div>
 
     <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.result.Front.normalized" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">normalized</span>
+
+
+<a href="#ypea.result.Front.normalized" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">normalized</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The objective values scaled to [0, 1] per objective, shape (k, n_obj): 0 is the best
+value on the front and 1 the worst. An objective with one value on the front is 0.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.result.Front.knee" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">knee</span>
+
+
+<a href="#ypea.result.Front.knee" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">knee</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Index of the knee point: the solution with the smallest sum of normalized
+objectives. It lies farthest below the hyperplane through the worst value of each
+objective, which for two objectives is the line through the two ends of the front
+(Das 1999). Near it, a small gain in one objective costs a large loss in another.
+The first of equal solutions is taken.</p>
+<p>Das, I. (1999). On characterizing the "knee" of the Pareto curve based on
+normal-boundary intersection. Structural Optimization, 18, 107 to 115.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.result.Front.compromise" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">compromise</span>
+
+
+<a href="#ypea.result.Front.compromise" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">compromise</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Index of the compromise solution: the one closest (Euclidean distance on
+normalized objectives) to the ideal point, which has the best value of every
+objective (Zeleny 1973). The first of equal solutions is taken.</p>
+<p>Zeleny, M. (1973). Compromise programming. In Multiple Criteria Decision Making,
+University of South Carolina Press, 262 to 301.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.result.Front.pseudo_weights" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">pseudo_weights</span>
+
+
+<a href="#ypea.result.Front.pseudo_weights" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">pseudo_weights</span><span class="p">()</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>The pseudo weights of each solution (Deb 2001), shape (k, n_obj): how much it
+favors each objective, <code>(1 - normalized)</code> scaled so that each row sums to 1. A
+solution that is worst in every objective gets equal weights.</p>
+<p>Deb, K. (2001). Multi-Objective Optimization using Evolutionary Algorithms. Wiley.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ypea.result.Front.by_weights" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">by_weights</span>
+
+
+<a href="#ypea.result.Front.by_weights" class="headerlink" title="Permanent link">&para;</a></h3>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">by_weights</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Index of the solution whose pseudo weights are closest to <code>weights</code> (one
+positive importance per objective, scaled to sum 1; the distance is the sum of
+absolute differences). <code>by_weights([3, 1])</code> favors the first objective.</p>
 
 
     </div>

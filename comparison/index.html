@@ -3192,7 +3192,7 @@
 <td>Mixed variable types in one problem</td>
 <td>yes</td>
 <td>partial</td>
-<td>no</td>
+<td>partial</td>
 <td>partial</td>
 <td>yes</td>
 <td>yes</td>
@@ -3250,7 +3250,7 @@
 </tr>
 <tr>
 <td>Parameter tuning</td>
-<td>yes</td>
+<td>partial (4)</td>
 <td>yes</td>
 <td>no</td>
 <td>no</td>
@@ -3261,9 +3261,10 @@
 </tbody>
 </table>
 <ol>
-<li>Every algorithm except the three ant colony methods (<a href="../algorithms/ant-colony/">AS, ACS and MMAS</a>), which reject real and fixed sum variables.</li>
+<li>Every algorithm except the three ant colony methods (<a href="../algorithms/ant-colony/">AS, ACS and MMAS</a>) and <a href="../algorithms/grasp/">GRASP</a>, which build discrete solutions and reject real and fixed sum variables.</li>
 <li>Needs a comparator other than the default.</li>
 <li>The statistical tests need an extra toolbox.</li>
+<li>The tuner takes training problems with one objective only.</li>
 </ol>
 <p>If a cell is wrong or out of date, please <a href="https://github.com/smkalami/ypea-python/issues">open an issue</a>.</p>
 

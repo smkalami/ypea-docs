@@ -3420,7 +3420,7 @@
 </tbody>
 </table>
 <h2 id="modern-baselines-and-reference-methods">Modern baselines and reference methods<a class="headerlink" href="#modern-baselines-and-reference-methods" title="Permanent link">&para;</a></h2>
-<p>Four modern baselines for benchmark studies and two reference methods.</p>
+<p>Four modern baselines for benchmark studies, and three reference methods to compare against, which are not metaheuristics: a local search, a classical direct search and pure random sampling.</p>
 <table>
 <thead>
 <tr>
@@ -3451,6 +3451,11 @@
 <td>4 + floor(3 ln n), doubled at each restart</td>
 </tr>
 <tr>
+<td><a href="hill-climbing/"><code>HillClimbing</code></a> (<code>HC</code>)</td>
+<td>Hill Climbing with random restarts</td>
+<td>1</td>
+</tr>
+<tr>
 <td><a href="nelder-mead/"><code>NelderMead</code></a></td>
 <td>Nelder-Mead Simplex</td>
 <td>n + 1 vertices</td>
@@ -3473,11 +3478,6 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><a href="hill-climbing/"><code>HillClimbing</code></a> (<code>HC</code>)</td>
-<td>Hill Climbing with random restarts</td>
-<td>1</td>
-</tr>
 <tr>
 <td><a href="tabu-search/"><code>TabuSearch</code></a> (<code>TS</code>)</td>
 <td>Tabu Search</td>

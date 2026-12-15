@@ -3107,6 +3107,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#120-2026-12-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.0 (2026-12-15)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#110-2026-12-07" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3366,6 +3377,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#120-2026-12-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.0 (2026-12-15)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#110-2026-12-07" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3584,6 +3606,15 @@
 
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="120-2026-12-15">1.2.0 (2026-12-15)<a class="headerlink" href="#120-2026-12-15" title="Permanent link">&para;</a></h2>
+<p>New analysis tools. The default comparison table and all seeded results are unchanged.</p>
+<ul>
+<li><strong>New:</strong> <code>report.pairwise(problem)</code> compares every pair of algorithms on one problem: a Kruskal-Wallis test over all of them, the Wilcoxon rank sum test of each pair with Holm adjusted p values, and the A12 effect size of Vargha and Delaney with its label. The functions <code>a12</code>, <code>kruskal</code> and <code>holm</code> are in <code>ypea.experiment.stats</code>.</li>
+<li><strong>New:</strong> fixed-target analysis. <code>report.fixed_target(target)</code> gives the number of runs that reached a target and the expected running time (ERT), <code>report.evals_to_target</code> the evaluations of each run, and <code>report.plot_ecdf</code> the share of runs that reached the target against the evaluations (<code>ypea.plot.ecdf</code>).</li>
+<li><strong>New:</strong> choosing one solution from a front: <code>front.knee()</code>, <code>front.compromise()</code> and <code>front.by_weights(weights)</code>, with <code>front.pseudo_weights()</code> and <code>front.normalized()</code>. A front now carries the senses of its objectives in <code>front.sense</code>.</li>
+<li><strong>Fix:</strong> <code>tune</code> used the wrong list for the problem fingerprint in the key of a stored run. With more training problems than settings it stopped with an <code>IndexError</code>. With an <code>output</code> folder, a problem whose objective or data changed under the same name could reuse old runs. Tuning results of fresh runs are unchanged.</li>
+<li><strong>Docs:</strong> the headline says "30+ metaheuristics", with Hill Climbing, Nelder-Mead and Random Search listed as reference methods. The constrained examples use two named variables <code>x</code> and <code>y</code>.</li>
+</ul>
 <h2 id="110-2026-12-07">1.1.0 (2026-12-07)<a class="headerlink" href="#110-2026-12-07" title="Permanent link">&para;</a></h2>
 <p>Improvements made while the library has no users yet. Seeded results change only where an item says so. The old setting names are removed in this release: the promise of 1.0.0 to keep them through 1.x is withdrawn, because nobody used them.</p>
 <ul>

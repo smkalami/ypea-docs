@@ -518,6 +518,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The front">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-one-solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing one solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3255,6 +3272,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The front">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-one-solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing one solution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3508,6 +3542,92 @@
 </tbody>
 </table>
 <p><code>front[i]</code> is an <code>Individual</code> whose <code>obj_value</code> is an array. <code>result.best</code>, <code>result.best_feasible</code> and <code>result.error</code> are None, because no single solution is best.</p>
+<h3 id="choosing-one-solution">Choosing one solution<a class="headerlink" href="#choosing-one-solution" title="Permanent link">&para;</a></h3>
+<p>In the end, one solution has to be chosen from the front. Three methods each return the index of a solution. They work on normalized objectives, where 0 is the best value of an objective on the front and 1 its worst:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">MATLAB</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">ypea</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">zdt1_like</span><span class="p">(</span><span class="n">sol</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">x</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">9</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">g</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">g</span><span class="p">))]</span>
+
+
+<span class="n">problem</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">ypea</span><span class="o">.</span><span class="n">Real</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">zdt1_like</span><span class="p">,</span> <span class="n">n_obj</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">ypea</span><span class="o">.</span><span class="n">NSGAII</span><span class="p">(</span><span class="n">max_nfe</span><span class="o">=</span><span class="mi">5_000</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">front</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">front</span>
+
+<span class="n">knee</span> <span class="o">=</span> <span class="n">front</span><span class="p">[</span><span class="n">front</span><span class="o">.</span><span class="n">knee</span><span class="p">()]</span>
+<span class="n">compromise</span> <span class="o">=</span> <span class="n">front</span><span class="p">[</span><span class="n">front</span><span class="o">.</span><span class="n">compromise</span><span class="p">()]</span>
+<span class="n">favor_first</span> <span class="o">=</span> <span class="n">front</span><span class="p">[</span><span class="n">front</span><span class="o">.</span><span class="n">by_weights</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">])]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">front</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"knee        "</span><span class="p">,</span> <span class="n">knee</span><span class="o">.</span><span class="n">obj_value</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"compromise  "</span><span class="p">,</span> <span class="n">compromise</span><span class="o">.</span><span class="n">obj_value</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"weights 3, 1"</span><span class="p">,</span> <span class="n">favor_first</span><span class="o">.</span><span class="n">obj_value</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>627
+knee         [0.202 0.551]
+compromise   [0.313 0.441]
+weights 3, 1 [0.053 0.77 ]
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><em>Differs from Python: the methods return an index from 1, and front.at(i) gives the solution; MATLAB draws its own random numbers.</em></p>
+<div class="highlight"><pre><span></span><code><span class="n">problem</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">Problem</span><span class="p">(</span><span class="n">vars</span><span class="p">=</span><span class="n">ypea</span><span class="p">.</span><span class="n">Real</span><span class="p">(</span><span class="s">"x"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">=</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">lb</span><span class="p">=</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ub</span><span class="p">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">objective</span><span class="p">=@</span><span class="n">zdt1_like</span><span class="p">,</span><span class="w"> </span><span class="n">n_obj</span><span class="p">=</span><span class="mi">2</span><span class="p">);</span>
+<span class="n">result</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">ypea</span><span class="p">.</span><span class="n">NSGAII</span><span class="p">(</span><span class="n">max_nfe</span><span class="p">=</span><span class="mi">5000</span><span class="p">).</span><span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span><span class="w"> </span><span class="n">seed</span><span class="p">=</span><span class="mi">1</span><span class="p">);</span>
+<span class="n">front</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">front</span><span class="p">;</span>
+
+<span class="n">knee</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">front</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="n">front</span><span class="p">.</span><span class="n">knee</span><span class="p">());</span>
+<span class="n">compromise</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">front</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="n">front</span><span class="p">.</span><span class="n">compromise</span><span class="p">());</span>
+<span class="n">favor_first</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">front</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="n">front</span><span class="p">.</span><span class="n">by_weights</span><span class="p">([</span><span class="mi">3</span><span class="w"> </span><span class="mi">1</span><span class="p">]));</span>
+
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"%d\n"</span><span class="p">,</span><span class="w"> </span><span class="nb">length</span><span class="p">(</span><span class="n">front</span><span class="p">));</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"knee         %s\n"</span><span class="p">,</span><span class="w"> </span><span class="nb">mat2str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">knee</span><span class="p">.</span><span class="n">obj_value</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)));</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"compromise   %s\n"</span><span class="p">,</span><span class="w"> </span><span class="nb">mat2str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">compromise</span><span class="p">.</span><span class="n">obj_value</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)));</span>
+<span class="nb">fprintf</span><span class="p">(</span><span class="s">"weights 3, 1 %s\n"</span><span class="p">,</span><span class="w"> </span><span class="nb">mat2str</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">favor_first</span><span class="p">.</span><span class="n">obj_value</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)));</span>
+
+<span class="k">function</span><span class="w"> </span>f<span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nf">zdt1_like</span><span class="p">(</span>sol<span class="p">)</span>
+<span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">sol</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+<span class="n">g</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">mean</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">2</span><span class="p">:</span><span class="k">end</span><span class="p">));</span>
+<span class="n">f</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">sqrt</span><span class="p">(</span><span class="n">x</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">g</span><span class="p">))];</span>
+<span class="k">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>544
+knee         [0.224 0.526]
+compromise   [0.33 0.426]
+weights 3, 1 [0.076 0.725]
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>The solution it returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>knee()</code></td>
+<td>The one with the smallest sum of normalized objectives. For two objectives it is the point farthest from the line through the two ends of the front (Das 1999). Near it, a small gain in one objective costs a large loss in the other.</td>
+</tr>
+<tr>
+<td><code>compromise()</code></td>
+<td>The one closest to the ideal point, which has the best value of every objective (Zeleny 1973).</td>
+</tr>
+<tr>
+<td><code>by_weights(weights)</code></td>
+<td>The one whose pseudo weights (Deb 2001) are closest to your weights, one importance per objective. <code>[3, 1]</code> asks for a solution that favors the first objective three to one.</td>
+</tr>
+</tbody>
+</table>
+<p><code>front.pseudo_weights()</code> gives the pseudo weights of every solution, and <code>front.normalized()</code> the normalized objectives. Maximized objectives are handled by their sense.</p>
 <p>The front uses constrained domination (Deb et al. 2002), whatever the problem's <code>constraints</code> setting. Once a feasible solution exists, the front holds only feasible solutions that no other member dominates. Before that, it holds the least violating solutions, and among equal violations the non-dominated ones. Duplicates do not enter. With <code>constraints="penalty"</code>, the algorithms themselves compare solutions by Pareto dominance of the penalized objective values.</p>
 <p>The front grows without limit by default. Multi-objective algorithms take <code>max_archive</code>, for example <code>ypea.NSGAII(max_archive=100)</code>. After each batch of evaluations, the most crowded members (smallest crowding distance) are removed one at a time until the front fits. The extreme solutions of each objective always stay.</p>
 <figure>
@@ -3518,7 +3638,7 @@
 <h2 id="history-and-trace">History and trace<a class="headerlink" href="#history-and-trace" title="Permanent link">&para;</a></h2>
 <p><code>result.history</code> has one entry per iteration with <code>archive_size</code> (the size of the front) and <code>best_violation</code> (the smallest violation in it). <code>best_obj_value</code> is NaN.</p>
 <p>The trace has one entry per solution that entered the front: <code>trace_nfe</code> (the evaluation that found it), <code>trace_obj_value</code> (shape (entries, m)), <code>trace_violation</code>, and <code>trace_removed_nfe</code> (the evaluation that pushed it out, or -1 if it is still in). <code>history.front_at(nfe)</code> returns the objective values of the front after <code>nfe</code> evaluations, so you can rebuild the front at any budget, for example to compute an indicator over the run. <code>history.front_mask(nfe)</code> gives the matching trace entries as a boolean mask, for example for <code>trace_violation</code>.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Python</label><label for="__tabbed_4_2">MATLAB</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Python</label><label for="__tabbed_5_2">MATLAB</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
